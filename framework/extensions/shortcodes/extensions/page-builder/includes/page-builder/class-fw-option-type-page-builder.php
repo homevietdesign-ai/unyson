@@ -125,8 +125,10 @@ class FW_Option_Type_Page_Builder extends FW_Option_Type_Builder
 						'showButton' => __('Unyson Builder', 'fw'),
 						'hideButton' => __('Default Editor', 'fw'),
 						'eye' => __('Hide / Show', 'fw'),
-						'responsive' => __( 'Display Controls', 'fw' )
+						'responsive' => __( 'Display Controls', 'fw' ),
+						'title' => __( 'Add title' ), // translated by WordPress
 					),
+					'hasTitle' => post_type_supports( (string) get_post_type(), 'title' ),
 					'visibility_key' => $this->shortcode_visibility_property,
 					'optionId'            => $option['attr']['id'],
 					'builderTemplates' => $builder_templates,

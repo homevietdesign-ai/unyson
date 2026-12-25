@@ -38,6 +38,11 @@ window.fwExtBuilderInitialize = (function ($) {
 			}
 
 			do {
+				if ($(document.body).hasClass('fw-page-builder-in-block-editor') && $builder.hasClass('fw-option-type-page-builder')) {
+					// the header is sticky from css
+					break;
+				}
+
 				if (builderOffsetTop >= scrollParentScrollTop + topSpace) {
 					// scroll top didn't reached the builder
 					break;
