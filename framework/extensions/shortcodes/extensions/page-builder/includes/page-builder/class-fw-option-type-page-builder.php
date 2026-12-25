@@ -2,6 +2,11 @@
 
 class FW_Option_Type_Page_Builder extends FW_Option_Type_Builder
 {
+	/**
+	 * Item attribute, see static/js/admin-name.js
+	 */
+	const ADMIN_NAME_KEY = 'fw-admin-name';
+
 	private $editor_integration_enabled = false;
 
 	private $shortcode_visibility_property = 'fw-visibility';
@@ -39,7 +44,7 @@ class FW_Option_Type_Page_Builder extends FW_Option_Type_Builder
 		wp_enqueue_script(
 			'fw-page-builder-admin-name',
 			$static_uri . '/js/admin-name.js',
-			array( 'jquery', 'underscore' ),
+			array( 'jquery', 'underscore', 'fw', 'fw-events' ),
 			$version,
 			true
 		);
@@ -47,7 +52,7 @@ class FW_Option_Type_Page_Builder extends FW_Option_Type_Builder
 			'fw-page-builder-admin-name',
 			'_fw_page_builder_admin_name',
 			array(
-				'key'    => 'fw-admin-name',
+				'key'    => self::ADMIN_NAME_KEY,
 				/**
 				 * The option from the popup of every element. Return false to remove it.
 				 */
@@ -308,7 +313,7 @@ class FW_Option_Type_Page_Builder extends FW_Option_Type_Builder
 			$item_type  = $item_attributes['type'];
 			$item_items = !empty($item_attributes['_items']) ? $item_attributes['_items'] : null;
 			if (isset($registered_items[$item_type])) {
-				unset($item_attributes['type'], $item_attributes['_items']);
+				unset($item_attributes['type'], $item_attributes['_items'], $item_attributes[ self::ADMIN_NAME_KEY ]);
 				$shortcode_data = $registered_items[$item_type]->get_shortcode_data($item_attributes);
 				$tag     = $shortcode_data['tag'];
 				$atts    = isset($shortcode_data['atts']) ? $shortcode_data['atts'] : array();

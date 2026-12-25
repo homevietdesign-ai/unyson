@@ -85,6 +85,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 = 2.8.6 =
 * Page Builder: Vietnamese translation of the "Admin Name" option
+* Page Builder: "Admin Name" is available for the sections, columns and other elements that have their own builder script in the theme
 
 = 2.8.5 =
 * Page Builder: new "Admin Name" option for sections, columns and all the shortcodes, displayed only in the builder
