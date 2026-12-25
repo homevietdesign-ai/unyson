@@ -643,7 +643,7 @@ final class _FW_Component_Extensions
 	 */
 	public function get($extension_name)
 	{
-		if (isset(self::$active_extensions[$extension_name])) {
+		if (!is_null($extension_name) && isset(self::$active_extensions[$extension_name])) {
 			return self::$active_extensions[$extension_name];
 		} else {
 			return null;

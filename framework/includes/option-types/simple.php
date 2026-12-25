@@ -745,6 +745,10 @@ class FW_Option_Type_Radio extends FW_Option_Type {
 	 * @internal
 	 */
 	protected function _get_value_from_input( $option, $input_value ) {
+		if ( is_null( $input_value ) ) {
+			$input_value = ''; // PHP 8.5 deprecated null as array key
+		}
+
 		if ( ! isset( $option['choices'][ $input_value ] ) ) {
 			if (
 				empty( $option['choices'] ) ||
