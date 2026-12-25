@@ -22,24 +22,14 @@ A simple and easy way to build a powerful website.
 **Features include:**
 
 * **Drag & Drop Page Builder.** Create countless pages using the content and media shortcodes.
-* **Backup & Demo Content.** Create an automated backup schedule, import demo content or even create a demo content archive for migration purposes.
-* **Sliders.** To make you life even easier we have already built in 3 of them that support images and videos.
-* **Mega Menu.** User-friendly drop down menu that will let you easily create highly customized menu configurations.
-* **Sidebars.** This module will let your users customize WordPress pages with dynamic sidebars.
-* **Portfolio.** Portfolio has some pretty neat filtering animations.
-* **Breadcrumbs.** A pretty small module that will really come in handy when you’ll want to navigate your website faster.
-* **Forms** Use the drag & drop form builder to create any contact form you'll ever want or need.
-* **SEO.** SEO settings at finger tips without installing further plugins.
-* **Feedback.** We've added a way for users to submit reviews and ratings for events, projects, etc.
-* **Events.** It's pretty simple to use and it has Calendar and Map shortcodes.
+* **Shortcodes.** Content elements ready to use in the Page Builder and in your theme.
+* **Options.** Add custom fields to post types, taxonomies and the Theme Settings page.
 
 **Get involved**
 
 Developers can contribute to the source code on the [Unyson GitHub Repository](https://github.com/ThemeFuse/Unyson/blob/master/CONTRIBUTING.md).
 
 Translators can contribute new languages to Unyson through [Transifex](https://www.transifex.com/projects/p/unyson/).
-
-Theme developers can test the compatibility of their themes with new extensions updates before they are going to be released on [Unyson Extensions Approval](https://github.com/ThemeFuse/Unyson-Extensions-Approval).
 
 **WP-CLI INTEGRATION IS INCLUDED**
 

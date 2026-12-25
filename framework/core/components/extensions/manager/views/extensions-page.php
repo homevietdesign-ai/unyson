@@ -191,16 +191,6 @@ unset($data);
 					continue;
 				}
 
-				/**
-				 * fixme: remove this in the future when this extensions will look good on any theme
-				 */
-				if ( in_array( $name, array( 'styling', 'megamenu' ) ) ) {
-					if ( isset( $lists['supported'][ $name ] ) || ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ) {
-					} else {
-						continue;
-					}
-				}
-
 				fw_render_view( $extension_view_path, array(
 					'name'              => $name,
 					'title'             => $data['name'],

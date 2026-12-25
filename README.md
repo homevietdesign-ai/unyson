@@ -28,30 +28,17 @@ You can help us improve the documentation by contributing to this [Github reposi
 
 ## Extensions
 
-If you have a bug report or feature request related to a specific extension, follow one of the links below:
+These extensions are part of the plugin and need no download:
 
-* [Page Builder](https://github.com/ThemeFuse/Unyson-PageBuilder-Extension)
-* [WordPress Shortcodes](https://github.com/ThemeFuse/Unyson-WP-Shortcodes-Extension)
-* [Shortcodes](https://github.com/ThemeFuse/Unyson-Shortcodes-Extension)
-* [Mega Menu](https://github.com/ThemeFuse/Unyson-MegaMenu-Extension)
-* [Sidebars](https://github.com/ThemeFuse/Unyson-Sidebars-Extension)
-* [Sliders](https://github.com/ThemeFuse/Unyson-Sliders-Extension)
-* [Portfolio](https://github.com/ThemeFuse/Unyson-Portfolio-Extension)
-* [Backup & Demo Content](https://github.com/ThemeFuse/Unyson-Backups-Extension)
-* [SEO](https://github.com/ThemeFuse/Unyson-SEO-Extension)
-* [Forms](https://github.com/ThemeFuse/Unyson-Forms-Extension)
-* [Feedback](https://github.com/ThemeFuse/Unyson-Feedback-Extension)
-* [Breadcrumbs](https://github.com/ThemeFuse/Unyson-Breadcrumbs-Extension)
-* [Events](https://github.com/ThemeFuse/Unyson-Events-Extension)
-* [Update](https://github.com/ThemeFuse/Unyson-Update-Extension)
-* [Analytics](https://github.com/ThemeFuse/Unyson-Analytics-Extension)
-* [Builder](https://github.com/ThemeFuse/Unyson-Builder-Extension)
-* [Mailer](https://github.com/ThemeFuse/Unyson-Mailer-Extension)
-* [Social](https://github.com/ThemeFuse/Unyson-Social-Extension)
-* [Population Methods](https://github.com/ThemeFuse/Unyson-PopulationMethods-Extension)
-* [Blog Posts](https://github.com/ThemeFuse/Unyson-Blog-Extension)
-* [Learning](https://github.com/ThemeFuse/Unyson-Learning-Extension)
-* [Translation](https://github.com/ThemeFuse/Unyson-Translation-Extension)
+* Page Builder
+* Shortcodes
+* Builder
+* Blog Posts
+* Update
+
+The extensions that used to be downloaded from ThemeFuse (Backups, Forms, Mailer, Portfolio, Events, Sliders, Mega Menu, SEO, Sidebars and others) are no longer offered.
+
+A theme can still register its own extensions in `framework-customizations/theme/available-extensions.php`.
 
 ## Contributing
 
@@ -59,8 +46,6 @@ You can contribute with:
 
 * **Source code**, via Pull Requests. Please read our [contributor guidelines](https://github.com/ThemeFuse/Unyson/blob/master/CONTRIBUTING.md).
 * **Translations**, through [Transifex](https://www.transifex.com/projects/p/unyson/).
-
-If you have themes built with Unyson, **test the compatibility with new extensions updates** before they are going to be released on [Unyson Extensions Approval](https://github.com/ThemeFuse/Unyson-Extensions-Approval).
 
 ## Bug reports
 
