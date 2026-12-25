@@ -1,28 +1,48 @@
 <?php
+/**
+ * PHPUnit bootstrap. See readme.md.
+ */
 
-// disable xdebug backtrace
-if ( function_exists( 'xdebug_disable' ) ) {
-	xdebug_disable();
+$_tests_dir = getenv( 'WP_TESTS_DIR' );
+
+if ( ! $_tests_dir ) {
+	$_tests_dir = '/tmp/unyson-tests/7.2/develop/tests/phpunit';
 }
 
-echo 'Welcome to the Unyson Test Suite' . PHP_EOL;
-echo 'Version: 1.0' . PHP_EOL . PHP_EOL;
+$_tests_dir = rtrim( $_tests_dir, '/' );
 
-if ( false !== getenv( 'WP_PLUGIN_DIR' ) ) {
-	define( 'WP_PLUGIN_DIR', getenv( 'WP_PLUGIN_DIR' ) );
+if ( ! file_exists( $_tests_dir . '/includes/functions.php' ) ) {
+	echo "WordPress test library not found in $_tests_dir. Run tests/bin/install-wp.sh first." . PHP_EOL;
+	exit( 1 );
 }
 
+define( 'WP_TESTS_PHPUNIT_POLYFILLS_PATH', __DIR__ . '/vendor/yoast/phpunit-polyfills' );
+
+// Lets WordPress resolve the plugin's paths and URLs without copying it into wp-content.
+define( 'WP_PLUGIN_DIR', dirname( __DIR__, 2 ) );
+
+require_once $_tests_dir . '/includes/functions.php';
+
+// The extensions are inactive on a fresh install.
 $GLOBALS['wp_tests_options'] = array(
-	'active_plugins' => array( 'unyson/unyson.php' ),
+	'fw_active_extensions' => array(
+		'builder'      => array(),
+		'shortcodes'   => array(),
+		'page-builder' => array(),
+	),
 );
 
-if ( false !== getenv( 'WP_TESTS_DIR' ) ) {
-	require getenv( 'WP_TESTS_DIR' ) . 'includes/bootstrap.php';
-} else if (false !== getenv( 'WP_DEVELOP_DIR' )) {
-	require getenv( 'WP_DEVELOP_DIR' ) . 'tests/phpunit/includes/bootstrap.php';
-} else {
-	require '../../../../tests/phpunit/includes/bootstrap.php';
-}
+tests_add_filter( 'muplugins_loaded', function () {
+	require dirname( __DIR__ ) . '/unyson.php';
+} );
 
-require dirname( __FILE__ ) . '/../unyson.php';
-require_once dirname( __FILE__ ) . '/framework/class-wp-unyson-unit-test-case.php';
+// The tests must not depend on other servers.
+tests_add_filter( 'pre_http_request', function () {
+	return new WP_Error( 'http_disabled', 'HTTP requests are disabled in tests.' );
+} );
+
+// PHPUnit already printed something, so a session can't be started.
+tests_add_filter( 'fw_use_sessions', '__return_false' );
+
+require $_tests_dir . '/includes/bootstrap.php';
+require_once __DIR__ . '/framework/class-wp-unyson-unit-test-case.php';

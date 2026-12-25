@@ -1,30 +1,40 @@
-# Running Unyson Unit Tests via PHPUnit
+# Unyson tests
 
-#### Requirements:
+The tests run the plugin inside a real WordPress, with a database.
 
-1. Make sure you have installed PHPUnit `sudo apt install phpunit`
-2. Get [`install-wp-tests.sh`](https://github.com/wp-cli/scaffold-command/blob/v1.0.4/templates/install-wp-tests.sh) helper
+Every pull request runs them on several PHP and WordPress versions, see `.github/workflows/tests.yml`.
 
-## Steps to follow:
+## Run them locally
 
-Run `install-wp-tests` helper. Please make sure that you have a mysql daemon
-running. This script will do a couple of things:
+You need PHP 7.4 or newer (with `mysqli`), Composer, git, bash and a MySQL or MariaDB server.
 
-- Will install a fresh WordPress to the `/tmp/wordpress` directory with correct `wp-config.php`
-- Will copy WordPress test helpers to `/tmp/wordpress-tests-lib` - this should point the $WP_TESTS_DIR to. Unyson [knows](https://github.com/ThemeFuse/Unyson/blob/v2.6.10/tests/bootstrap.php#L20) how to handle it well
-- Will create an empty database that will be re-created at each tests run
+> **Warning:** each run drops the tables of the test database. Use a separate one, never the database of a real site.
 
-Run this:
+From the plugin directory:
 
 ```bash
-install-wp-tests <DB_NAME> <DB_USER> <DB_PASS> <DB_HOST - optionally, localhost by default>
+composer install --working-dir=tests
+
+# Downloads WordPress 7.2 to /tmp/unyson-tests and creates the database "unyson_tests"
+DB_USER=root DB_PASS=secret DB_HOST=127.0.0.1 tests/bin/install-wp.sh 7.2
+
+tests/vendor/bin/phpunit -c tests/phpunit.xml
 ```
 
-Now you can run your tests:
+To use another WordPress version, pass it to the script and set the `WP_TESTS_DIR` it prints at the end.
+Set `WP_MULTISITE=1` to test on a multisite.
 
-```
-cd unyson/tests
+## What is covered
 
-# See them pass
-env WP_TESTS_DIR=/tmp/wordpress-tests-lib/ phpunit
-```
+| File | Checks |
+| --- | --- |
+| `test-helpers.php` | `fw_collect_options()` |
+| `test-option-type.php` | Registering an option type, default values |
+| `test-wp-editor.php` | The `wp-editor` option type |
+| `test-all-option-types.php` | Every registered option type renders without PHP warnings |
+| `test-shortcodes.php` | Every shortcode renders without PHP warnings |
+| `test-options-storage.php` | Options of posts, terms and theme settings; who may save scripts |
+| `test-page-builder.php` | A page saved with the builder is displayed |
+
+New option types and shortcodes are picked up automatically. If one can't work without some parameter
+(like `choices`), add it to `get_required_params()` in `test-all-option-types.php`.

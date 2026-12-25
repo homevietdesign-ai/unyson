@@ -5,6 +5,13 @@
  */
 class WP_Unyson_UnitTestCase extends WP_UnitTestCase {
 
+	public function set_up() {
+		parent::set_up();
+
+		// The database is rolled back after each test, the framework cache is not.
+		FW_Cache::clear();
+	}
+
 	/**
 	 * @param string $key
 	 * @param mixed  $value
