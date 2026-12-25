@@ -109,3 +109,29 @@
 .fw-responsive-controls.fw-display-controls > .pb-item-type-column > .panel > .panel-right > .controls {
 	background: rgba(248, 248, 248, 0.9);
 }
+
+
+/* Admin Name */
+
+.fw-option-type-page-builder .fw-pb-admin-name {
+	font-weight: 600;
+	color: #23282d;
+	overflow-wrap: anywhere;
+}
+.fw-option-type-page-builder .fw-pb-admin-name-type {
+	margin-left: 4px;
+	font-size: 12px;
+	opacity: .75;
+}
+body.rtl .fw-option-type-page-builder .fw-pb-admin-name-type {
+	margin-left: 0;
+	margin-right: 4px;
+}
+.fw-option-type-page-builder .pb-item-type-column > .panel .width-changer {
+	display: inline-block;
+	margin-right: 4px;
+}
+body.rtl .fw-option-type-page-builder .pb-item-type-column > .panel .width-changer {
+	margin-right: 0;
+	margin-left: 4px;
+}

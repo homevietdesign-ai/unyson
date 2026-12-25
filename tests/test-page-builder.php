@@ -52,6 +52,45 @@ class TestsUnysonPageBuilder extends WP_Unyson_UnitTestCase {
 		$this->assertStringNotContainsString( '[text_block', $html );
 	}
 
+	public function test_admin_name_is_saved_but_not_sent_to_the_frontend() {
+		$page_id = self::factory()->post->create( array( 'post_type' => 'page' ) );
+		$items   = json_decode( $this->get_builder_json( 'Text' ), true );
+
+		$items[0]['fw-admin-name']              = 'Name of column';
+		$items[0]['_items'][0]['fw-admin-name'] = 'Name of "text" <b>';
+
+		$items = array( array(
+			'type'          => 'section',
+			'atts'          => array(),
+			'fw-admin-name' => 'Name of section',
+			'_items'        => $items,
+		) );
+
+		// what the builder does with the submitted value
+		$items = fw()->backend->option_type( 'page-builder' )->get_value_from_items( $items );
+
+		fw_set_db_post_option( $page_id, 'page-builder', array(
+			'json'           => wp_json_encode( $items ),
+			'builder_active' => true,
+		) );
+
+		$value   = fw_get_db_post_option( $page_id, 'page-builder' );
+		$section = json_decode( $value['json'], true )[0];
+
+		$this->assertSame( 'Name of section', $section['fw-admin-name'] );
+		$this->assertSame( 'Name of column', $section['_items'][0]['fw-admin-name'] );
+		$this->assertSame( 'Name of "text" <b>', $section['_items'][0]['_items'][0]['fw-admin-name'] );
+
+		$shortcodes = fw()->backend->option_type( 'page-builder' )->json_to_shortcodes( $value['json'] );
+
+		$this->assertStringContainsString( '[text_block', $shortcodes );
+
+		foreach ( array( $shortcodes, get_post( $page_id )->post_content ) as $content ) {
+			$this->assertStringNotContainsString( 'Name of', $content );
+			$this->assertStringNotContainsString( 'admin-name', $content );
+		}
+	}
+
 	/**
 	 * Does the same as wp-admin/post.php when the "Save" button from the builder header is pressed
 	 */

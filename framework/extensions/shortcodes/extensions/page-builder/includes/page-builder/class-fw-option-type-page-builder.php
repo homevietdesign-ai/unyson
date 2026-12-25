@@ -32,10 +32,34 @@ class FW_Option_Type_Page_Builder extends FW_Option_Type_Builder
 	 * {@inheritdoc}
 	 */
 	protected function _enqueue_static( $id, $option, $data ) {
-		parent::_enqueue_static($id, $option, $data);
-
 		$static_uri = fw()->extensions->get('page-builder')->get_uri('/includes/page-builder/static');
 		$version = fw()->extensions->get('page-builder')->manifest->get_version();
+
+		// Before parent, because it enqueues the scripts of the items, which use this one
+		wp_enqueue_script(
+			'fw-page-builder-admin-name',
+			$static_uri . '/js/admin-name.js',
+			array( 'jquery', 'underscore' ),
+			$version,
+			true
+		);
+		wp_localize_script(
+			'fw-page-builder-admin-name',
+			'_fw_page_builder_admin_name',
+			array(
+				'key'    => 'fw-admin-name',
+				/**
+				 * The option from the popup of every element. Return false to remove it.
+				 */
+				'option' => apply_filters( 'fw:ext:page-builder:admin-name-option', array(
+					'type'  => 'text',
+					'label' => __( 'Admin Name', 'fw' ),
+					'desc'  => __( 'Helps you to recognize the element in the builder. Visitors do not see it.', 'fw' ),
+				) ),
+			)
+		);
+
+		parent::_enqueue_static($id, $option, $data);
 
 		wp_enqueue_style(
 			'fw-option-type-' . $this->get_type(),

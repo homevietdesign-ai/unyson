@@ -87,7 +87,9 @@
 				}
 
 				this.defaultRender(
-					jQuery.extend({}, this.initOptions.templateData, {title: title})
+					jQuery.extend({}, this.initOptions.templateData, {
+						title: fwPageBuilderAdminName.getTitleHtml(this.model, title)
+					})
 				);
 
 				this.$el[this.model.get('fw-collapse') ? 'addClass' : 'removeClass']('pb-item-section-collapsed');
@@ -111,7 +113,9 @@
 			lazyInitModal: function () {
 				this.lazyInitModal = function (){};
 
-				if (_.isEmpty(this.initOptions.modalOptions)) {
+				var modalOptions = fwPageBuilderAdminName.addOption(this.initOptions.modalOptions);
+
+				if (_.isEmpty(modalOptions)) {
 					return;
 				}
 
@@ -124,14 +128,14 @@
 
 				this.modal = new fw.OptionsModal({
 					title: 'Section',
-					options: this.initOptions.modalOptions,
-					values: this.model.get('atts'),
+					options: modalOptions,
+					values: fwPageBuilderAdminName.getModalValues(this.model),
 					size: this.initOptions.modalSize,
 					headerElements: itemData().header_elements
 				}, eventData.modalSettings);
 
 				this.listenTo(this.modal, 'change:values', function (modal, values) {
-					this.model.set('atts', values);
+					fwPageBuilderAdminName.setModalValues(this.model, values);
 				});
 
 				this.listenTo(this.modal, {
@@ -234,7 +238,7 @@
 					modalOptions: itemData().options,
 					modalSize: itemData().popup_size,
 					templateData: {
-						hasOptions: !!itemData().options,
+						hasOptions: fwPageBuilderAdminName.enabled || !!itemData().options,
 						edit : itemData().l10n.edit,
 						duplicate : itemData().l10n.duplicate,
 						remove : itemData().l10n.remove,

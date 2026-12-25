@@ -82,7 +82,9 @@
 				}
 
 				this.defaultRender(
-					jQuery.extend({}, this.initOptions.templateData, {title: title})
+					jQuery.extend({}, this.initOptions.templateData, {
+						title: fwPageBuilderAdminName.getTitleHtml(this.model, title)
+					})
 				);
 
 				/**
@@ -134,7 +136,9 @@
 			lazyInitModal: function() {
 				this.lazyInitModal = function(){}; // must be called only once
 
-				if (_.isEmpty(this.initOptions.modalOptions)) {
+				var modalOptions = fwPageBuilderAdminName.addOption(this.initOptions.modalOptions);
+
+				if (_.isEmpty(modalOptions)) {
 					return;
 				}
 
@@ -153,14 +157,14 @@
 
 				this.modal = new fw.OptionsModal({
 					title: this.initOptions.templateData.title,
-					options: this.initOptions.modalOptions,
-					values: this.model.get('atts'),
+					options: modalOptions,
+					values: fwPageBuilderAdminName.getModalValues(this.model),
 					size: this.initOptions.modalSize,
 					headerElements: itmData.popup_header_elements
 				}, eventData.modalSettings);
 
 				this.listenTo(this.modal, 'change:values', function(modal, values) {
-					this.model.set('atts', values);
+					fwPageBuilderAdminName.setModalValues(this.model, values);
 				});
 
 				this.listenTo(this.modal, {
@@ -290,7 +294,7 @@
 						edit: shortcodeData.localize.edit,
 						remove: shortcodeData.localize.remove,
 						duplicate: shortcodeData.localize.duplicate,
-						hasOptions: !!modalOptions
+						hasOptions: fwPageBuilderAdminName.enabled || !!modalOptions
 					};
 
 					this.view = new PageBuilderSimpleItemView({
