@@ -132,6 +132,7 @@ class FW_Cache
 			'updated_postmeta' => true,
 			'deleted_postmeta' => true,
 			'setted_transient' => true,
+			'set_transient' => true,
 			'registered_post_type' => true,
 			'wp_count_posts' => true,
 			'wp_count_attachments' => true,

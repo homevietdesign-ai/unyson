@@ -8,6 +8,7 @@ if (! defined('FW')) { die('Forbidden'); }
 
 class FW_WP_Editor_Manager {
 	private $id = null;
+	private $editor_id = null;
 	private $option = null;
 	private $data = null;
 
