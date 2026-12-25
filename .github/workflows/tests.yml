@@ -45,7 +45,7 @@ jobs:
           extensions: mysqli
           coverage: none
           tools: composer
-      - run: find framework unyson.php uninstall.php -name '*.php' -print0 | xargs -0 -n1 -P4 php -l > /dev/null
+      - run: find framework github-update.php unyson.php uninstall.php -name '*.php' -print0 | xargs -0 -n1 -P4 php -l > /dev/null
       - run: composer install --no-interaction --working-dir=tests
       - run: tests/bin/install-wp.sh ${{ matrix.wp }}
       - run: tests/vendor/bin/phpunit -c tests/phpunit.xml

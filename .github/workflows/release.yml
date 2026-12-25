@@ -1,0 +1,31 @@
+name: Release
+
+# Sites with the plugin are updated from the latest release, see docs/release.md
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check that the tag is on main
+        run: git merge-base --is-ancestor HEAD origin/main
+      - run: php .github/build-release.php "$TAG" /tmp/release
+      - name: Publish
+        run: |
+          # The release already exists if the tag was created from the GitHub "Releases" page
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" /tmp/release/unyson.zip /tmp/release/update.json --clobber
+          else
+            gh release create "$TAG" /tmp/release/unyson.zip /tmp/release/update.json --verify-tag --generate-notes
+          fi
