@@ -74,6 +74,16 @@ if ($installed_data && !$is_active) {
 	$wrapper_class .= ' disabled';
 }
 
+/**
+ * Do not show the "Remove" button for the extensions that cannot be installed back:
+ * the ones bundled in the plugin and the ones located in the theme.
+ */
+$can_delete = $can_install && $installed_data && (
+	$available_data
+	||
+	( empty( $installed_data['is']['theme'] ) && ! fw()->extensions->manager->is_bundled_extension( $name ) )
+);
+
 if (!$installed_data && !$is_compatible) {
 	$wrapper_class .= ' not-compatible';
 }
@@ -147,12 +157,7 @@ if (!$installed_data && !$is_compatible) {
 								<input class="button" type="submit" value="<?php esc_attr_e('Activate', 'fw'); ?>"/>
 							</form>
 							<?php
-							/**
-							 * Do not show the "Delete extension" button if the extension is not in the available list.
-							 * If you delete such extension you will not be able to install it back.
-							 * Most often these will be extensions located in the theme.
-							 */
-							if ($can_install && $available_data):
+							if ($can_delete):
 							?>
 							<form action="<?php echo esc_attr($link) ?>&sub-page=delete&extension=<?php echo esc_attr($name) ?>"
 							      method="post"
@@ -227,7 +232,7 @@ if (!$installed_data && !$is_compatible) {
 								unset($requirements);
 								?>"><?php _e('View Requirements', 'fw') ?></a>
 								&nbsp; <p class="fw-visible-xs-block"></p><?php
-									if ($can_install):
+									if ($can_delete):
 										?><a href="<?php echo esc_attr($link) ?>&sub-page=delete&extension=<?php echo esc_attr($name) ?>" class="button" ><?php _e('Remove', 'fw'); ?></a><?php
 									endif;
 								?>

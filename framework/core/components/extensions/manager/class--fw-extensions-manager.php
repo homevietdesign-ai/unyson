@@ -19,6 +19,22 @@ final class _FW_Extensions_Manager
 	private $default_thumbnail = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2PUsHf9DwAC8AGtfm5YCAAAAABJRU5ErkJgggAA';
 
 	/**
+	 * Extensions that are part of the plugin.
+	 * They cannot be downloaded again, so they must not be deleted or replaced.
+	 * @var string[]
+	 */
+	private static $bundled_extensions = array(
+		'blog',
+		'builder',
+		'shortcodes',
+		'page-builder',
+		'update',
+		'github-update',
+		'bitbucket-update',
+		'custom-update',
+	);
+
+	/**
 	 * @var FW_Access_Key
 	 */
 	private static $access_key;
@@ -187,7 +203,19 @@ final class _FW_Extensions_Manager
 	}
 
 	/**
-	 * Extensions available for download
+	 * If the extension is part of the plugin
+	 *
+	 * @param string $extension_name
+	 * @return bool
+	 *
+	 * @since 2.7.33
+	 */
+	public function is_bundled_extension( $extension_name ) {
+		return in_array( $extension_name, self::$bundled_extensions, true );
+	}
+
+	/**
+	 * Extensions available for download (registered by the theme)
 	 * @return array {name => data}
 	 *
 	 * @since 2.6.9
@@ -220,7 +248,7 @@ final class _FW_Extensions_Manager
 
 				foreach ( $register->_get_types( self::$access_key ) as $extension ) {
 					/** @var FW_Available_Extension $extension */
-					if ( isset( $available[ $extension->get_name() ] ) ) {
+					if ( isset( $available[ $extension->get_name() ] ) || $this->is_bundled_extension( $extension->get_name() ) ) {
 						trigger_error(
 							'Overwriting default extension "' . $extension->get_name() . '" is not allowed',
 							E_USER_WARNING
@@ -242,26 +270,6 @@ final class _FW_Extensions_Manager
 							'thumbnail'   => $extension->get_thumbnail(),
 							'download'    => $extension->get_download_source(),
 						);
-					}
-				}
-			}
-
-			{
-				$installed_extensions = $this->get_installed_extensions();
-				$supported_extensions = fw()->theme->manifest->get( 'supported_extensions', array() );
-
-				if ( isset( $installed_extensions['backup'] ) ) {
-					// make sure only Backup or Backups can be installed
-					unset( $available['backups'] );
-				}
-
-				foreach ( array( 'backup', 'styling', 'learning' ) as $obsolete_extension ) {
-					if (
-						! isset( $supported_extensions[ $obsolete_extension ] )
-						&&
-						! isset( $installed_extensions[ $obsolete_extension ] )
-					) {
-						unset( $available[ $obsolete_extension ] );
 					}
 				}
 			}
@@ -1180,6 +1188,8 @@ final class _FW_Extensions_Manager
 
 				if ( $cancel_on_error ) {
 					break;
+				} else {
+					continue;
 				}
 			}
 
@@ -1634,6 +1644,20 @@ final class _FW_Extensions_Manager
 
 			$extension_title = $this->get_extension_title($extension_name);
 
+			if ( $this->is_bundled_extension( $extension_name ) ) {
+				$result[ $extension_name ] = new WP_Error(
+					'bundled_extension',
+					sprintf( __( 'The "%s" extension is part of the plugin and cannot be deleted.', 'fw' ), $extension_title )
+				);
+				$has_errors = true;
+
+				if ( $cancel_on_error ) {
+					break;
+				} else {
+					continue;
+				}
+			}
+
 			if (!isset($installed_extensions[ $extension_name ])) {
 				// already deleted
 				$result[$extension_name] = true;
@@ -1705,7 +1729,8 @@ final class _FW_Extensions_Manager
 					array_keys(
 						array_diff_key(
 							$installed_extensions,
-							$this->get_used_extensions($extensions, array_keys($installed_extensions))
+							$this->get_used_extensions($extensions, array_keys($installed_extensions)),
+							array_flip( self::$bundled_extensions )
 						)
 					),
 					array()
@@ -1999,11 +2024,6 @@ final class _FW_Extensions_Manager
 			if ( ! empty( $available_extensions[ $extension_name ]['download']['opts']['plugin'] ) ) {
 
 			    $plugin_file = $available_extensions[ $extension_name ]['download']['opts']['plugin'];
-
-				// A small financial support for maintaining the plugin.
-				if ( 'translatepress-multilingual/index.php' === $plugin_file ) {
-					update_option( 'translatepress_affiliate_id', 1 );
-				}
 
 				activate_plugin( $plugin_file );
 
