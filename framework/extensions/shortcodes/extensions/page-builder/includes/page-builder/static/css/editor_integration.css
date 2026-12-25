@@ -19,3 +19,69 @@
 .page-builder-hide-button {
     margin: 5px 0 5px 10px !important;
 }
+
+/**
+ * Block editor: show the builder instead of the blocks canvas
+ */
+
+.fw-page-builder-in-block-editor .edit-post-header-toolbar, /* works only with blocks */
+.fw-page-builder-in-block-editor .edit-post-visual-editor,
+.fw-page-builder-in-block-editor .edit-post-text-editor,
+.fw-page-builder-in-block-editor .editor-visual-editor,
+.fw-page-builder-in-block-editor .editor-text-editor,
+.fw-page-builder-in-block-editor .edit-post-meta-boxes-main__presenter {
+    display: none !important;
+}
+
+/* the meta boxes area is a resizable and collapsible pane since WordPress 6.7 */
+.fw-page-builder-in-block-editor .edit-post-meta-boxes-main {
+    flex: 1 1 auto;
+    height: 100% !important;
+    max-height: none !important;
+    filter: none; /* with a filter, the full screen mode is limited to this area */
+}
+
+.fw-page-builder-in-block-editor .edit-post-layout__metaboxes {
+    display: block !important;
+    isolation: auto;
+}
+
+.fw-page-builder-in-block-editor #fw-options-box-page-builder-box > .postbox-header {
+    display: none;
+}
+
+.fw-page-builder-in-block-editor .fw-option-type-page-builder > .builder-items-types {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+input.fw-page-builder-title {
+    display: none;
+}
+
+.fw-page-builder-in-block-editor input.fw-page-builder-title {
+    display: block;
+    width: calc(100% - 30px);
+    margin: 15px;
+    padding: 8px 12px;
+    font-size: 24px;
+    line-height: 1.4;
+}
+
+/* Full screen: the block editor already fills the screen, so hide the sidebar and keep the header with the Publish button */
+
+.fw-page-builder-in-block-editor .fw-option-type-page-builder.builder-fullscreen {
+    position: static;
+    padding-top: 0;
+}
+
+.fw-page-builder-in-block-editor .fw-option-type-page-builder.builder-fullscreen > .builder-root-items {
+    max-height: none !important;
+    overflow: visible;
+}
+
+.fw-page-builder-in-block-editor .fw-option-type-builder-fullscreen-backdrop,
+.fw-page-builder-in-block-editor:has(.fw-option-type-page-builder.builder-fullscreen) .interface-interface-skeleton__sidebar {
+    display: none;
+}

@@ -62,8 +62,10 @@
 
 				this.elements.$useWpEditorBtn.show();
 				this.elements.$useBuilderBtn.hide();
-				this.gutenbergContainer.find(".block-editor-block-list__layout").hide();
-				this.gutenbergContainer.find(".block-editor-writing-flow__click-redirect").hide();
+
+				// the css hides the blocks canvas and opens the meta boxes area in its place
+				$( document.body ).addClass( 'fw-page-builder-in-block-editor' );
+				this.syncTitle();
 			}
 
 			// set the hidden to store that the builder is active
@@ -75,10 +77,7 @@
 
 			if ( this.isGutenberg() ) {
 
-				if ( $( '#editor' ).hasClass( 'page-builder-visible' ) ) {
-					this.gutenbergContainer.find(".block-editor-block-list__layout").show();
-					this.gutenbergContainer.find(".block-editor-writing-flow__click-redirect").show();
-				}
+				$( document.body ).removeClass( 'fw-page-builder-in-block-editor' );
 
 				this.elements.$useWpEditorBtn.hide();
 				this.elements.$useBuilderBtn.show();
@@ -94,6 +93,36 @@
 			//tinyMCE.get( gui.editorId ).execCommand("mceRepaint");
 
 			this.events.trigger( 'hide' );
+		},
+		/**
+		 * The title is inside the blocks canvas, which is hidden while the builder is active,
+		 * so the builder has its own title input.
+		 */
+		initTitle: function () {
+			if ( ! this.isGutenberg() || ! data.hasTitle ) {
+				return;
+			}
+
+			this.elements.$title = $( '<input type="text" class="fw-page-builder-title" autocomplete="off">' )
+				.attr( {placeholder: data.l10n.title, 'aria-label': data.l10n.title} )
+				.on( 'input', function () {
+					wp.data.dispatch( 'core/editor' ).editPost( {title: this.value} );
+				} );
+
+			this.elements.$builderBox.find( '> .inside' ).prepend( this.elements.$title );
+
+			wp.data.subscribe( _.bind( this.syncTitle, this ) );
+		},
+		syncTitle: function () {
+			if ( ! this.elements.$title ) {
+				return;
+			}
+
+			var title = wp.data.select( 'core/editor' ).getEditedPostAttribute( 'title' ) || '';
+
+			if ( this.elements.$title.val() !== title ) { // setting the same value moves the cursor
+				this.elements.$title.val( title );
+			}
 		},
 		initButtons: function () {
 
@@ -304,6 +333,7 @@
 				if ( 'page-builder' === data.builder.get( 'type' ) ) {
 
 					self.insertHidden();
+					self.initTitle();
 					self.bindEvents();
 					self.initPostContentUpdate();
 					self.removeScreenOptionsCheckbox();

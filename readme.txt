@@ -3,7 +3,7 @@ Contributors: unyson
 Tags: page builder, widgets, sidebar, backup, seo
 Requires at least: 4.4
 Tested up to: 6.0
-Stable tag: 2.8.1
+Stable tag: 2.8.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 
 == Changelog ==
+
+= 2.8.2 =
+* Page Builder in the block editor: the builder replaces the blocks right after pressing "Unyson Builder", without opening "Meta Boxes"
+* Page Builder in the block editor: fixed the full screen mode and the sticky elements bar
 
 = 2.8.1 =
 * Embedded in a theme: the translations are loaded, like in the plugin
