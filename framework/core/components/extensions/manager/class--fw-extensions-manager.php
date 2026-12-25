@@ -445,7 +445,7 @@ final class _FW_Extensions_Manager
 	}
 
 	/**
-	 * Copy all extensions from the temp backup directory to the framework extensions directory (recover)
+	 * Recover from the temp backup directory the extensions that are not part of the new plugin version
 	 * @internal
 	 */
 	public function _action_plugin_post_update()
@@ -472,23 +472,7 @@ final class _FW_Extensions_Manager
 		$error = false;
 
 		do {
-			if ($wp_filesystem->exists($extensions_dir)) {
-				/**
-				 * Make sure to remove framework initial extensions
-				 * The user do not need them because he already used the framework and has in backup the extensions he uses
-				 */
-				if (!$wp_filesystem->delete( $extensions_dir, true, 'd' )) {
-					$error = __( 'Cannot clear the extensions directory', 'fw' );
-					break;
-				}
-
-				if ( ! FW_WP_Filesystem::mkdir_recursive( $extensions_dir ) ) {
-					$error = __( 'Cannot recreate the extensions directory', 'fw' );
-					break;
-				}
-			}
-
-			if (true !== copy_dir($tmp_dir, $extensions_dir)) {
+			if (true !== $this->restore_missing_extensions($tmp_dir, $extensions_dir)) {
 				$error = __('Cannot recover the extensions', 'fw');
 				break;
 			}
@@ -500,6 +484,50 @@ final class _FW_Extensions_Manager
 			// extensions successfully recovered, the backup is not needed anymore
 			$wp_filesystem->delete($tmp_dir, true, 'd');
 		}
+	}
+
+	/**
+	 * The extensions that exist in both directories are not touched, because the plugin comes with their new version.
+	 * Only their sub-extensions are checked.
+	 *
+	 * @param string $backup_dir WP_Filesystem path
+	 * @param string $extensions_dir WP_Filesystem path
+	 *
+	 * @return bool
+	 */
+	private function restore_missing_extensions($backup_dir, $extensions_dir)
+	{
+		/** @var WP_Filesystem_Base $wp_filesystem */
+		global $wp_filesystem;
+
+		$files = $wp_filesystem->dirlist($backup_dir);
+
+		if (!is_array($files)) {
+			return false;
+		}
+
+		foreach ($files as $file) {
+			if ('d' !== $file['type']) {
+				continue;
+			}
+
+			$from = $backup_dir .'/'. $file['name'];
+			$to   = $extensions_dir .'/'. $file['name'];
+
+			if (!$wp_filesystem->exists($to)) {
+				if (!FW_WP_Filesystem::mkdir_recursive($to) || true !== copy_dir($from, $to)) {
+					return false;
+				}
+			} elseif (
+				$wp_filesystem->is_dir($from .'/extensions')
+				&&
+				!$this->restore_missing_extensions($from .'/extensions', $to .'/extensions')
+			) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	/**

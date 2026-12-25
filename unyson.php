@@ -3,7 +3,7 @@
  * Plugin Name: Unyson
  * Plugin URI: http://unyson.io/
  * Description: A free drag & drop framework that comes with a bunch of built in extensions that will help you develop premium themes fast & easy.
- * Version: 2.8.3
+ * Version: 2.8.4
  * Author: ThemeFuse
  * Author URI: http://themefuse.com
  * License: GPL2+
@@ -153,5 +153,8 @@ if (defined('FW')) {
 			}
 		}
 		_FW_Update_Hooks::_init();
+
+		require dirname( __FILE__ ) . '/github-update.php';
+		_FW_Github_Update::_init( __FILE__ );
 	}
 }

@@ -44,6 +44,7 @@ UNYSON_MODE=theme tests/vendor/bin/phpunit -c tests/phpunit.xml
 | `test-shortcodes.php` | Every shortcode renders without PHP warnings |
 | `test-options-storage.php` | Options of posts, terms and theme settings; who may save scripts |
 | `test-embedding.php` | Paths, URLs and translations as a plugin and embedded in a theme |
+| `test-plugin-update.php` | The update from GitHub; the extensions kept by an update |
 | `test-page-builder.php` | A page saved with the builder is displayed; the response of its "Save" button |
 
 New option types and shortcodes are picked up automatically. If one can't work without some parameter

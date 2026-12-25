@@ -15,10 +15,12 @@ This framework was created from the ground up by the team behind [ThemeFuse](htt
 
 ## Installation
 
-1. Open the WordPress dashboard **Plugins > Add New** menu.
-2. Type **Unyson** in the search field.
-3. Press the **Install** button and **activate** the plugin.
+1. Download `unyson.zip` from the [latest release](https://github.com/homevietdesign-ai/unyson/releases/latest). The plugin from wordpress.org is the original one, made by ThemeFuse.
+2. Upload it in the WordPress dashboard **Plugins > Add New > Upload Plugin** menu.
+3. **Activate** the plugin.
 4. Configure the plugin by going to the **Unyson menu**.
+
+New versions are offered in the WordPress **Updates** page, see [Release a new version](docs/release.md).
 
 Unyson can also be embedded in a theme, without installing the plugin: see [Embed Unyson in a theme](docs/embed-in-theme.md).
 

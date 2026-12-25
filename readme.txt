@@ -2,8 +2,9 @@
 Contributors: unyson
 Tags: page builder, widgets, sidebar, backup, seo
 Requires at least: 4.4
-Tested up to: 6.0
-Stable tag: 2.8.3
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 2.8.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +82,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 
 == Changelog ==
+
+= 2.8.4 =
+* The plugin is updated from the GitHub releases, in the usual WordPress "Plugins" and "Updates" pages
+* Fixed the plugin update that was replacing the new Page Builder, Shortcodes and Builder with the old ones
 
 = 2.8.3 =
 * Page Builder: new "Save" button in the builder header, saves the page without reloading it, in the classic and in the block editor
