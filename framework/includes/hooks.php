@@ -77,6 +77,33 @@
 	add_action( 'fw_option_types_init', '_action_fw_init_option_types' );
 
 	/**
+	 * Option types added after many themes had already created their own with the same (generic) names.
+	 * They are registered last, and only if the name is free, so the theme's option type is always used.
+	 *
+	 * @internal
+	 * @since 2.8.0
+	 */
+	function _action_fw_init_new_option_types() {
+		$registered = fw()->backend->get_option_types();
+
+		foreach ( array(
+			'link'                => 'FW_Option_Type_Link',
+			'unit'                => 'FW_Option_Type_Unit',
+			'spacing'             => 'FW_Option_Type_Spacing',
+			'border'              => 'FW_Option_Type_Border',
+			'button-group'        => 'FW_Option_Type_Button_Group',
+			'sortable-checkboxes' => 'FW_Option_Type_Sortable_Checkboxes',
+			'code-editor'         => 'FW_Option_Type_Code_Editor',
+		) as $type => $class ) {
+			if ( ! in_array( $type, $registered, true ) && ! class_exists( $class, false ) ) {
+				FW_Option_Type::register( $class, $type );
+			}
+		}
+	}
+
+	add_action( 'fw_option_types_init', '_action_fw_init_new_option_types', 9999 );
+
+	/**
 	 * Some option-types have add_action('wp_ajax_...')
 	 * so init all option-types if current request is ajax
 	 * @since 2.6.1

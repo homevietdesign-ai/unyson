@@ -1,0 +1,28 @@
+.fw-icon-list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 0 0 20px;
+	padding: 0;
+	list-style: none;
+}
+
+.fw-icon-list-horizontal {
+	flex-flow: row wrap;
+	gap: 10px 24px;
+}
+
+.fw-icon-list li {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+}
+
+.fw-icon-list li > i {
+	flex: none;
+	min-width: 1.2em;
+	text-align: center;
+	color: var(--fw-icon-list-color, currentColor);
+}

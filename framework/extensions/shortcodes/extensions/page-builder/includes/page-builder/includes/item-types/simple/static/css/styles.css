@@ -25,13 +25,15 @@
 }
 
 /* Icon */
-.pb-item-type-simple > img {
+.pb-item-type-simple > img,
+.pb-item-type-simple > svg {
 	width: 16px;
 	height: 16px;
 	margin-right: 9px;
 	vertical-align: text-bottom;
 }
-body.rtl .pb-item-type-simple > img {
+body.rtl .pb-item-type-simple > img,
+body.rtl .pb-item-type-simple > svg {
 	margin-left: 9px;
 	margin-right: 0;
 }

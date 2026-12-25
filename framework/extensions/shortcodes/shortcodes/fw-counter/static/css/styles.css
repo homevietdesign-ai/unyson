@@ -1,0 +1,19 @@
+.fw-counter {
+	margin-bottom: 20px;
+}
+
+.fw-counter-left { text-align: left; }
+.fw-counter-center { text-align: center; }
+.fw-counter-right { text-align: right; }
+
+.fw-counter-icon {
+	font-size: 32px;
+	line-height: 1.4;
+}
+
+.fw-counter-number {
+	font-size: 44px;
+	font-weight: bold;
+	line-height: 1.2;
+	font-variant-numeric: tabular-nums;
+}

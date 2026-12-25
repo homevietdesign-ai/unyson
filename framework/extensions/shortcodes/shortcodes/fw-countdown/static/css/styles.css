@@ -1,0 +1,39 @@
+.fw-countdown {
+	margin-bottom: 20px;
+}
+
+.fw-countdown-parts {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 12px;
+}
+
+.fw-countdown [hidden] {
+	display: none;
+}
+
+.fw-countdown-part {
+	min-width: 76px;
+	padding: 12px 8px;
+	text-align: center;
+	background: #f2f2f2;
+	color: #333;
+	border-radius: 4px;
+}
+
+.fw-countdown-number {
+	display: block;
+	font-size: 32px;
+	font-weight: bold;
+	line-height: 1.2;
+	font-variant-numeric: tabular-nums;
+}
+
+.fw-countdown-label {
+	font-size: 13px;
+}
+
+.fw-countdown-expired {
+	text-align: center;
+}

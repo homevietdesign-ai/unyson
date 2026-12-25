@@ -20,6 +20,8 @@ class TestsUnysonAllOptionTypes extends WP_Unyson_UnitTestCase {
 			'radio'           => array( 'choices' => $choices ),
 			'radio-text'      => array( 'choices' => $choices ),
 			'checkboxes'      => array( 'choices' => $choices ),
+			'button-group'    => array( 'choices' => $choices ),
+			'sortable-checkboxes' => array( 'choices' => $choices ),
 			'image-picker'    => array( 'choices' => array( 'a' => $image, 'b' => $image ) ),
 			'multi-select'    => array( 'population' => 'array', 'choices' => $choices ),
 			'multi'           => array( 'inner-options' => array( 'inner' => $text ) ),

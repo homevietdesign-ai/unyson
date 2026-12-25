@@ -1,0 +1,66 @@
+.fw-social {
+	display: flex;
+	flex-wrap: wrap;
+	gap: calc(var(--fw-social-size, 40px) / 5);
+	margin: 0 0 20px;
+	padding: 0;
+	list-style: none;
+}
+
+.fw-social-center { justify-content: center; }
+.fw-social-right { justify-content: flex-end; }
+
+.fw-social li {
+	--fw-social-color: #333;
+	margin: 0;
+	padding: 0;
+}
+
+.fw-social li a {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--fw-social-size, 40px);
+	height: var(--fw-social-size, 40px);
+	font-size: calc(var(--fw-social-size, 40px) / 2);
+	line-height: 1;
+	color: #fff;
+	text-decoration: none;
+	background: var(--fw-social-color);
+}
+
+.fw-social-circle li a { border-radius: 50%; }
+.fw-social-square li a { border-radius: 4px; }
+
+.fw-social-plain li a {
+	color: var(--fw-social-color);
+	background: none;
+}
+
+.fw-social li a:hover,
+.fw-social li a:focus {
+	opacity: .85;
+}
+
+.fw-social svg {
+	width: 1em;
+	height: 1em;
+}
+
+.fw-social .fw-social-text {
+	font-family: Arial, sans-serif;
+	font-size: .7em;
+	font-weight: bold;
+	letter-spacing: -.02em;
+}
+
+.fw-social .fw-social-facebook { --fw-social-color: #1877f2; }
+.fw-social .fw-social-zalo { --fw-social-color: #0068ff; }
+.fw-social .fw-social-youtube { --fw-social-color: #f00; }
+.fw-social .fw-social-tiktok { --fw-social-color: #000; }
+.fw-social .fw-social-instagram { --fw-social-color: #d62976; }
+.fw-social .fw-social-x { --fw-social-color: #000; }
+.fw-social .fw-social-linkedin { --fw-social-color: #0a66c2; }
+.fw-social .fw-social-pinterest { --fw-social-color: #bd081c; }
+.fw-social .fw-social-telegram { --fw-social-color: #229ed9; }
+.fw-social .fw-social-whatsapp { --fw-social-color: #128c7e; }

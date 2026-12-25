@@ -1,0 +1,8 @@
+textarea.fw-option-type-code-editor {
+	width: 100%;
+}
+
+.fw-option-type-code-editor + .CodeMirror {
+	height: auto;
+	border: 1px solid #dcdcde;
+}

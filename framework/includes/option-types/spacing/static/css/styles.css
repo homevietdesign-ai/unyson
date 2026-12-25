@@ -1,0 +1,48 @@
+.fw-option-type-spacing {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 6px;
+}
+
+.fw-option-type-spacing .fw-option-spacing-side {
+	width: 64px;
+	text-align: center;
+}
+
+.fw-option-type-spacing .fw-option-spacing-side input {
+	width: 100%;
+	margin: 0;
+}
+
+.fw-option-type-spacing .fw-option-spacing-side label {
+	display: block;
+	margin-top: 2px;
+	font-size: 11px;
+	color: #646970;
+}
+
+.fw-option-type-spacing select.fw-option-unit-select {
+	width: auto !important; /* the framework makes selects full width */
+	min-width: 64px;
+	margin: 0;
+}
+
+.fw-option-type-spacing .fw-option-spacing-link {
+	display: inline-flex;
+	align-items: center;
+	padding: 0 6px;
+}
+
+.fw-option-type-spacing .fw-option-spacing-link .dashicons {
+	width: 20px;
+	height: 20px;
+	font-size: 20px;
+	line-height: 1;
+}
+
+.fw-option-type-spacing .fw-option-spacing-link.is-linked {
+	color: #fff;
+	background: #2271b1;
+	border-color: #2271b1;
+}

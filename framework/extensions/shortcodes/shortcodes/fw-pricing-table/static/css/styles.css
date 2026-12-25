@@ -1,0 +1,88 @@
+.fw-pricing {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 24px;
+	margin-bottom: 20px;
+}
+
+.fw-pricing-plan {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	padding: 32px 24px;
+	text-align: center;
+	color: #333;
+	background: #fff;
+	border: 1px solid #cfcfcf;
+	border-radius: 6px;
+}
+
+.fw-pricing-featured {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.fw-pricing-badge {
+	position: absolute;
+	top: 0;
+	left: 50%;
+	padding: 4px 14px;
+	font-size: 12px;
+	line-height: 1.4;
+	white-space: nowrap;
+	color: #fff;
+	background: #2271b1;
+	border-radius: 100px;
+	transform: translate(-50%, -50%);
+}
+
+.fw-pricing-name {
+	margin: 0 0 8px;
+	font-size: 20px;
+}
+
+.fw-pricing-amount {
+	font-size: 36px;
+	font-weight: bold;
+	line-height: 1.2;
+}
+
+.fw-pricing ul.fw-pricing-features {
+	flex: 1;
+	margin: 20px 0;
+	padding: 0;
+	list-style: none;
+	text-align: left;
+}
+
+.fw-pricing-features li {
+	display: flex;
+	gap: 8px;
+	align-items: baseline;
+	margin: 0;
+	padding: 6px 0;
+}
+
+.fw-pricing-yes .fa {
+	color: #1a7f37;
+}
+
+.fw-pricing-no {
+	color: #757575;
+}
+
+.fw-pricing-plan .fw-pricing-button {
+	display: block;
+	margin-top: auto;
+	padding: 10px 16px;
+	color: #fff;
+	text-decoration: none;
+	background: #2271b1;
+	border-radius: 4px;
+}
+
+.fw-pricing-plan .fw-pricing-button:hover,
+.fw-pricing-plan .fw-pricing-button:focus {
+	color: #fff;
+	background: #135e96;
+}

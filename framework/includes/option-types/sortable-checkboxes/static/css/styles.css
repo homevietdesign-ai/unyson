@@ -1,0 +1,32 @@
+.fw-option-type-sortable-checkboxes {
+	margin: 0;
+}
+
+.fw-option-type-sortable-checkboxes li {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0 0 -1px;
+	padding: 6px 8px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+}
+
+.fw-option-type-sortable-checkboxes li label {
+	flex: 1;
+}
+
+.fw-option-type-sortable-checkboxes .fw-option-sortable-handle {
+	color: #a7aaad;
+	cursor: move;
+}
+
+.fw-option-type-sortable-checkboxes .button-link {
+	color: #646970;
+	text-decoration: none;
+}
+
+.fw-option-type-sortable-checkboxes li:first-child .fw-option-sortable-up,
+.fw-option-type-sortable-checkboxes li:last-child .fw-option-sortable-down {
+	visibility: hidden;
+}

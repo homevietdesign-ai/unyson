@@ -1,0 +1,38 @@
+.fw-progress-bars {
+	margin-bottom: 20px;
+}
+
+.fw-progress-bar + .fw-progress-bar {
+	margin-top: 16px;
+}
+
+.fw-progress-bar-header {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 6px;
+}
+
+.fw-progress-bar-track {
+	height: var(--fw-progress-height, 10px);
+	background: #e6e6e6;
+	border-radius: 100px;
+	overflow: hidden;
+}
+
+.fw-progress-bar-fill {
+	height: 100%;
+	background: #2271b1;
+	border-radius: inherit;
+	transition: transform 1s ease-out;
+}
+
+/* added from js until the bar is visible on screen */
+.fw-progress-bar-fill.fw-is-waiting {
+	transform: translateX(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fw-progress-bar-fill {
+		transition: none;
+	}
+}
