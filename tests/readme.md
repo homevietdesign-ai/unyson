@@ -24,6 +24,13 @@ tests/vendor/bin/phpunit -c tests/phpunit.xml
 To use another WordPress version, pass it to the script and set the `WP_TESTS_DIR` it prints at the end.
 Set `WP_MULTISITE=1` to test on a multisite.
 
+Unyson must work both as a plugin and embedded in a theme, so run the tests in both modes.
+`UNYSON_MODE=theme` copies `framework/` into a temporary theme and does not load the plugin:
+
+```bash
+UNYSON_MODE=theme tests/vendor/bin/phpunit -c tests/phpunit.xml
+```
+
 ## What is covered
 
 | File | Checks |
@@ -36,6 +43,7 @@ Set `WP_MULTISITE=1` to test on a multisite.
 | `test-new-shortcodes.php` | The html of the `fw_*` shortcodes |
 | `test-shortcodes.php` | Every shortcode renders without PHP warnings |
 | `test-options-storage.php` | Options of posts, terms and theme settings; who may save scripts |
+| `test-embedding.php` | Paths, URLs and translations as a plugin and embedded in a theme |
 | `test-page-builder.php` | A page saved with the builder is displayed |
 
 New option types and shortcodes are picked up automatically. If one can't work without some parameter
