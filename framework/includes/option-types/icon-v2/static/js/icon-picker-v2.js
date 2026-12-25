@@ -528,6 +528,7 @@
 		syncFavoritesToServer: function() {
 			jQuery.post(ajaxurl, {
 				action: 'fw_icon_v2_update_favorites',
+				nonce: fw_icon_v2_data.favorites_nonce,
 				favorites: JSON.stringify(_.uniq(this.currentFavorites)),
 			})
 		},

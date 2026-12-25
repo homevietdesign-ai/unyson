@@ -939,6 +939,24 @@ final class _FW_Extensions_Manager
 		echo '</div>';
 	}
 
+	/**
+	 * Extensions names from the `extension` query parameter
+	 * @return array {'ext_1' => array(), 'ext_2' => array(), ...}
+	 */
+	private function get_extensions_from_query() {
+		return array_fill_keys(
+			array_filter(
+				array_map( 'trim', explode( ',', (string) FW_Request::GET( 'extension', '' ) ) ),
+				array( __CLASS__, 'is_valid_extension_name' )
+			),
+			array()
+		);
+	}
+
+	private static function is_valid_extension_name( $name ) {
+		return (bool) preg_match( '/^[a-z0-9_-]+$/iD', $name );
+	}
+
 	private function display_install_page()
 	{
 		$flash_id = 'fw_extensions_install';
@@ -972,13 +990,7 @@ final class _FW_Extensions_Manager
 		} else {
 			$supported = false;
 
-			$extensions = array_fill_keys(
-				array_map( 'trim', explode( ',', FW_Request::GET( 'extension', '' ) )),
-				array()
-			);
-
-			// activate already installed extensions
-			$this->activate_extensions($extensions);
+			$extensions = $this->get_extensions_from_query();
 		}
 
 		{
@@ -1004,6 +1016,11 @@ final class _FW_Extensions_Manager
 					fw_get_framework_directory('/extensions'), fw_current_url(), array($nonce['name'])
 				)) {
 					break;
+				}
+
+				if (!$supported) {
+					// activate already installed extensions
+					$this->activate_extensions($extensions);
 				}
 
 				$install_result = $this->install_extensions($extensions, array('verbose' => $skin));
@@ -1455,7 +1472,7 @@ final class _FW_Extensions_Manager
 			return;
 		}
 
-		$extensions = array_fill_keys(array_map('trim', explode(',', FW_Request::GET('extension', ''))), array());
+		$extensions = $this->get_extensions_from_query();
 
 		{
 			$skin = new _FW_Extensions_Delete_Upgrader_Skin(array(
@@ -1913,7 +1930,7 @@ final class _FW_Extensions_Manager
 			}
 
 			$activation_result = $this->activate_extensions(
-				array_fill_keys(explode(',', $_GET['extension']), array())
+				$this->get_extensions_from_query()
 			);
 
 			if (is_wp_error($activation_result)) {
@@ -2146,7 +2163,7 @@ final class _FW_Extensions_Manager
 			}
 
 			$deactivation_result = $this->deactivate_extensions(
-				array_fill_keys(explode(',', $_GET['extension']), array())
+				$this->get_extensions_from_query()
 			);
 
 			if (is_wp_error($deactivation_result)) {

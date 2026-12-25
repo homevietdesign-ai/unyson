@@ -3,10 +3,11 @@
  * Plugin Name: Unyson
  * Plugin URI: http://unyson.io/
  * Description: A free drag & drop framework that comes with a bunch of built in extensions that will help you develop premium themes fast & easy.
- * Version: 2.7.31
+ * Version: 2.7.32
  * Author: ThemeFuse
  * Author URI: http://themefuse.com
  * License: GPL2+
+ * Update URI: https://github.com/homevietdesign-ai/unyson
  * Text Domain: fw
  * Domain Path: /framework/languages
  */

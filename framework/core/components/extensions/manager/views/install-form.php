@@ -26,7 +26,7 @@ $count = count($extension_titles);
 
 <ul class="ul-disc">
 	<?php foreach ($extension_titles as $extension_title): ?>
-		<li><strong><?php echo $extension_title; ?></strong></li>
+		<li><strong><?php echo esc_html($extension_title); ?></strong></li>
 	<?php endforeach; ?>
 </ul>
 

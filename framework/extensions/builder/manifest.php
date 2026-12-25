@@ -3,8 +3,7 @@
 $manifest = array();
 
 $manifest['name'] = __( 'Builder', 'fw' );
-$manifest['version'] = '1.2.12';
-$manifest['github_update'] = 'ThemeFuse/Unyson-Builder-Extension';
+$manifest['version'] = '1.2.13';
 $manifest['github_repo'] = 'https://github.com/ThemeFuse/Unyson-Builder-Extension';
 $manifest['uri'] = 'http://manual.unyson.io/en/latest/extension/builder/index.html';
 $manifest['author'] = 'ThemeFuse';

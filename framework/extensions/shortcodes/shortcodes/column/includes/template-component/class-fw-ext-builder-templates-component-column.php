@@ -100,6 +100,7 @@ class FW_Ext_Builder_Templates_Component_Column extends FW_Ext_Builder_Templates
 			'fw-option-builder-templates-'. $this->get_type(),
 			'_fw_option_type_builder_templates_'. $this->get_type(),
 			array(
+				'nonce' => $this->create_nonce(),
 				'l10n' => array(
 					'template_name' => __('Template Name', 'fw'),
 					'save_template' => __('Save Column', 'fw'),
@@ -154,9 +155,7 @@ class FW_Ext_Builder_Templates_Component_Column extends FW_Ext_Builder_Templates
 	 */
 	public function _action_ajax_save_template()
 	{
-		if (!current_user_can('edit_posts')) {
-			wp_send_json_error();
-		}
+		$this->verify_write_request();
 
 		$builder_type = (string)FW_Request::POST('builder_type');
 
@@ -166,7 +165,7 @@ class FW_Ext_Builder_Templates_Component_Column extends FW_Ext_Builder_Templates
 
 		$template = array(
 			'title' => trim((string)FW_Request::POST('template_name')),
-			'json' => trim((string)FW_Request::POST($this->get_type() .'_json')),
+			'json' => $this->filter_untrusted_json(trim((string)FW_Request::POST($this->get_type() .'_json'))),
 			'created' => time(),
 		);
 
@@ -217,9 +216,7 @@ class FW_Ext_Builder_Templates_Component_Column extends FW_Ext_Builder_Templates
 	 */
 	public function _action_ajax_delete_template()
 	{
-		if (!current_user_can('edit_posts')) {
-			wp_send_json_error();
-		}
+		$this->verify_write_request();
 
 		$builder_type = (string)FW_Request::POST('builder_type');
 

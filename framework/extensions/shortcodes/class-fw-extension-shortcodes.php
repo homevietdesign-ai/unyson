@@ -118,6 +118,10 @@ class FW_Extension_Shortcodes extends FW_Extension
 	 * @since 1.3.19
 	 */
 	public function send_wp_shortcodes_data() {
+		if ( ! fw_current_user_can_use_options() ) {
+			wp_send_json_error( null, 403 );
+		}
+
 		wp_send_json_success(
 			$this->collect_shortcodes_data()
 		);

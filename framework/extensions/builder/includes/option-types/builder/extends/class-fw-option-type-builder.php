@@ -471,6 +471,7 @@ abstract class FW_Option_Type_Builder extends FW_Option_Type {
 				'fw-option-builder-fullscreen',
 				'_fw_option_type_builder_fullscreen',
 				array(
+					'nonce' => wp_create_nonce( 'fw_builder_fullscreen' ),
 					'l10n' => array(
 						'fullscreen'      => __( 'Full Screen', 'fw' ),
 						'exit_fullscreen' => __( 'Exit Full Screen', 'fw' ),

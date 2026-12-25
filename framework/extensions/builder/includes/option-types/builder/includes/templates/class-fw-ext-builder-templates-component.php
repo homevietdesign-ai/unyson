@@ -34,6 +34,42 @@ abstract class FW_Ext_Builder_Templates_Component
 	public function _init() {}
 
 	/**
+	 * Nonce required by the ajax actions that change the saved templates
+	 * @return string
+	 * @since 1.2.13
+	 */
+	protected function create_nonce()
+	{
+		return wp_create_nonce('fw_builder_templates');
+	}
+
+	/**
+	 * Stop the ajax request if the user is not allowed to change the saved templates
+	 * @since 1.2.13
+	 */
+	protected function verify_write_request()
+	{
+		if (
+			!current_user_can('edit_posts')
+			||
+			!check_ajax_referer('fw_builder_templates', 'nonce', false)
+		) {
+			wp_send_json_error(null, 403);
+		}
+	}
+
+	/**
+	 * Templates are shared between all users, an administrator can load a template saved by a contributor
+	 * @param string $json
+	 * @return string
+	 * @since 1.2.13
+	 */
+	protected function filter_untrusted_json($json)
+	{
+		return current_user_can('unfiltered_html') ? $json : fw_kses_deep($json);
+	}
+
+	/**
 	 * @param string $builder_type Builder option type
 	 * @return bool
 	 */

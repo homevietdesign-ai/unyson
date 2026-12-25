@@ -188,7 +188,35 @@ class FW_Shortcode {
 			}
 		}
 
+		if ( ! $this->is_trusted_content() ) {
+			$atts = fw_kses_deep( $atts );
+		}
+
 		return $this->_render( $atts, $content );
+	}
+
+	/**
+	 * Shortcodes attributes are encoded, so WordPress can't filter the html from them on post save.
+	 * Do not output unfiltered html if it was written by an user who doesn't have the `unfiltered_html` capability.
+	 *
+	 * @return bool
+	 * @since 1.3.33
+	 */
+	private function is_trusted_content() {
+		global $post;
+
+		if ( ! $post instanceof WP_Post ) {
+			$trusted = true; // widgets, theme code
+		} elseif ( user_can( (int) $post->post_author, 'unfiltered_html' ) ) {
+			$trusted = true;
+		} else {
+			// The entire content is generated from the builder value and that was last saved by a trusted user
+			$trusted = get_post_meta( $post->ID, '_fw_unfiltered_html', true )
+				&& ( $page_builder = fw_ext( 'page-builder' ) )
+				&& $page_builder->is_builder_post( $post->ID );
+		}
+
+		return (bool) apply_filters( 'fw_ext_shortcodes_is_trusted_content', $trusted, $post, $this->tag );
 	}
 
 	/**

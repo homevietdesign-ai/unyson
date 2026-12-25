@@ -93,6 +93,7 @@
 					url: ajaxurl,
 					data: {
 						'action': 'fw_builder_templates_column_delete',
+						'nonce': localized.nonce,
 						'builder_type': builder.get('type'),
 						'template_id': templateId
 					}
@@ -140,6 +141,7 @@
 							url: ajaxurl,
 							data: {
 								'action': 'fw_builder_templates_column_save',
+								'nonce': localized.nonce,
 								'template_name': values.template_name,
 								'column_json': JSON.stringify(data.model),
 								'builder_type': data.builder.get('type')

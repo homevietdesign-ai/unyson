@@ -118,6 +118,17 @@ class FW_Shortcode_Calendar extends FW_Shortcode
 	{
 		$this->load_data();
 		$data_provider = FW_Request::POST('data_provider');
+
+		if (
+			!is_string($data_provider)
+			||
+			empty($this->data[$data_provider]['callback'])
+			||
+			!is_callable($this->data[$data_provider]['callback'])
+		) {
+			wp_send_json_error(null, 400);
+		}
+
 		$result = call_user_func($this->data[$data_provider]['callback'], FW_Request::POST());
 		wp_send_json_success($result);
 	}

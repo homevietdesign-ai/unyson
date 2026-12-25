@@ -75,6 +75,7 @@
 					url: ajaxurl,
 					data: {
 						'action': 'fw_builder_templates_full_delete',
+						'nonce': localized.nonce,
 						'builder_type': builder.get('type'),
 						'template_id': templateId
 					}
@@ -115,6 +116,7 @@
 						url: ajaxurl,
 						data: {
 							'action': 'fw_builder_templates_full_save',
+							'nonce': localized.nonce,
 							'template_name': values.template_name,
 							'builder_json': JSON.stringify(builder.rootItems),
 							'builder_type': builder.get('type')

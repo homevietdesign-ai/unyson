@@ -359,7 +359,7 @@ class FW_Db_Options_Model_Term extends FW_Db_Options_Model {
 				$term_id
 			) ) )
 			&&
-			( $value = unserialize( $value[0] ) )
+			( $value = unserialize( $value[0], array( 'allowed_classes' => false ) ) )
 		) {
 			$wpdb->delete( $old_table_name, array( 'fw_term_id' => $term_id ), array( '%d' ) );
 

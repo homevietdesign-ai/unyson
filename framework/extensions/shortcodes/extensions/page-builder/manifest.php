@@ -14,7 +14,7 @@ $manifest['github_repo'] = 'https://github.com/ThemeFuse/Unyson-PageBuilder-Exte
 $manifest['uri'] = 'http://manual.unyson.io/en/latest/extension/builder/index.html;';
 $manifest['author'] = 'ThemeFuse';
 $manifest['author_uri'] = 'http://themefuse.com/';
-$manifest['version']       = '1.6.19';
+$manifest['version']       = '1.6.20';
 $manifest['display']       = true;
 $manifest['standalone']    = true;
 $manifest['requirements']  = array(
@@ -31,5 +31,3 @@ $manifest['requirements']  = array(
 		),
 	),
 );
-
-$manifest['github_update'] = 'ThemeFuse/Unyson-PageBuilder-Extension';

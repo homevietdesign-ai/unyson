@@ -17,7 +17,7 @@ $count = count($extension_names);
 
 <ul class="ul-disc">
 	<?php foreach ($extension_names as $extension_name): ?>
-		<li><strong><?php echo fw()->extensions->manager->get_extension_title($extension_name); ?></strong></li>
+		<li><strong><?php echo esc_html(fw()->extensions->manager->get_extension_title($extension_name)); ?></strong></li>
 	<?php endforeach; ?>
 </ul>
 

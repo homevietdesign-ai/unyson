@@ -262,7 +262,7 @@ final class _FW_Component_Theme {
 							jQuery.ajax({
 								url: "' . admin_url( 'admin-ajax.php' ) . '",
 								type: "POST",
-								data: {fw_brz_admin_notice: 1, action: "fw_brz_dismiss_notice"}
+								data: {fw_brz_admin_notice: 1, action: "fw_brz_dismiss_notice", nonce: "' . wp_create_nonce( 'fw_brz_dismiss_notice' ) . '"}
 							});
 						});
 					});
@@ -274,6 +274,14 @@ final class _FW_Component_Theme {
 	 * @internal
 	 */
 	public function _action_ajax_brz_dismiss_notice() {
+
+		if (
+			! current_user_can( 'install_plugins' )
+			||
+			! check_ajax_referer( 'fw_brz_dismiss_notice', 'nonce', false )
+		) {
+			wp_send_json_error( null, 403 );
+		}
 
 		$expiration = 10 * ( 60 * 60 * 24 );
 
