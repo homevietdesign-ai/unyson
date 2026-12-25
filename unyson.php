@@ -82,6 +82,7 @@ if (defined('FW')) {
 			load_plugin_textdomain( 'fw', false, plugin_basename( dirname( __FILE__ ) ) . '/framework/languages' );
 		}
 		add_action( 'fw_before_init', '_action_fw_textdomain', 3 );
+		add_action( 'change_locale', '_action_fw_textdomain' ); // old WordPress versions don't reload it by themselves
 
 		/** @internal */
 		function _filter_fw_tmp_dir( $dir ) {
