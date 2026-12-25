@@ -66,3 +66,17 @@ add_filter( 'fw_ext_shortcodes_disable_shortcodes', function ( $tags ) {
 	return array_merge( $tags, array( 'fw_countdown' ) );
 } );
 ```
+
+## Admin Name
+
+The popup of every Page Builder element (sections, columns and all the shortcodes, including the ones from the theme) starts with an "Admin Name" option. The name is displayed in the builder before the element title, and is copied when the element is duplicated or saved as a template.
+
+It's saved in the builder json as `fw-admin-name`, next to `atts`, so shortcode views don't receive it.
+
+Remove it, or change its label:
+
+```php
+add_filter( 'fw:ext:page-builder:admin-name-option', '__return_false' );
+```
+
+If the theme overwrites the `scripts.js` of the section or column builder item, copy the `fwPageBuilderAdminName` calls from the original file to have the option there too.

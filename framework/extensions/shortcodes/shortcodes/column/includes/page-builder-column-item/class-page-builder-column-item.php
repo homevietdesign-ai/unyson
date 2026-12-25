@@ -30,14 +30,14 @@ class Page_Builder_Column_Item extends Page_Builder_Item {
 			$this->get_builder_type() . '_item_type_' . $this->get_type(),
 			$column_shortcode->get_uri( '/includes/page-builder-column-item/static/css/styles.css' ),
 			array(),
-			fw()->theme->manifest->get_version()
+			fw()->manifest->get_version() . '-' . fw()->theme->manifest->get_version()
 		);
 
 		wp_enqueue_script(
 			$this->get_builder_type() . '_item_type_' . $this->get_type(),
 			$column_shortcode->get_uri( '/includes/page-builder-column-item/static/js/scripts.js' ),
 			array( 'fw-events', 'underscore' ),
-			fw()->theme->manifest->get_version(),
+			fw()->manifest->get_version() . '-' . fw()->theme->manifest->get_version(),
 			true
 		);
 

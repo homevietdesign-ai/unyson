@@ -49,6 +49,7 @@
 				/**/'<div class="panel fw-row">' +
 				/**//**/'<div class="panel-left fw-col-xs-6">' +
 				/**//**//**/'<div class="width-changer"></div>' +
+				/**//**//**/'<%= adminName %>' +
 				/**//**/'</div>' +
 				/**//**/'<div class="panel-right fw-col-xs-6">' +
 				/**//**//**/'<div class="controls">' +
@@ -67,7 +68,11 @@
 				'</div>'
 			),
 			render: function() {
-				this.defaultRender(this.initOptions.templateData);
+				this.defaultRender(
+					jQuery.extend({}, this.initOptions.templateData, {
+						adminName: fwPageBuilderAdminName.getTitleHtml(this.model, '')
+					})
+				);
 
 				this.$('.width-changer').append(this.widthChangerView.$el);
 				this.widthChangerView.delegateEvents();
@@ -93,7 +98,9 @@
 			lazyInitModal: function () {
 				this.lazyInitModal = function (){};
 
-				if (_.isEmpty(this.initOptions.modalOptions)) {
+				var modalOptions = fwPageBuilderAdminName.addOption(this.initOptions.modalOptions);
+
+				if (_.isEmpty(modalOptions)) {
 					return;
 				}
 
@@ -106,14 +113,14 @@
 
 				this.modal = new fw.OptionsModal({
 					title: itemData().l10n.title,
-					options: this.initOptions.modalOptions,
-					values: this.model.get('atts'),
+					options: modalOptions,
+					values: fwPageBuilderAdminName.getModalValues(this.model),
 					size: this.initOptions.modalSize,
 					headerElements: itemData().header_elements
 				}, eventData.modalSettings);
 
 				this.listenTo(this.modal, 'change:values', function (modal, values) {
-					this.model.set('atts', values);
+					fwPageBuilderAdminName.setModalValues(this.model, values);
 				});
 
 				this.listenTo(this.modal, {
@@ -224,7 +231,7 @@
 					modalOptions: itemData().options,
 					modalSize: itemData().popup_size,
 					templateData: {
-						hasOptions: !! itemData().options,
+						hasOptions: fwPageBuilderAdminName.enabled || !! itemData().options,
 						edit : itemData().l10n.edit,
 						duplicate : itemData().l10n.duplicate,
 						remove : itemData().l10n.remove,
