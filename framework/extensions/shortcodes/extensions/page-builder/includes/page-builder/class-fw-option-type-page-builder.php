@@ -134,6 +134,31 @@ class FW_Option_Type_Page_Builder extends FW_Option_Type_Builder
 					'builderTemplates' => $builder_templates,
 				)
 			);
+
+			wp_enqueue_script(
+				'fw-option-type-' . $this->get_type() . '-ajax-save',
+				$static_uri . '/js/ajax-save.js',
+				array( 'jquery', 'underscore', 'fw-events', 'fw-option-builder' ),
+				$version,
+				true
+			);
+
+			wp_localize_script(
+				'fw-option-type-' . $this->get_type() . '-ajax-save',
+				'_fw_page_builder_ajax_save',
+				array(
+					'l10n'       => array(
+						// The first ones are translated by WordPress
+						'save'   => __( 'Save' ),
+						'saving' => __( 'Saving…', 'fw' ),
+						'saved'  => __( 'Saved' ),
+						'error'  => __( 'Not saved. Check your connection and that you are still logged in, then try again.', 'fw' ),
+						'empty'  => __( 'Not saved. Add a title, then try again.', 'fw' ),
+					),
+					'optionId'   => $option['attr']['id'],
+					'requestKey' => FW_Extension_Page_Builder::AJAX_SAVE_KEY,
+				)
+			);
 		}
 
 		if ( apply_filters(

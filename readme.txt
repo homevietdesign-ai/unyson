@@ -3,7 +3,7 @@ Contributors: unyson
 Tags: page builder, widgets, sidebar, backup, seo
 Requires at least: 4.4
 Tested up to: 6.0
-Stable tag: 2.8.2
+Stable tag: 2.8.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 
 == Changelog ==
+
+= 2.8.3 =
+* Page Builder: new "Save" button in the builder header, saves the page without reloading it, in the classic and in the block editor
+* Page Builder in the block editor: fixed the "Unyson Builder" button that was sometimes missing after the page load
 
 = 2.8.2 =
 * Page Builder in the block editor: the builder replaces the blocks right after pressing "Unyson Builder", without opening "Meta Boxes"

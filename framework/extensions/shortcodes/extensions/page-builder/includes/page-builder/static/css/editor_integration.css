@@ -85,3 +85,32 @@ input.fw-page-builder-title {
 .fw-page-builder-in-block-editor:has(.fw-option-type-page-builder.builder-fullscreen) .interface-interface-skeleton__sidebar {
     display: none;
 }
+
+/** "Save" button in the builder header */
+
+.fw-option-type-builder > .builder-items-types > .fw-builder-header-tools > .fw-page-builder-ajax-save-wrapper {
+    float: right;
+    display: flex;
+    align-items: center;
+    max-width: calc(100% - 270px); /* leave space for Undo, Redo and Templates */
+    min-height: 40px;
+    margin: -10px 20px -10px 0;
+}
+
+body.rtl .fw-option-type-builder > .builder-items-types > .fw-builder-header-tools > .fw-page-builder-ajax-save-wrapper {
+    float: left;
+    margin: -10px 0 -10px 20px;
+}
+
+.fw-page-builder-ajax-save-wrapper .button {
+    flex-shrink: 0;
+}
+
+.fw-page-builder-ajax-save-status {
+    margin: 0 10px;
+    color: #646970;
+}
+
+.fw-page-builder-ajax-save-status[data-status="error"] {
+    color: #b32d2e;
+}

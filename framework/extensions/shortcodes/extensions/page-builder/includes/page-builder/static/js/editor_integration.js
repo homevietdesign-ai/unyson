@@ -125,16 +125,48 @@
 			}
 		},
 		initButtons: function () {
-
 			if ( this.isGutenberg() ) {
-				this.gutenbergContainer.find( '.edit-post-header-toolbar' ).after( this.elements.$useBuilderBtn );
-				this.gutenbergContainer.find( '.edit-post-header-toolbar' ).after( this.elements.$useWpEditorBtn );
+				this.initGutenbergButtons();
 			} else {
 				// insert the show button
 				$( '#wp-content-media-buttons' ).prepend( this.elements.$useBuilderBtn );
 				this.elements.$wpPostDivRich.before( this.elements.$useWpEditorBtn );
+				this.initState();
 			}
+		},
+		/**
+		 * The block editor may render its header after the builder init, or render it again later
+		 */
+		initGutenbergButtons: function () {
+			var self = this,
+				isStateInitialized = false,
+				insertButtons = function () {
+					if ( self.elements.$useBuilderBtn[0].isConnected ) {
+						return;
+					}
 
+					var $toolbar = self.gutenbergContainer.find( '.edit-post-header-toolbar' ).first();
+
+					if ( ! $toolbar.length ) {
+						return;
+					}
+
+					$toolbar.after( self.elements.$useWpEditorBtn, self.elements.$useBuilderBtn );
+
+					if ( ! isStateInitialized ) {
+						isStateInitialized = true;
+						self.initState();
+					}
+				};
+
+			// do not lose the current state if the post is saved before the header is rendered
+			this.elements.$builderActiveHidden.val( this.elements.$option.attr( 'data-builder-active' ) ? 'true' : 'false' );
+
+			insertButtons();
+
+			new MutationObserver( insertButtons ).observe( this.gutenbergContainer[0], {childList: true, subtree: true} );
+		},
+		initState: function () {
 			if ( this.elements.$option.attr( 'data-builder-active' ) ) {
 				this.showBuilder()
 			} else {

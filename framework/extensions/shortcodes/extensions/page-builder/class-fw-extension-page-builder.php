@@ -3,6 +3,16 @@
 }
 
 class FW_Extension_Page_Builder extends FW_Extension {
+	/**
+	 * The post edit form contains this key when it is sent by the "Save" button from the builder header
+	 */
+	const AJAX_SAVE_KEY = 'fw-page-builder-ajax-save';
+
+	/**
+	 * @var int[] { post_id: post_id } Posts saved in the current request
+	 */
+	private $saved_posts = array();
+
 	private $builder_option_key = 'page-builder';
 	private $supports_feature_name = 'fw-page-builder';
 
@@ -75,10 +85,54 @@ class FW_Extension_Page_Builder extends FW_Extension {
 		add_action( 'fw_post_options_update', array( $this, '_action_fw_post_options_update' ), 11, 3 );
 		add_action( 'fw_admin_enqueue_scripts:post', array( $this, '_action_enqueue_shortcodes_admin_scripts' ) );
 
+		add_action( 'save_post', array( $this, '_action_ajax_save_remember_saved_post' ) );
+		add_filter( 'redirect_post_location', array( $this, '_filter_ajax_save_response' ), PHP_INT_MAX, 2 );
+
 		/** @since 1.6.15 */
 		if ( ! is_admin() ) {
 			add_action( 'rest_api_init', array( $this, '_rest_api_init' ) );
 		}
+	}
+
+	/**
+	 * @param int $post_id
+	 *
+	 * @internal
+	 */
+	public function _action_ajax_save_remember_saved_post( $post_id ) {
+		if ( isset( $_POST[ self::AJAX_SAVE_KEY ] ) ) {
+			$this->saved_posts[ $post_id ] = $post_id;
+		}
+	}
+
+	/**
+	 * The post was saved by wp-admin/post.php, like on the "Update" button press, after it checked the nonce
+	 * and the user capabilities. Send a json instead of the redirect to the edit page.
+	 *
+	 * @param string $location
+	 * @param int $post_id
+	 *
+	 * @return string
+	 * @internal
+	 */
+	public function _filter_ajax_save_response( $location, $post_id ) {
+		if ( ! isset( $_POST[ self::AJAX_SAVE_KEY ] ) ) {
+			return $location;
+		}
+
+		if ( ob_get_length() ) {
+			ob_clean(); // php notices would break the json
+		}
+
+		if ( ! isset( $this->saved_posts[ $post_id ] ) ) {
+			// WordPress doesn't save a post without title, content and excerpt
+			wp_send_json_error( array( 'message' => __( 'Not saved. Add a title, then try again.', 'fw' ) ) );
+		}
+
+		wp_send_json_success( array(
+			'status'   => get_post_status( $post_id ),
+			'edit_url' => get_edit_post_link( $post_id, 'url' ),
+		) );
 	}
 
 	/**
