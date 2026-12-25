@@ -1,0 +1,16 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Unyson\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: vi\n"
+
+#: ../extensions/shortcodes/extensions/page-builder/includes/page-builder/class-fw-option-type-page-builder.php
+msgid "Admin Name"
+msgstr "Tên quản lý"
+
+#: ../extensions/shortcodes/extensions/page-builder/includes/page-builder/class-fw-option-type-page-builder.php
+msgid "Helps you to recognize the element in the builder. Visitors do not see it."
+msgstr "Giúp bạn nhận ra phần tử này trong trình dựng trang. Khách truy cập không nhìn thấy tên này."

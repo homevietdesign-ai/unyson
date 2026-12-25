@@ -79,4 +79,4 @@ Remove it, or change its label:
 add_filter( 'fw:ext:page-builder:admin-name-option', '__return_false' );
 ```
 
-If the theme overwrites the `scripts.js` of the section or column builder item, copy the `fwPageBuilderAdminName` calls from the original file to have the option there too.
+Builder items with their own script (e.g. when the theme overwrites the `scripts.js` of the section builder item) have a tag icon next to the other controls, that opens a popup only with this option. To have the option in the main popup, use `fwPageBuilderAdminName` like in the original `scripts.js` and set `hasAdminName: true` in the item view.

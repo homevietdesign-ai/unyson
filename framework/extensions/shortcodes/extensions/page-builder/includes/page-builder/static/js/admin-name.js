@@ -10,6 +10,23 @@ var fwPageBuilderAdminName = (function (data) {
 	return {
 		enabled: !!data.option,
 
+		label: data.option ? data.option.label : '',
+
+		/**
+		 * @returns {Object} Only the name, without the shortcode options
+		 */
+		getNameValues: function (model) {
+			var values = {};
+
+			values[key] = model.get(key) || '';
+
+			return values;
+		},
+
+		setName: function (model, values) {
+			model.set(key, jQuery.trim(values[key]));
+		},
+
 		/**
 		 * @param {Array|Object} options Shortcode options
 		 * @returns {Array|Object} Options for the popup
@@ -74,3 +91,77 @@ var fwPageBuilderAdminName = (function (data) {
 		}
 	};
 })(_fw_page_builder_admin_name);
+
+/**
+ * Items with their own script (from a theme or other plugin), that doesn't use the functions from above:
+ * add a button that opens a popup only with the "Admin Name" option, and display the name in the item.
+ */
+fwEvents.on('fw-builder:page-builder:after-register-items', function (builder) {
+	if (!fwPageBuilderAdminName.enabled) {
+		return;
+	}
+
+	var proto = builder.classes.ItemView.prototype,
+		defaultRender = proto.defaultRender;
+
+	proto.defaultRender = function () {
+		var result = defaultRender.apply(this, arguments);
+
+		if (!this.hasAdminName) {
+			addTo(this);
+		}
+
+		return result;
+	};
+
+	function addTo(view) {
+		// Do not search in the inner items
+		var $own = view.$el.find('*').not(view.$el.find('.builder-items *')),
+			$controls = $own.filter('.controls').first(),
+			$title = $own.filter('.column-title').first(),
+			$panel = $own.filter('.panel-left').first(),
+			nameHtml = fwPageBuilderAdminName.getTitleHtml(view.model, '');
+
+		if (!$controls.length) {
+			return;
+		}
+
+		jQuery('<i class="dashicons dashicons-tag fw-pb-admin-name-edit"></i>')
+			.attr('data-hover-tip', fwPageBuilderAdminName.label)
+			.on('click', function (e) {
+				e.stopPropagation(); // do not open the options popup
+				openModal(view);
+			})
+			.prependTo($controls);
+
+		if (!nameHtml) {
+			return;
+		}
+
+		if ($title.length) {
+			$title.prepend(nameHtml, ' ');
+		} else if ($panel.length) {
+			$panel.append(nameHtml);
+		} else {
+			$controls.before(nameHtml);
+		}
+	}
+
+	function openModal(view) {
+		if (!view.adminNameModal) {
+			view.adminNameModal = new fw.OptionsModal({
+				title: fwPageBuilderAdminName.label,
+				options: fwPageBuilderAdminName.addOption([]),
+				size: 'small'
+			});
+
+			view.listenTo(view.adminNameModal, 'change:values', function (modal, values) {
+				fwPageBuilderAdminName.setName(view.model, values);
+			});
+		}
+
+		// The name could be changed by other code
+		view.adminNameModal.set('values', fwPageBuilderAdminName.getNameValues(view.model), {silent: true});
+		view.adminNameModal.open();
+	}
+});

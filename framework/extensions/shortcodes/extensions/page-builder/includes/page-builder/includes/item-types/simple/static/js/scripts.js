@@ -23,6 +23,7 @@
 			};
 
 		PageBuilderSimpleItemView = builder.classes.ItemView.extend({
+			hasAdminName: true, // see admin-name.js
 			initialize: function(options) {
 				this.defaultInitialize();
 

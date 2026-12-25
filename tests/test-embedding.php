@@ -33,7 +33,7 @@ class TestsUnysonEmbedding extends WP_Unyson_UnitTestCase {
 		$this->assertSame( 'Add', __( 'Add', 'fw' ) );
 
 		add_filter( 'get_available_languages', $languages = function () {
-			return array( 'fr_FR' );
+			return array( 'fr_FR', 'vi' );
 		} );
 		$GLOBALS['wp_locale_switcher'] = new WP_Locale_Switcher();
 		$GLOBALS['wp_locale_switcher']->init();
@@ -42,9 +42,14 @@ class TestsUnysonEmbedding extends WP_Unyson_UnitTestCase {
 		$french = __( 'Add', 'fw' );
 		restore_previous_locale();
 
+		switch_to_locale( 'vi' );
+		$vietnamese = __( 'Admin Name', 'fw' );
+		restore_previous_locale();
+
 		remove_filter( 'get_available_languages', $languages );
 
 		$this->assertSame( 'Ajouter', $french );
+		$this->assertSame( 'Tên quản lý', $vietnamese );
 		$this->assertSame( 'Add', __( 'Add', 'fw' ) );
 	}
 
