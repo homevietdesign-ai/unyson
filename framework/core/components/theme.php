@@ -34,7 +34,6 @@ final class _FW_Component_Theme {
 	 */
 	public function _init() {
 		add_action( 'admin_notices', array( $this, '_action_admin_notices' ) );
-		add_action( 'wp_ajax_fw_brz_dismiss_notice', array( $this, '_action_ajax_brz_dismiss_notice' ) );
 	}
 
 	/**
@@ -207,86 +206,5 @@ final class _FW_Component_Theme {
 					'</p>
 				</div>';
 		}
-
-		$noPageAbout = ! ( isset( $_GET['page'] ) && 'fw-new' === $_GET['page'] );
-		$noTransient = false === get_transient( 'fw_brz_admin_notice' );
-		$isBrizy     = ! defined( 'BRIZY_VERSION' ) && ! get_option( 'brizy' );
-
-		if ( $noTransient && $noPageAbout && $isBrizy && current_user_can( 'install_plugins' ) ) {
-
-			$url_install_plugin = is_multisite() ? network_admin_url( 'plugin-install.php?s=brizy&tab=search&type=term' ) : admin_url( 'plugin-install.php?s=brizy&tab=search&type=term' );
-
-			echo '<div class="notice updated is-dismissible fw-brz-dismiss">
-					<p style="font-size:14px;">' .
-						esc_html__( 'Try Brizy: A Fast & Easy Way of Creating Pages Visually', 'fw' ) .
-						' - <a href="' . admin_url( 'admin.php?page=fw-new' ) . '">' .
-							__( 'More Details', 'fw' ) .
-						'</a>
-					</p>
-					<p>
-						<a href="' . $url_install_plugin . '">' .
-							__( 'Activate Now | for FREE', 'fw' ) .
-						'</a>
-					</p>
-					<style>
-						.fw-brz-dismiss {
-							border-left-color: #d62c64 !important;
-						}
-						.fw-brz-dismiss p:last-of-type a {
-							color: #fff;
-							font-size: 13px;
-							line-height: 1;
-							background-color: #d62c64;
-							box-shadow: 0px 2px 0px 0px #981e46;
-							padding: 11px 27px 12px;
-							border: 1px solid #d62c64;
-							border-bottom: 0;
-							border-radius: 3px;
-							text-shadow: none;
-							height: auto;
-							text-decoration: none;
-							display:inline-block;
-							transition: all 200ms linear;
-						}
-						.fw-brz__btn-install:hover {
-							background-color: #141923;
-							color: #fff;
-							border-color: #141923;
-							box-shadow: 0px 2px 0px 0px #141923;
-						}
-					</style>
-				</div>
-				<script>
-					jQuery(document).ready(function(){
-						jQuery(document).on( "click", ".fw-brz-dismiss .notice-dismiss", function(){
-							jQuery.ajax({
-								url: "' . admin_url( 'admin-ajax.php' ) . '",
-								type: "POST",
-								data: {fw_brz_admin_notice: 1, action: "fw_brz_dismiss_notice", nonce: "' . wp_create_nonce( 'fw_brz_dismiss_notice' ) . '"}
-							});
-						});
-					});
-				</script>';
-		}
-	}
-
-	/**
-	 * @internal
-	 */
-	public function _action_ajax_brz_dismiss_notice() {
-
-		if (
-			! current_user_can( 'install_plugins' )
-			||
-			! check_ajax_referer( 'fw_brz_dismiss_notice', 'nonce', false )
-		) {
-			wp_send_json_error( null, 403 );
-		}
-
-		$expiration = 10 * ( 60 * 60 * 24 );
-
-		set_transient( 'fw_brz_admin_notice', 1, $expiration );
-
-		wp_send_json_success();
 	}
 }

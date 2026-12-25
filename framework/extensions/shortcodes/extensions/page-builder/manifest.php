@@ -15,6 +15,7 @@ $manifest['uri'] = 'http://manual.unyson.io/en/latest/extension/builder/index.ht
 $manifest['author'] = 'ThemeFuse';
 $manifest['author_uri'] = 'http://themefuse.com/';
 $manifest['version']       = '1.6.20';
+$manifest['thumbnail']     = 'static/img/thumbnail.jpg';
 $manifest['display']       = true;
 $manifest['standalone']    = true;
 $manifest['requirements']  = array(

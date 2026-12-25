@@ -1321,7 +1321,7 @@ function fw_get_google_fonts_v2() {
 			return $body;
 		} else {
 			if ( empty( $saved_data['fonts'] ) ) {
-				$saved_data['fonts'] = json_encode( array( 'items' => array() ) );
+				$saved_data = array( 'fonts' => json_encode( array( 'items' => array() ) ) );
 			}
 
 			update_option( 'fw_google_fonts',
