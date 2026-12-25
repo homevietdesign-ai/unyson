@@ -35,6 +35,11 @@ final class _FW_Extensions_Manager
 	);
 
 	/**
+	 * @var bool
+	 */
+	private $is_switching_theme = false;
+
+	/**
 	 * @var FW_Access_Key
 	 */
 	private static $access_key;
@@ -1999,7 +2004,7 @@ final class _FW_Extensions_Manager
 	 */
 	public function activate_extensions(array $extensions, $cancel_on_error = false)
 	{
-		if (!$this->can_activate()) {
+		if (!$this->can_activate() && !$this->is_switching_theme) {
 			return new WP_Error(
 				'access_denied',
 				__('You have no permissions to activate extensions', 'fw')
@@ -3116,12 +3121,28 @@ final class _FW_Extensions_Manager
 
 		$this->activate_theme_extensions();
 
-		$this->activate_extensions(
-			array_fill_keys(
-				array_keys(fw()->theme->manifest->get('supported_extensions', array())),
-				array()
-			)
+		$extensions = array_fill_keys(
+			array_keys(fw()->theme->manifest->get('supported_extensions', array())),
+			array()
 		);
+
+		/**
+		 * WordPress fires 'after_switch_theme' on the first request after the switch, which can come from a visitor.
+		 * The user who switched the theme had the permission, so activate the extensions that are already installed.
+		 */
+		if (!$this->can_activate()) {
+			$extensions = array_intersect_key($extensions, $this->get_installed_extensions());
+
+			foreach ($this->get_available_extensions() as $extension_name => $extension) {
+				if (!empty($extension['download']['opts']['plugin'])) {
+					unset($extensions[$extension_name]); // it's a plugin
+				}
+			}
+		}
+
+		$this->is_switching_theme = true;
+		$this->activate_extensions($extensions);
+		$this->is_switching_theme = false;
 	}
 
 	/**

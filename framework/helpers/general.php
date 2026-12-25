@@ -2009,6 +2009,19 @@ function fw_get_path_url( $path ) {
 			fw_fix_path( $wp_upload_dir['basedir'] ) => $wp_upload_dir['baseurl'],
 		);
 
+		/**
+		 * The theme can be outside the default themes directory, or be a symlink.
+		 * In the last case __FILE__ (used when the framework is embedded in the theme) is the real path.
+		 */
+		foreach ( array(
+			get_template_directory()   => get_template_directory_uri(),
+			get_stylesheet_directory() => get_stylesheet_directory_uri(),
+		) as $theme_dir => $theme_uri ) {
+			foreach ( array_filter( array( $theme_dir, realpath( $theme_dir ) ) ) as $dir ) {
+				$paths_to_urls += array( fw_fix_path( $dir ) => $theme_uri );
+			}
+		}
+
 		if ( is_multisite() && WPMU_PLUGIN_DIR ) {
 			$paths_to_urls[ fw_fix_path( WPMU_PLUGIN_DIR ) ] = WPMU_PLUGIN_URL;
 		}

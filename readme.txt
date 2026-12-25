@@ -3,7 +3,7 @@ Contributors: unyson
 Tags: page builder, widgets, sidebar, backup, seo
 Requires at least: 4.4
 Tested up to: 6.0
-Stable tag: 2.8.0
+Stable tag: 2.8.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,11 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 
 == Changelog ==
+
+= 2.8.1 =
+* Embedded in a theme: the translations are loaded, like in the plugin
+* Embedded in a theme: the framework can be loaded from an `after_setup_theme` callback, and from a symlinked theme
+* The extensions supported by the theme are activated even if the first request after the theme switch comes from a visitor
 
 = 2.8.0 =
 * New shortcodes: Counter, Progress Bars, Countdown, Pricing Table, Icon List, Social Icons, Posts Grid, Image Gallery, Image Carousel

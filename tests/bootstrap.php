@@ -32,9 +32,14 @@ $GLOBALS['wp_tests_options'] = array(
 	),
 );
 
-tests_add_filter( 'muplugins_loaded', function () {
-	require dirname( __DIR__ ) . '/unyson.php';
-} );
+if ( 'theme' === getenv( 'UNYSON_MODE' ) ) {
+	// Embed a copy of the framework in a theme. The plugin is not loaded.
+	require __DIR__ . '/framework/embed-in-theme.php';
+} else {
+	tests_add_filter( 'muplugins_loaded', function () {
+		require dirname( __DIR__ ) . '/unyson.php';
+	} );
+}
 
 // The tests must not depend on other servers.
 tests_add_filter( 'pre_http_request', function () {
