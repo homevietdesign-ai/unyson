@@ -1,0 +1,17 @@
+{
+	"name": "homevietdesign-ai/unyson-tests",
+	"description": "Development tools for the Unyson test suite. Not needed to run the plugin.",
+	"type": "project",
+	"license": "GPL-2.0-or-later",
+	"require": {
+		"php": ">=7.4",
+		"phpunit/phpunit": "^9.6",
+		"yoast/phpunit-polyfills": "^1.1"
+	},
+	"config": {
+		"platform": {
+			"php": "7.4"
+		},
+		"sort-packages": true
+	}
+}

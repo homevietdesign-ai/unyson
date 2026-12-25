@@ -85,4 +85,4 @@ A good bug report includes full details to easily understand the issue you are h
 Code and documentation copyright 2014 ThemeFuse LTD. Code released under [the GPL license](https://github.com/ThemeFuse/Unyson/blob/master/framework/LICENSE). Docs released under [Creative Commons](https://github.com/ThemeFuse/Unyson-Documentation/blob/master/LICENSE).
 
 [![PhpStorm IDE](https://rawgit.com/ThemeFuse/Unyson/master/.github/img/phpstorm.png)](https://www.jetbrains.com/phpstorm/)
-[![Build Status](https://travis-ci.org/ThemeFuse/Unyson.svg?branch=master)](https://travis-ci.org/ThemeFuse/Unyson)
+[![Tests](https://github.com/homevietdesign-ai/unyson/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/homevietdesign-ai/unyson/actions/workflows/tests.yml)

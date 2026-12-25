@@ -1,8 +1,8 @@
 <?php
 
 class Tests_Unyson_Main extends WP_Unyson_UnitTestCase {
-	public function setUp() {
-		parent::setUp();
+	public function set_up() {
+		parent::set_up();
 	}
 
 	public function test_helpers_existence() {

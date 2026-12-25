@@ -1,0 +1,48 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  phpunit:
+    name: PHP ${{ matrix.php }}, WordPress ${{ matrix.wp }}${{ matrix.multisite && ', multisite' || '' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: '7.4', wp: '6.0.19' }
+          - { php: '7.4', wp: '7.2' }
+          - { php: '8.3', wp: '7.2' }
+          - { php: '8.3', wp: '7.2', multisite: '1' }
+          - { php: '8.5', wp: '7.2' }
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -proot" --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      DB_PASS: root
+      WP_MULTISITE: ${{ matrix.multisite }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mysqli
+          coverage: none
+          tools: composer
+      - run: find framework unyson.php uninstall.php -name '*.php' -print0 | xargs -0 -n1 -P4 php -l > /dev/null
+      - run: composer install --no-interaction --working-dir=tests
+      - run: tests/bin/install-wp.sh ${{ matrix.wp }}
+      - run: tests/vendor/bin/phpunit -c tests/phpunit.xml
+        env:
+          WP_TESTS_DIR: /tmp/unyson-tests/${{ matrix.wp }}/develop/tests/phpunit

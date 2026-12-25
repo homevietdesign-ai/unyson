@@ -1,14 +1,13 @@
 <?php
 
-if (!function_exists('fw_fix_path')) {
-	_action_init_framework();
-}
-
 class TestsUnysonWpEditor extends WP_Unyson_UnitTestCase {
 	private $test_field = 'first';
 
-	public function setUp() {
-		parent::setUp();
+	/** @var FW_WP_Editor_Manager */
+	private $editor_manager;
+
+	public function set_up() {
+		parent::set_up();
 
 		$id = 'my-editor';
 		$option = array('type' => 'wp-editor', 'tinymce' => true);
@@ -41,7 +40,7 @@ class TestsUnysonWpEditor extends WP_Unyson_UnitTestCase {
 
 	public function test_we_get_html_correctly() {
 		$html =  $this->editor_manager->get_html();
-		$this->assertRegexp('/data-fw-editor-id/', $html);
+		$this->assertMatchesRegularExpression('/data-fw-editor-id/', $html);
 	}
 
 	public function test_actions_are_called_in_correct_order() {
@@ -72,6 +71,7 @@ class TestsUnysonWpEditor extends WP_Unyson_UnitTestCase {
 
 	public function quicktags_settings_callback_in_last($qtInit) {
 		$this->test_field = 'last';
+		return $qtInit;
 	}
 }
 
