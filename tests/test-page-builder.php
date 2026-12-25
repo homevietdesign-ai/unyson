@@ -52,6 +52,66 @@ class TestsUnysonPageBuilder extends WP_Unyson_UnitTestCase {
 		$this->assertStringNotContainsString( '[text_block', $html );
 	}
 
+	/**
+	 * Does the same as wp-admin/post.php when the "Save" button from the builder header is pressed
+	 */
+	private function ajax_save( $post_id, array $post_data ) {
+		require_once ABSPATH . 'wp-admin/includes/admin.php';
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		add_filter( 'wp_doing_ajax', '__return_true' ); // makes wp_send_json() call wp_die() instead of die
+		add_filter( 'wp_die_ajax_handler', array( $this, 'get_wp_die_handler' ) );
+
+		$_POST = wp_slash( array_merge( array(
+			'post_ID'                                => $post_id,
+			'post_type'                              => get_post_type( $post_id ),
+			'post_title'                             => '',
+			'content'                                => '',
+			'save'                                   => '1',
+			FW_Extension_Page_Builder::AJAX_SAVE_KEY => '1',
+		), $post_data ) );
+		$_REQUEST = $_POST;
+
+		ob_start();
+
+		try {
+			edit_post();
+			apply_filters( 'redirect_post_location', 'http://example.org/', $post_id );
+			$this->fail( 'The redirect was not replaced with a json' );
+		} catch ( WPDieException $e ) {
+			return json_decode( ob_get_contents(), true );
+		} finally {
+			ob_end_clean();
+			$_POST = $_REQUEST = array();
+		}
+	}
+
+	public function test_ajax_save() {
+		$page_id = self::factory()->post->create( array( 'post_type' => 'page', 'post_status' => 'draft' ) );
+
+		$response = $this->ajax_save( $page_id, array( 'post_title' => 'Trang "mới"' ) );
+
+		$this->assertTrue( $response['success'] );
+		$this->assertSame( 'draft', $response['data']['status'] );
+		$this->assertStringContainsString( "post=$page_id&action=edit", $response['data']['edit_url'] );
+		$this->assertSame( 'Trang "mới"', get_post( $page_id )->post_title );
+	}
+
+	public function test_ajax_save_tells_when_wordpress_refuses_an_empty_post() {
+		// unlike pages, posts support the excerpt, so WordPress doesn't save them without title and content
+		$post_id = self::factory()->post->create( array( 'post_title' => 'Old' ) );
+
+		$response = $this->ajax_save( $post_id, array( 'excerpt' => '' ) );
+
+		$this->assertFalse( $response['success'] );
+		$this->assertNotEmpty( $response['data']['message'] );
+		$this->assertSame( 'Old', get_post( $post_id )->post_title );
+	}
+
+	public function test_normal_save_still_redirects() {
+		$this->assertSame( 'http://example.org/', apply_filters( 'redirect_post_location', 'http://example.org/', 1 ) );
+	}
+
 	public function test_page_without_builder_is_left_alone() {
 		$page_id = self::factory()->post->create( array( 'post_type' => 'page', 'post_content' => 'Plain' ) );
 

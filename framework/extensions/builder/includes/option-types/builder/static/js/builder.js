@@ -961,7 +961,7 @@ jQuery( document ).ready( function ( $ ) {
 						/**
 						 * Save value to input if there is a pending timeout on form submit
 						 */
-						builder.$input.closest( 'form' ).on( 'submit', function () {
+						builder.$input.closest( 'form' ).on( 'submit.fw-builder-input', function () {
 							if ( saveTimeout ) {
 								clearTimeout( saveTimeout );
 								saveTimeout = 0;
