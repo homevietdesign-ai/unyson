@@ -4,7 +4,7 @@ Tags: page builder, widgets, sidebar, backup, seo
 Requires at least: 4.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.8.5
+Stable tag: 2.8.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -82,6 +82,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 
 == Changelog ==
+
+= 2.8.6 =
+* Page Builder: Vietnamese translation of the "Admin Name" option
 
 = 2.8.5 =
 * Page Builder: new "Admin Name" option for sections, columns and all the shortcodes, displayed only in the builder

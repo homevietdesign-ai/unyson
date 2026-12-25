@@ -6231,3 +6231,11 @@ msgstr ""
 #, php-format
 msgid "%u Files"
 msgstr ""
+
+#: ../extensions/shortcodes/extensions/page-builder/includes/page-builder/class-fw-option-type-page-builder.php
+msgid "Admin Name"
+msgstr ""
+
+#: ../extensions/shortcodes/extensions/page-builder/includes/page-builder/class-fw-option-type-page-builder.php
+msgid "Helps you to recognize the element in the builder. Visitors do not see it."
+msgstr ""
