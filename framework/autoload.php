@@ -301,6 +301,30 @@ function _fw_includes_option_types_autoload( $class ) {
 		case 'FW_Option_Type_Wp_Editor' :
 			require_once dirname( __FILE__ ) . '/includes/option-types/wp-editor/class-fw-option-type-wp-editor.php';
 			break;
+		case 'FW_Option_Type_Link' :
+			require_once dirname( __FILE__ ) . '/includes/option-types/link/class-fw-option-type-link.php';
+			break;
+		case 'FW_Option_Type_Unit' :
+			require_once dirname( __FILE__ ) . '/includes/option-types/unit/class-fw-option-type-unit.php';
+			break;
+		case '_FW_Option_Css_Unit' :
+			require_once dirname( __FILE__ ) . '/includes/option-types/unit/class--fw-option-css-unit.php';
+			break;
+		case 'FW_Option_Type_Spacing' :
+			require_once dirname( __FILE__ ) . '/includes/option-types/spacing/class-fw-option-type-spacing.php';
+			break;
+		case 'FW_Option_Type_Border' :
+			require_once dirname( __FILE__ ) . '/includes/option-types/border/class-fw-option-type-border.php';
+			break;
+		case 'FW_Option_Type_Button_Group' :
+			require_once dirname( __FILE__ ) . '/includes/option-types/button-group/class-fw-option-type-button-group.php';
+			break;
+		case 'FW_Option_Type_Sortable_Checkboxes' :
+			require_once dirname( __FILE__ ) . '/includes/option-types/sortable-checkboxes/class-fw-option-type-sortable-checkboxes.php';
+			break;
+		case 'FW_Option_Type_Code_Editor' :
+			require_once dirname( __FILE__ ) . '/includes/option-types/code-editor/class-fw-option-type-code-editor.php';
+			break;
 		case 'FW_Icon_V2_Favorites_Manager' :
 			require_once dirname( __FILE__ ) . '/includes/option-types/icon-v2/includes/class-fw-icon-v2-favorites.php';
 			break;

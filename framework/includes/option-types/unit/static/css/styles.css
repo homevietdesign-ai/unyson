@@ -1,0 +1,18 @@
+.fw-option-type-unit {
+	display: inline-flex;
+}
+
+.fw-option-type-unit .fw-option-unit-number {
+	width: 90px;
+	margin: 0;
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+.fw-option-type-unit .fw-option-unit-select {
+	width: auto;
+	min-width: 64px;
+	margin: 0 0 0 -1px;
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+}

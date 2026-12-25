@@ -2082,3 +2082,98 @@ function fw_is_callback( $value ) {
 function fw_is_cli() {
 	return ( php_sapi_name() === 'cli' ) && defined( 'WP_CLI' );
 }
+
+
+/**
+ * Html attributes for an <a> tag from the value of a `link` option type
+ *
+ * @param array|string $value
+ *
+ * @return array Empty if the url is not set
+ * @since 2.8.0
+ */
+function fw_option_link_attr( $value ) {
+	if ( is_string( $value ) ) {
+		$value = array( 'url' => $value );
+	}
+
+	// fw_attr_to_html() does the html escape
+	$url = is_array( $value ) && ! empty( $value['url'] ) && is_string( $value['url'] ) ? esc_url_raw( $value['url'] ) : '';
+
+	if ( $url === '' ) {
+		return array();
+	}
+
+	$attr = array( 'href' => $url );
+	$rel  = array();
+
+	if ( ! empty( $value['target'] ) && $value['target'] === '_blank' ) {
+		$attr['target'] = '_blank';
+		$rel[]          = 'noopener';
+	}
+
+	if ( ! empty( $value['nofollow'] ) ) {
+		$rel[] = 'nofollow';
+	}
+
+	if ( $rel ) {
+		$attr['rel'] = implode( ' ', $rel );
+	}
+
+	return $attr;
+}
+
+/**
+ * Css from the value of a `spacing` option type. Sides that are not set are skipped.
+ *
+ * @param array $value
+ * @param string $property padding, margin, border-radius
+ *
+ * @return string 'padding-top:10px;padding-left:5px;'
+ * @since 2.8.0
+ */
+function fw_option_spacing_css( $value, $property = 'padding' ) {
+	$css     = '';
+	$corners = array( 'top' => 'top-left', 'right' => 'top-right', 'bottom' => 'bottom-right', 'left' => 'bottom-left' );
+	$unit    = is_array( $value ) && isset( $value['unit'] ) && preg_match( '/^([a-z]+|%)$/i', $value['unit'] ) ? $value['unit'] : 'px';
+
+	foreach ( $corners as $side => $corner ) {
+		if ( is_array( $value ) && isset( $value[ $side ] ) && is_numeric( $value[ $side ] ) ) {
+			$css .= ( $property === 'border-radius' ? 'border-' . $corner . '-radius' : $property . '-' . $side ) .
+				':' . $value[ $side ] . $unit . ';';
+		}
+	}
+
+	return $css;
+}
+
+/**
+ * Css from the value of a `border` option type
+ *
+ * @param array $value
+ *
+ * @return string 'border:1px solid #cccccc;border-radius:4px;'
+ * @since 2.8.0
+ */
+function fw_option_border_css( $value ) {
+	$css = '';
+
+	if ( ! is_array( $value ) ) {
+		return $css;
+	}
+
+	if (
+		isset( $value['width'], $value['style'] )
+		&& is_numeric( $value['width'] )
+		&& in_array( $value['style'], array( 'solid', 'dashed', 'dotted', 'double' ), true )
+	) {
+		$color = isset( $value['color'] ) && preg_match( '/^#([a-f0-9]{3}){1,2}$/i', $value['color'] ) ? $value['color'] : 'currentColor';
+		$css  .= 'border:' . $value['width'] . 'px ' . $value['style'] . ' ' . $color . ';';
+	}
+
+	if ( isset( $value['radius'] ) && is_numeric( $value['radius'] ) ) {
+		$css .= 'border-radius:' . $value['radius'] . 'px;';
+	}
+
+	return $css;
+}

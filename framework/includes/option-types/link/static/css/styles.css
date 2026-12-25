@@ -1,0 +1,10 @@
+.fw-option-type-link input[type="text"] {
+	display: block;
+	width: 100%;
+	margin: 0 0 6px;
+}
+
+.fw-option-type-link .fw-option-link-flags label {
+	display: inline-block;
+	margin-right: 16px;
+}

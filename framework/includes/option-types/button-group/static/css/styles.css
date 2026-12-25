@@ -1,0 +1,52 @@
+.fw-option-type-button-group {
+	display: inline-flex;
+	flex-wrap: wrap;
+	position: relative;
+}
+
+.fw-option-type-button-group input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.fw-option-type-button-group label {
+	min-width: 20px;
+	margin: 0 0 0 -1px;
+	padding: 0 12px;
+	line-height: 30px;
+	text-align: center;
+	color: #2c3338;
+	background: #fff;
+	border: 1px solid #8c8f94;
+	cursor: pointer;
+}
+
+.fw-option-type-button-group label:first-of-type {
+	margin-left: 0;
+	border-radius: 3px 0 0 3px;
+}
+
+.fw-option-type-button-group label:last-of-type {
+	border-radius: 0 3px 3px 0;
+}
+
+.fw-option-type-button-group label:hover {
+	background: #f6f7f7;
+}
+
+.fw-option-type-button-group label .dashicons {
+	line-height: 30px;
+	height: 30px;
+}
+
+.fw-option-type-button-group input:checked + label {
+	color: #fff;
+	background: #2271b1;
+	border-color: #2271b1;
+}
+
+.fw-option-type-button-group input:focus-visible + label {
+	z-index: 1;
+	box-shadow: 0 0 0 1px #fff, 0 0 0 3px #2271b1;
+}

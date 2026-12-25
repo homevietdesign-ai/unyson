@@ -1,0 +1,29 @@
+.fw-option-type-border {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 8px;
+}
+
+.fw-option-type-border .fw-option-border-field > label {
+	display: block;
+	margin-top: 2px;
+	font-size: 11px;
+	text-align: center;
+	color: #646970;
+}
+
+.fw-option-type-border select {
+	width: auto;
+	min-width: 96px;
+	margin: 0;
+}
+
+.fw-option-type-border input[type="number"] {
+	width: 72px;
+	margin: 0;
+}
+
+.fw-option-type-border input.fw-option-type-color-picker {
+	width: 90px !important; /* the framework sets the width by the font size */
+}
