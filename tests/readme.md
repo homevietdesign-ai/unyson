@@ -32,6 +32,8 @@ Set `WP_MULTISITE=1` to test on a multisite.
 | `test-option-type.php` | Registering an option type, default values |
 | `test-wp-editor.php` | The `wp-editor` option type |
 | `test-all-option-types.php` | Every registered option type renders without PHP warnings |
+| `test-new-option-types.php` | Values of `link`, `unit`, `spacing`, `border`, `button-group`, `sortable-checkboxes`, `code-editor` |
+| `test-new-shortcodes.php` | The html of the `fw_*` shortcodes |
 | `test-shortcodes.php` | Every shortcode renders without PHP warnings |
 | `test-options-storage.php` | Options of posts, terms and theme settings; who may save scripts |
 | `test-page-builder.php` | A page saved with the builder is displayed |

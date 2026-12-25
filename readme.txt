@@ -3,7 +3,7 @@ Contributors: unyson
 Tags: page builder, widgets, sidebar, backup, seo
 Requires at least: 4.4
 Tested up to: 6.0
-Stable tag: 2.7.32
+Stable tag: 2.8.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,12 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 
 == Changelog ==
+
+= 2.8.0 =
+* New shortcodes: Counter, Progress Bars, Countdown, Pricing Table, Icon List, Social Icons, Posts Grid, Image Gallery, Image Carousel
+* New option types: `link`, `unit`, `spacing`, `border`, `button-group`, `sortable-checkboxes`, `code-editor`
+* The ThemeFuse extensions are no longer offered for download
+* Fixed PHP 8.5 deprecations
 
 = 2.7.32 =
 * Security: contributors and authors can no longer publish scripts through shortcodes or the Page Builder
