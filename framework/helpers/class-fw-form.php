@@ -600,7 +600,7 @@ class FW_Form {
 	public static function _is_ajax() {
 		return ( defined( 'DOING_AJAX' ) && DOING_AJAX )
 		       ||
-		       strtolower( fw_akg( 'HTTP_X_REQUESTED_WITH', $_SERVER ) ) == 'xmlhttprequest';
+		       strtolower( fw_akg( 'HTTP_X_REQUESTED_WITH', $_SERVER, '' ) ) == 'xmlhttprequest';
 	}
 
 	public static function get_form_request( $id ) {

@@ -697,8 +697,12 @@ class FW_Extension_Update extends FW_Extension {
 	 * @internal
 	 */
 	public function _action_update_framework() {
+		if ( ! fw_is_cli() && ! current_user_can( 'update_plugins' ) ) {
+			wp_die( __( 'You have no permissions to perform this update.', 'fw' ), '', array( 'response' => 403 ) );
+		}
+
 		$nonce_name = '_nonce_fw_ext_update_framework';
-		if ( ! isset( $_POST[ $nonce_name ] ) || ! wp_verify_nonce( $_POST[ $nonce_name ] ) ) {
+		if ( ! isset( $_POST[ $nonce_name ] ) || ! wp_verify_nonce( $_POST[ $nonce_name ], 'fw_ext_update_framework' ) ) {
 			wp_die( __( 'Invalid nonce.', 'fw' ) );
 		}
 
@@ -764,8 +768,12 @@ class FW_Extension_Update extends FW_Extension {
 	 * @internal
 	 */
 	public function _action_update_theme() {
+		if ( ! fw_is_cli() && ! current_user_can( 'update_themes' ) ) {
+			wp_die( __( 'You have no permissions to perform this update.', 'fw' ), '', array( 'response' => 403 ) );
+		}
+
 		$nonce_name = '_nonce_fw_ext_update_theme';
-		if ( ! isset( $_POST[ $nonce_name ] ) || ! wp_verify_nonce( $_POST[ $nonce_name ] ) ) {
+		if ( ! isset( $_POST[ $nonce_name ] ) || ! wp_verify_nonce( $_POST[ $nonce_name ], 'fw_ext_update_theme' ) ) {
 			wp_die( __( 'Invalid nonce.', 'fw' ) );
 		}
 
@@ -832,8 +840,12 @@ class FW_Extension_Update extends FW_Extension {
 	 * @param string $skin
 	 */
 	public function _action_update_extensions( $skin = '' ) {
+		if ( ! fw_is_cli() && ! current_user_can( 'update_plugins' ) ) {
+			wp_die( __( 'You have no permissions to perform this update.', 'fw' ), '', array( 'response' => 403 ) );
+		}
+
 		$nonce_name = '_nonce_fw_ext_update_extensions';
-		if ( ! isset( $_POST[ $nonce_name ] ) || ! wp_verify_nonce( $_POST[ $nonce_name ] ) ) {
+		if ( ! isset( $_POST[ $nonce_name ] ) || ! wp_verify_nonce( $_POST[ $nonce_name ], 'fw_ext_update_extensions' ) ) {
 			wp_die( __( 'Invalid nonce.', 'fw' ) );
 		}
 

@@ -1,0 +1,17 @@
+<?php if (!defined('FW')) die('Forbidden');
+
+$manifest = array(
+	'version'       => '1.3.33',
+	'display'       => false,
+	'standalone'    => true,
+	'requirements'  => array(
+		'extensions'  => array(
+			'builder' => array(),
+		),
+	),
+);
+
+$manifest['github_repo'] = 'https://github.com/ThemeFuse/Unyson-Shortcodes-Extension';
+$manifest['uri'] = 'http://manual.unyson.io/en/latest/extension/shortcodes/index.html#content';
+$manifest['author'] = 'ThemeFuse';
+$manifest['author_uri'] = 'http://themefuse.com/';

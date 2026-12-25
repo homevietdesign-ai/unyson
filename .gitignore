@@ -2,6 +2,8 @@
 
 !/framework/extensions/blog/
 !/framework/extensions/update/
+!/framework/extensions/builder/
+!/framework/extensions/shortcodes/
 !/framework/extensions/clone-all.bash
 
 .idea

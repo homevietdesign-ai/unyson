@@ -131,7 +131,7 @@ class FW_Cache
 			'init' => true,
 			'updated_postmeta' => true,
 			'deleted_postmeta' => true,
-			'setted_transient' => true,
+			version_compare( $GLOBALS['wp_version'], '6.8', '>=' ) ? 'set_transient' : 'setted_transient' => true,
 			'registered_post_type' => true,
 			'wp_count_posts' => true,
 			'wp_count_attachments' => true,

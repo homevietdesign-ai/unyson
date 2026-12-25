@@ -15,11 +15,11 @@
                         <?php
                             _e( sprintf( 'You have version %s installed. Update to %s.',
                                 fw()->manifest->get_version(),
-                                $updates['framework']['fixed_latest_version']
+                                esc_html( $updates['framework']['fixed_latest_version'] )
                             ), 'fw' )
 						?>
                     </p>
-					<?php wp_nonce_field( - 1, '_nonce_fw_ext_update_framework' ); ?>
+					<?php wp_nonce_field( 'fw_ext_update_framework', '_nonce_fw_ext_update_framework' ); ?>
                     <p>
                         <input class="button" type="submit" value="<?php echo esc_attr( __( 'Update Framework', 'fw' ) ); ?>" name="update">
                     </p>
@@ -45,11 +45,11 @@
                         <?php
                             _e( sprintf( 'You have version %s installed. Update to %s.',
                                 fw()->theme->manifest->get_version(),
-                                $updates['theme']['fixed_latest_version']
+                                esc_html( $updates['theme']['fixed_latest_version'] )
                             ), 'fw' )
 						?>
                     </p>
-					<?php wp_nonce_field( - 1, '_nonce_fw_ext_update_theme' ); ?>
+					<?php wp_nonce_field( 'fw_ext_update_theme', '_nonce_fw_ext_update_theme' ); ?>
                     <p>
                         <input class="button" type="submit" value="<?php echo esc_attr( __( 'Update Theme', 'fw' ) ) ?>" name="update">
                     </p>
@@ -94,7 +94,7 @@
                     $list_table = new _FW_Ext_Update_Extensions_List_Table( array( 'extensions' => $updates['extensions'] ) );
                     $list_table->display();
 				?>
-				<?php wp_nonce_field( - 1, '_nonce_fw_ext_update_extensions' ); ?>
+				<?php wp_nonce_field( 'fw_ext_update_extensions', '_nonce_fw_ext_update_extensions' ); ?>
                 <p>
                     <input class="button" type="submit" value="<?php echo esc_attr( esc_html__( 'Update Extensions', 'fw' ) ); ?>" name="update">
                 </p>

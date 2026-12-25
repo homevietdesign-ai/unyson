@@ -43,7 +43,7 @@ class FW_Db_Options_Model_Settings extends FW_Db_Options_Model {
 			 * if $option_id is 'hello/world/7' this will be array('world', '7')
 			 * if $option_id is 'hello' this will be array()
 			 */
-			'sub_keys' => explode('/', $sub_keys),
+			'sub_keys' => $sub_keys ? explode('/', $sub_keys) : array(),
 			/**
 			 * Old option(s) value
 			 */
@@ -204,7 +204,7 @@ class FW_Db_Options_Model_Post extends FW_Db_Options_Model {
 			 * if $option_id is 'hello/world/7' this will be array('world', '7')
 			 * if $option_id is 'hello' this will be array()
 			 */
-			explode('/', $sub_keys),
+			$sub_keys ? explode('/', $sub_keys) : array(),
 			/**
 			 * Old post option(s) value
 			 * @since 2.3.3
@@ -359,7 +359,7 @@ class FW_Db_Options_Model_Term extends FW_Db_Options_Model {
 				$term_id
 			) ) )
 			&&
-			( $value = unserialize( $value[0] ) )
+			( $value = unserialize( $value[0], array( 'allowed_classes' => false ) ) )
 		) {
 			$wpdb->delete( $old_table_name, array( 'fw_term_id' => $term_id ), array( '%d' ) );
 
@@ -390,7 +390,7 @@ class FW_Db_Options_Model_Term extends FW_Db_Options_Model {
 			 * if $option_id is 'hello/world/7' this will be array('world', '7')
 			 * if $option_id is 'hello' this will be array()
 			 */
-			'sub_keys' => explode('/', $sub_keys),
+			'sub_keys' => $sub_keys ? explode('/', $sub_keys) : array(),
 			/**
 			 * Old option(s) value
 			 */
@@ -551,7 +551,7 @@ class FW_Db_Options_Model_Customizer extends FW_Db_Options_Model {
 			 * if $option_id is 'hello/world/7' this will be array('world', '7')
 			 * if $option_id is 'hello' this will be array()
 			 */
-			'sub_keys' => explode('/', $sub_keys),
+			'sub_keys' => $sub_keys ? explode('/', $sub_keys) : array(),
 			/**
 			 * Old option(s) value
 			 */

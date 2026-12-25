@@ -1589,6 +1589,86 @@ function fw_oembed_get( $url, $args = array() ) {
 }
 
 /**
+ * If the current user is allowed to use the backend options ajax endpoints.
+ *
+ * These endpoints render option types from a definition sent by the browser, so they can expose
+ * users, private posts titles, etc. They must not be available for every logged in user.
+ *
+ * @return bool
+ * @since 2.7.32
+ */
+function fw_current_user_can_use_options() {
+	$can = false;
+
+	foreach ( array( 'edit_posts', 'edit_pages', 'manage_categories', 'edit_theme_options', 'manage_options' ) as $capability ) {
+		if ( current_user_can( $capability ) ) {
+			$can = true;
+			break;
+		}
+	}
+
+	return (bool) apply_filters( 'fw_current_user_can_use_options', $can );
+}
+
+/**
+ * Clean a value (recursive) that comes from an user who doesn't have the `unfiltered_html` capability.
+ *
+ * - html is filtered with wp_kses_post()
+ * - dangerous url protocols at the beginning of the string are removed
+ * - strings that contain a json array/object (for e.g. builder value) are decoded, cleaned and encoded back
+ *
+ * @param mixed $value Not slashed
+ *
+ * @return mixed
+ * @since 2.7.32
+ */
+function fw_kses_deep( $value ) {
+	if ( is_array( $value ) ) {
+		return array_map( 'fw_kses_deep', $value );
+	}
+
+	if ( is_object( $value ) ) {
+		foreach ( get_object_vars( $value ) as $key => $val ) {
+			$value->{$key} = fw_kses_deep( $val );
+		}
+
+		return $value;
+	}
+
+	if ( ! is_string( $value ) || $value === '' ) {
+		return $value;
+	}
+
+	if ( in_array( substr( ltrim( $value ), 0, 1 ), array( '[', '{' ), true ) ) {
+		// decode as object to not transform {} into []
+		$decoded = json_decode( $value );
+
+		if ( is_array( $decoded ) || is_object( $decoded ) ) {
+			$flags  = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES;
+			$before = json_encode( $decoded, $flags );
+			$after  = json_encode( fw_kses_deep( $decoded ), $flags );
+
+			// keep the original string (formatting) if there was nothing to clean
+			return $before === $after ? $value : $after;
+		}
+	}
+
+	// the browser ignores spaces and control characters when it detects the protocol
+	$protocol_regex = '/^[\x00-\x20]*(?:j\s*a\s*v\s*a|v\s*b)\s*s\s*c\s*r\s*i\s*p\s*t\s*:|^[\x00-\x20]*d\s*a\s*t\s*a\s*:(?=\s*(?:[a-z]+\/|[,;]))(?!\s*image\/(?!svg))/i';
+	$decoded        = html_entity_decode( $value, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+
+	if ( preg_match( $protocol_regex, $decoded ) ) {
+		do {
+			$decoded = html_entity_decode( preg_replace( $protocol_regex, '', $decoded ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		} while ( preg_match( $protocol_regex, $decoded ) );
+
+		$value = $decoded;
+	}
+
+	return strpos( $value, '<' ) === false ? $value : wp_kses_post( $value );
+}
+
+/**
  * @var $length
  * @return string
  *

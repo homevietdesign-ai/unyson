@@ -191,6 +191,7 @@ final class _FW_Component_Backend {
 			}
 		}
 
+		add_filter( 'is_protected_meta', array( $this, '_filter_is_protected_meta' ), 10, 2 );
 		add_action('save_post', array($this, '_action_save_post'), 7, 3);
 		add_action('wp_restore_post_revision', array($this, '_action_restore_post_revision'), 10, 2);
 		add_action( '_wp_put_post_revision', array( $this, '_action__wp_put_post_revision' ) );
@@ -825,6 +826,32 @@ final class _FW_Component_Backend {
 	}
 
 	/**
+	 * Same rule as WordPress has for the post content:
+	 * users without the `unfiltered_html` capability can't save scripts, iframes, etc.
+	 *
+	 * @param array $values
+	 *
+	 * @return array
+	 */
+	private function filter_untrusted_values( $values ) {
+		return current_user_can( 'unfiltered_html' ) ? $values : fw_kses_deep( $values );
+	}
+
+	/**
+	 * Values stored by the framework must not be editable via "Custom Fields" meta box, XML-RPC, etc.
+	 * because that skips the options validation and filtering.
+	 *
+	 * @param bool $protected
+	 * @param string $meta_key
+	 *
+	 * @return bool
+	 * @internal
+	 */
+	public function _filter_is_protected_meta( $protected, $meta_key ) {
+		return $protected || (bool) preg_match( '/^(fw_options$|fw_option:|fw:|fw-shortcode-)/', (string) $meta_key );
+	}
+
+	/**
 	 * Save meta from $_POST to fw options (post meta)
 	 * @param int $post_id
 	 * @param WP_Post $post
@@ -856,14 +883,24 @@ final class _FW_Component_Backend {
 				$post_options_save_happened = true;
 			}
 
+			if ( ! current_user_can( 'edit_post', $post_id ) ) {
+				return;
+			}
+
 			$old_values = (array)fw_get_db_post_option($post_id);
+
+			/**
+			 * Remember if the options html can be trusted on display.
+			 * Must be set before the options save, because on save the builder shortcodes are rendered.
+			 */
+			update_post_meta( $post_id, '_fw_unfiltered_html', current_user_can( 'unfiltered_html' ) ? 1 : 0 );
 
 			fw_set_db_post_option(
 				$post_id,
 				null,
-				fw_get_options_values_from_input(
+				$this->filter_untrusted_values( fw_get_options_values_from_input(
 					fw()->theme->get_post_options($post->post_type)
-				)
+				) )
 			);
 
 			/**
@@ -891,12 +928,16 @@ final class _FW_Component_Backend {
 					break;
 				}
 
+				if ( ! current_user_can( 'edit_post', $parent->ID ) ) {
+					break;
+				}
+
 				fw_set_db_post_option(
 					$post->ID,
 					null,
-					fw_get_options_values_from_input(
+					$this->filter_untrusted_values( fw_get_options_values_from_input(
 						fw()->theme->get_post_options($parent->post_type)
-					)
+					) )
 				);
 			} while(false);
 		} elseif ($original_post_id = wp_is_post_revision( $post_id )) {
@@ -1072,7 +1113,7 @@ final class _FW_Component_Backend {
 			$term_id,
 			$taxonomy->name,
 			null,
-			fw_get_options_values_from_input($options)
+			$this->filter_untrusted_values( fw_get_options_values_from_input($options) )
 		);
 
 		do_action( 'fw_save_term_options', $term_id, $taxonomy->name, array() );
@@ -1107,7 +1148,7 @@ final class _FW_Component_Backend {
 			$term_id,
 			$taxonomy->name,
 			null,
-			fw_get_options_values_from_input($options)
+			$this->filter_untrusted_values( fw_get_options_values_from_input($options) )
 		);
 
 		do_action( 'fw_save_term_options', $term_id, $taxonomy->name, $old_values );
@@ -1163,6 +1204,10 @@ final class _FW_Component_Backend {
 	 * - data:    {id_prefix: 'fw_options-a-b-', name_prefix: 'fw_options[a][b]'}  // Optional // Object
 	 */
 	public function _action_ajax_options_render() {
+		if ( ! fw_current_user_can_use_options() ) {
+			wp_send_json_error( array( 'message' => 'Forbidden' ), 403 );
+		}
+
 		// options
 		{
 			if ( ! isset( $_POST['options'] ) ) {
@@ -1231,6 +1276,10 @@ final class _FW_Component_Backend {
 	 * Tip: Inside form html, add: <input type="hidden" name="options" value="[...json...]">
 	 */
 	public function _action_ajax_options_get_values() {
+		if ( ! fw_current_user_can_use_options() ) {
+			wp_send_json_error( array( 'message' => 'Forbidden' ), 403 );
+		}
+
 		// options
 		{
 			if ( ! isset( $_POST['options'] ) ) {
@@ -1279,6 +1328,10 @@ final class _FW_Component_Backend {
 	 * Tip: Inside form html, add: <input type="hidden" name="options" value="[...json...]">
 	 */
 	public function _action_ajax_options_get_values_json() {
+		if ( ! fw_current_user_can_use_options() ) {
+			wp_send_json_error( array( 'message' => 'Forbidden' ), 403 );
+		}
+
 		// options
 		{
 			if ( ! isset( $_POST['options'] ) ) {

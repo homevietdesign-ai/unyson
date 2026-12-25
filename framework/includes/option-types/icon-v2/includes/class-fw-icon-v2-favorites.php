@@ -25,6 +25,10 @@ class FW_Icon_V2_Favorites_Manager
 	}
 
 	public function get_icon_packs() {
+		if ( ! fw_current_user_can_use_options() ) {
+			wp_send_json_error( null, 403 );
+		}
+
 		wp_send_json_success(
 			fw()->backend->option_type('icon-v2')->packs_loader->get_packs(true)
 		);
@@ -32,7 +36,22 @@ class FW_Icon_V2_Favorites_Manager
 
 	public function set_favorites_action()
 	{
-		$favorites = json_decode(FW_Request::POST( 'favorites' ), true);
+		if ( ! fw_current_user_can_use_options() ) {
+			wp_send_json_error( null, 403 );
+		}
+
+		if ( ! check_ajax_referer( 'fw_icon_v2_favorites', 'nonce', false ) ) {
+			wp_send_json_error( null, 403 );
+		}
+
+		$favorites = json_decode( (string) FW_Request::POST( 'favorites' ), true );
+
+		if ( ! is_array( $favorites ) ) {
+			wp_send_json_error( null, 400 );
+		}
+
+		// css classes or attachments ids
+		$favorites = array_values( array_map( 'sanitize_text_field', array_filter( $favorites, 'is_scalar' ) ) );
 
 		$this->set_favorites($favorites);
 
@@ -41,6 +60,10 @@ class FW_Icon_V2_Favorites_Manager
 
 	public function get_favorites_action()
 	{
+		if ( ! fw_current_user_can_use_options() ) {
+			wp_send_json_error( null, 403 );
+		}
+
 		wp_send_json(
 			$this->get_favorites()
 		);

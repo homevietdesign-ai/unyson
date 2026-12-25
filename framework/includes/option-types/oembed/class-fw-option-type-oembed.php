@@ -98,7 +98,7 @@ class FW_Option_Type_Oembed extends FW_Option_Type {
 
 	public static function _action_get_oembed_response() {
 
-		if ( wp_verify_nonce( FW_Request::POST( '_nonce' ), '_action_get_oembed_response' ) ) {
+		if ( fw_current_user_can_use_options() && wp_verify_nonce( FW_Request::POST( '_nonce' ), '_action_get_oembed_response' ) ) {
 
 			$url        = FW_Request::POST( 'url' );
 			$width      = FW_Request::POST( 'preview/width' );
