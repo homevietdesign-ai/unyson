@@ -1,0 +1,15 @@
+.fw-google-map {
+	margin-bottom: 20px;
+}
+
+.fw-google-map iframe {
+	display: block;
+	width: 100%;
+	max-width: none;
+	border: 0;
+}
+
+.fw-google-map-button {
+	margin: 10px 0 0;
+	text-align: right;
+}

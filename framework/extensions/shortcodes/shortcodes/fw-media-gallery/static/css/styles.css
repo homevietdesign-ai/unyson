@@ -1,0 +1,229 @@
+.fw-media {
+	position: relative;
+	margin-bottom: 20px;
+}
+
+.fw-media-items {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(min(var(--fw-media-columns, 3), 2), minmax(0, 1fr));
+	gap: var(--fw-media-gap, 12px);
+	align-items: start;
+}
+
+@media (min-width: 768px) {
+	.fw-media-items {
+		grid-template-columns: repeat(var(--fw-media-columns, 3), minmax(0, 1fr));
+	}
+}
+
+/* Set by js, see masonry() from scripts.js */
+.fw-media-masonry .fw-media-ready {
+	grid-auto-flow: dense;
+	grid-auto-rows: 1px;
+	row-gap: 0;
+}
+
+.fw-media .fw-media-item {
+	position: relative;
+	min-width: 0;
+	margin: 0;
+}
+
+.fw-media .fw-media-item[hidden],
+.fw-media .fw-media-more[hidden] {
+	display: none;
+}
+
+.fw-media-link {
+	position: relative;
+	display: block;
+}
+
+.fw-media-thumb {
+	display: block;
+	aspect-ratio: var(--fw-media-ratio, 4/3);
+	overflow: hidden;
+	background: rgba(128, 128, 128, .2);
+}
+
+.fw-media-thumb img,
+.fw-media-thumb video {
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	object-fit: cover;
+}
+
+.fw-media-host {
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	height: 100%;
+	padding: 12px;
+	font-size: 14px;
+	box-sizing: border-box;
+}
+
+.fw-media-play {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 56px;
+	height: 56px;
+	margin: -28px 0 0 -28px;
+	background: rgba(0, 0, 0, .6);
+	border-radius: 50%;
+	pointer-events: none;
+}
+
+.fw-media-play::after {
+	content: "";
+	position: absolute;
+	top: 18px;
+	left: 22px;
+	border: solid transparent;
+	border-width: 10px 0 10px 16px;
+	border-left-color: #fff;
+}
+
+.fw-media-caption {
+	margin-top: 6px;
+	font-size: 14px;
+}
+
+.fw-media .fw-media-caption-overlay {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	margin: 0;
+	padding: 32px 12px 10px;
+	color: #fff;
+	background: linear-gradient(transparent, rgba(0, 0, 0, .75));
+	pointer-events: none;
+}
+
+.fw-media-more {
+	margin: 20px 0 0;
+	text-align: center;
+}
+
+.fw-media-slider .fw-media-items {
+	display: flex;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.fw-media-slider .fw-media-items::-webkit-scrollbar {
+	display: none;
+}
+
+.fw-media-slider .fw-media-item {
+	flex: 0 0 85%;
+	scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+	.fw-media-slider .fw-media-item {
+		flex-basis: calc((100% - var(--fw-media-gap, 12px) * (var(--fw-media-columns, 3) - 1)) / var(--fw-media-columns, 3));
+	}
+}
+
+.fw-media .fw-media-arrow,
+.fw-media-lightbox button {
+	position: absolute;
+	top: 50%;
+	width: 44px;
+	height: 44px;
+	margin: -22px 0 0;
+	padding: 0;
+	font-size: 28px;
+	line-height: 1;
+	color: #fff;
+	background: rgba(0, 0, 0, .55);
+	border: 0;
+	border-radius: 50%;
+	cursor: pointer;
+}
+
+.fw-media .fw-media-arrow:disabled {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.fw-media .fw-media-prev,
+.fw-media-lightbox .fw-media-lightbox-prev { left: 10px; }
+
+.fw-media .fw-media-next,
+.fw-media-lightbox .fw-media-lightbox-next { right: 10px; }
+
+.fw-media-lightbox .fw-media-lightbox-close {
+	top: 10px;
+	right: 10px;
+	margin: 0;
+}
+
+.fw-media-lightbox {
+	width: 100vw;
+	max-width: none;
+	height: 100vh;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	color: #fff;
+	background: transparent;
+	border: 0;
+}
+
+.fw-media-lightbox::backdrop {
+	background: rgba(0, 0, 0, .88);
+}
+
+.fw-media-lightbox button[hidden] {
+	display: none;
+}
+
+.fw-media-lightbox figure {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	margin: 0;
+	padding: 60px 64px 32px;
+	box-sizing: border-box;
+}
+
+.fw-media-lightbox-item {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	justify-content: center;
+	min-height: 0;
+}
+
+.fw-media-lightbox-item img,
+.fw-media-lightbox-item video {
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+}
+
+.fw-media-lightbox-item iframe {
+	max-width: 100%;
+	max-height: 100%;
+	border: 0;
+}
+
+.fw-media-lightbox figcaption {
+	margin-top: 12px;
+	text-align: center;
+	white-space: pre-line;
+}
+
+@media (max-width: 600px) {
+	.fw-media-lightbox figure {
+		padding: 60px 8px 16px;
+	}
+}

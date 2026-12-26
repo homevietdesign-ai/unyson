@@ -1,0 +1,108 @@
+.fw-before-after {
+	margin: 0 0 20px;
+}
+
+.fw-before-after-images {
+	position: relative;
+	overflow: hidden;
+}
+
+.fw-before-after-images img {
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	object-fit: cover;
+}
+
+.fw-before-after-top {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	clip-path: inset(0 calc(100% - var(--fw-before-after, 50%)) 0 0);
+}
+
+.fw-before-after-label {
+	position: absolute;
+	top: 12px;
+	padding: 4px 10px;
+	font-size: 13px;
+	line-height: 1.4;
+	color: #fff;
+	background: rgba(0, 0, 0, .6);
+	border-radius: 3px;
+}
+
+.fw-before-after-label-before { left: 12px; }
+.fw-before-after-label-after { right: 12px; }
+
+.fw-before-after-handle {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: var(--fw-before-after, 50%);
+	width: 2px;
+	margin-left: -1px;
+	background: #fff;
+	box-shadow: 0 0 4px rgba(0, 0, 0, .5);
+}
+
+.fw-before-after-handle::after {
+	content: "\2039\00a0\203A";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 44px;
+	height: 44px;
+	margin: -22px 0 0 -22px;
+	font: 24px/40px sans-serif;
+	text-align: center;
+	color: #333;
+	background: #fff;
+	border-radius: 50%;
+	box-shadow: 0 0 6px rgba(0, 0, 0, .4);
+}
+
+/* Transparent, over the images. The browser handles the mouse, touch and keyboard */
+.fw-before-after-images input[type="range"] {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	opacity: 0;
+	cursor: ew-resize;
+	touch-action: pan-y;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.fw-before-after-images input[type="range"]::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	width: 1px;
+	height: 100vh;
+}
+
+.fw-before-after-images input[type="range"]::-moz-range-thumb {
+	width: 1px;
+	height: 100vh;
+	border: 0;
+}
+
+.fw-before-after-images:focus-within .fw-before-after-handle::after {
+	outline: 3px solid #2271b1;
+}
+
+.fw-before-after figcaption {
+	margin-top: 8px;
+	font-size: 14px;
+	text-align: center;
+}

@@ -1,0 +1,111 @@
+.fw-process {
+	--fw-process-size: 44px;
+	margin: 0 0 20px;
+	padding: 0;
+	list-style: none;
+}
+
+.fw-process .fw-process-step {
+	position: relative;
+	display: flex;
+	gap: 16px;
+	margin: 0;
+	padding: 0 0 28px;
+	list-style: none;
+}
+
+.fw-process .fw-process-step:last-child {
+	padding-bottom: 0;
+}
+
+/* The line to the next step */
+.fw-process-step:not(:last-child)::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: calc(var(--fw-process-size) / 2 - 1px);
+	box-sizing: border-box;
+	border: 0 solid var(--fw-process-color, #2271b1);
+	border-left-width: 2px;
+	opacity: .4;
+}
+
+[dir="rtl"] .fw-process-step:not(:last-child)::before {
+	right: calc(var(--fw-process-size) / 2 - 1px);
+	left: auto;
+}
+
+.fw-process-number {
+	position: relative;
+	flex: none;
+	width: var(--fw-process-size);
+	height: var(--fw-process-size);
+	font-weight: 600;
+	line-height: var(--fw-process-size);
+	text-align: center;
+	color: #fff;
+	background: var(--fw-process-color, #2271b1);
+	border-radius: 50%;
+}
+
+.fw-process-content {
+	min-width: 0;
+	padding-top: 9px;
+}
+
+.fw-process-title {
+	display: block;
+}
+
+.fw-process-text {
+	margin-top: 4px;
+}
+
+@media (min-width: 992px) {
+	.fw-process-zigzag {
+		display: grid;
+		grid-template-columns: repeat(var(--fw-process-columns, 4), minmax(0, 1fr));
+		row-gap: 32px;
+		direction: ltr;
+	}
+
+	.fw-process-zigzag .fw-process-step {
+		grid-row: var(--fw-process-row);
+		grid-column: var(--fw-process-column);
+		flex-direction: column;
+		align-items: center;
+		gap: 0;
+		padding: 0 28px;
+		text-align: center;
+	}
+
+	.fw-process-zigzag .fw-process-step:not(:last-child)::before {
+		top: calc(var(--fw-process-size) / 2 - 1px);
+		right: -50%;
+		bottom: auto;
+		left: 50%;
+		border-width: 2px 0 0;
+	}
+
+	.fw-process-zigzag .fw-process-reverse:not(:last-child)::before {
+		right: 50%;
+		left: -50%;
+	}
+
+	/* From the last step of the row, around its text, to the step below */
+	.fw-process-zigzag .fw-process-turn:not(:last-child)::before {
+		right: 0;
+		left: 50%;
+		height: calc(100% + 34px);
+		border-width: 2px 2px 2px 0;
+		border-radius: 0 24px 24px 0;
+	}
+
+	.fw-process-zigzag .fw-process-turn.fw-process-reverse:not(:last-child)::before {
+		right: 50%;
+		left: 0;
+		border-width: 2px 0 2px 2px;
+		border-radius: 24px 0 0 24px;
+	}
+}

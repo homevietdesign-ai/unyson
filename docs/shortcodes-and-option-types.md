@@ -13,6 +13,8 @@ Use them like any other option type in post, taxonomy, theme settings and shortc
 | `button-group` | choice key | `choices`: `'key' => 'Label'` or `'key' => array('label' => '', 'icon' => 'dashicons ...')` |
 | `sortable-checkboxes` | all choices in the chosen order: `array('title' => true, 'date' => false)` | `choices` (use strings as keys) |
 | `code-editor` | string | `mode` (`css`, `js`, `html`, `json`), `rows` |
+| `numeric` | number, `''` if not set. Displayed with thousands separators: 1,200,000 | `integer` (default `true`), `decimals` (the maximum if `integer` is `false`, `0` is no limit), `negative` |
+| `media-gallery` | list of images, videos and links, see below | `media_types` (`image`, `video`, `audio`), `allow_links`, `allow_poster` |
 
 ```php
 $options = array(
@@ -40,6 +42,26 @@ echo '</div>';
 
 If the theme registers an option type with one of these names, the theme's option type is used.
 
+### Media gallery
+
+Each item is `array('type' => 'image', 'attachment_id' => 12, 'url' => '', 'mime' => '', 'caption' => '')`. The type is `image`, `video`, `audio` or `link`; a link has `attachment_id` 0. With `allow_poster` there is also `poster_id`, the image to display instead of a video. The caption is plain text:
+
+```php
+foreach ( fw_get_db_post_option( get_the_ID(), 'media' ) as $item ) {
+	if ( 'image' === $item['type'] ) {
+		echo wp_get_attachment_image( $item['attachment_id'], 'large' );
+	} elseif ( 'video' === $item['type'] ) {
+		echo wp_video_shortcode( array( 'src' => $item['url'] ) );
+	} else {
+		echo wp_oembed_get( $item['url'] );
+	}
+
+	echo esc_html( $item['caption'] );
+}
+```
+
+An option of the type `multi-upload` can be changed to `media-gallery`, the saved files are kept.
+
 ## Shortcodes
 
 | Directory | Tag | Page Builder title |
@@ -53,6 +75,15 @@ If the theme registers an option type with one of these names, the theme's optio
 | `fw-posts-grid` | `fw_posts_grid` | Posts Grid (any public post type) |
 | `fw-image-gallery` | `fw_image_gallery` | Image Gallery |
 | `fw-image-carousel` | `fw_image_carousel` | Image Carousel |
+| `fw-media-gallery` | `fw_media_gallery` | Media Gallery (images and videos: masonry, grid or slider) |
+| `fw-before-after` | `fw_before_after` | Before / After |
+| `fw-image-banner` | `fw_image_banner` | Image Banner |
+| `fw-google-map` | `fw_google_map` | Google Map (without an API key) |
+| `fw-faq` | `fw_faq` | FAQ (with FAQPage structured data) |
+| `fw-process` | `fw_process` | Process Steps |
+| `fw-html` | `fw_html` | HTML Code |
+| `fw-anchor` | `fw_anchor` | Anchor |
+| `fw-space` | `fw_space` | Responsive Space |
 
 The `fw` prefix prevents conflicts with the shortcodes of existing themes and plugins.
 
