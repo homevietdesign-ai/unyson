@@ -409,3 +409,28 @@ add_filter( 'fw_github_api_url', '_fw_filter_github_api_url' );
 		}
 	}
 }
+
+// Theme layout
+{
+	/**
+	 * The css layout for the templates of the theme, see docs/layout.md
+	 * It doesn't depend on extensions, so it's available on all pages, also when the Page Builder is not active.
+	 * @internal
+	 * @since 2.8.8
+	 */
+	function _fw_action_enqueue_theme_layout() {
+		if ( ! current_theme_supports( 'unyson-layout' ) ) {
+			return;
+		}
+
+		wp_enqueue_style(
+			'fw-layout',
+			fw_get_framework_directory_uri( '/static/css/layout.css' ),
+			array(),
+			fw()->manifest->get_version()
+		);
+	}
+
+	// Before the styles of the theme, so they can overwrite it
+	add_action( 'wp_enqueue_scripts', '_fw_action_enqueue_theme_layout', 1 );
+}

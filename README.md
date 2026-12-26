@@ -22,6 +22,8 @@ This framework was created from the ground up by the team behind [ThemeFuse](htt
 
 New versions are offered in the WordPress **Updates** page, see [Release a new version](docs/release.md).
 
+Themes can use the layout of Unyson instead of a css framework: see [Theme layout](docs/layout.md).
+
 Unyson can also be embedded in a theme, without installing the plugin: see [Embed Unyson in a theme](docs/embed-in-theme.md).
 
 ## Documentation

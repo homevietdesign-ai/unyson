@@ -90,6 +90,7 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 * Page Builder: a column can contain other columns, drag the edge of a column to change its width
 * Page Builder: new column widths: 2/5, 3/5, 5/12 and 7/12
 * New "Landing page" template, without the header, footer and sidebar of the theme
+* New css layout for the templates of the theme, with the same grid as the Page Builder: `add_theme_support( 'unyson-layout' )`
 * The theme can change the maximum content width of the website with the `--fw-container-width` CSS variable
 
 = 2.8.7 =

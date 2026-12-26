@@ -103,13 +103,13 @@ img {
 	box-sizing: border-box;
 }
 
-/* Set --fw-container-width in the theme to change the maximum content width of the website */
+/* The variables are set by the theme, or by framework/static/css/layout.css. Without them the values are the ones from Bootstrap 3 */
 .fw-container {
 	position: relative;
 	margin-right: auto;
 	margin-left: auto;
-	padding-left: 15px;
-	padding-right: 15px;
+	padding-left: var(--fw-container-inset, 15px);
+	padding-right: var(--fw-container-inset, 15px);
 	max-width: 100%;
 }
 
@@ -132,13 +132,13 @@ img {
 	position: relative;
 	margin-right: auto;
 	margin-left: auto;
-	padding-left: 15px;
-	padding-right: 15px;
+	padding-left: var(--fw-container-inset, 15px);
+	padding-right: var(--fw-container-inset, 15px);
 }
 
 .fw-row {
-	margin-left: -15px;
-	margin-right: -15px;
+	margin-left: calc(var(--fw-gutter, 30px) / -2);
+	margin-right: calc(var(--fw-gutter, 30px) / -2);
 }
 
 .fw-row:before,
@@ -207,8 +207,8 @@ img {
 .fw-col-lg-15 {
 	position: relative;
 	min-height: 1px;
-	padding-left: 15px;
-	padding-right: 15px;
+	padding-left: calc(var(--fw-gutter, 30px) / 2);
+	padding-right: calc(var(--fw-gutter, 30px) / 2);
 	box-sizing: border-box;
 }
 
