@@ -71,6 +71,13 @@ body.rtl .fw-force-xs .fw-option-type-typography-v2 .fw-option-typography-v2-opt
 	padding: 5px 4px;
 }
 
+.fw-option-type-typography-v2 .fw-option-typography-v2-option select {
+	padding: 0 24px 0 4px; /* the space on the right is for the arrow */
+}
+body.rtl .fw-option-type-typography-v2 .fw-option-typography-v2-option select {
+	padding: 0 4px 0 24px;
+}
+
 
 /* Color */
 

@@ -112,7 +112,23 @@ body.rtl .fw-option-type-table .empty-cell {
 
 .fw-option-type-table .fw-table-col-options select {
 	max-width: 250px;
-	width: 50%;
+	width: 100%;
+	text-overflow: ellipsis;
+}
+
+/* the last column also contains the "Add Column" button, which is reduced to "+" from the 4th column */
+.fw-option-type-table .fw-table-col-options > :nth-last-child(2) {
+	min-width: 110px;
+}
+
+.fw-option-type-table .fw-table-col-options > :nth-last-child(2) select {
+	width: calc(100% - 50px);
+}
+
+.fw-option-type-table .fw-table-col-options > :nth-child(2):nth-last-child(2) select,
+.fw-option-type-table .fw-table-col-options > :nth-child(3):nth-last-child(2) select,
+.fw-option-type-table .fw-table-col-options > :nth-child(4):nth-last-child(2) select {
+	width: calc(100% - 115px);
 }
 
 .fw-option-type-table .fw-backend-option .fw-backend-option-input .fw-table-cell-options select {

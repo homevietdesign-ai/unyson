@@ -12,7 +12,7 @@ body.rtl .fw-option-type-typography .fw-option-typography-option {
 }
 
 .fw-option-type-typography .fw-option-typography-option.fw-option-typography-option-size {
-	width: 67px;
+	width: 76px;
 }
 
 .fw-option-type-typography .fw-option-typography-option:last-child,
@@ -266,11 +266,11 @@ color:      fw-col-sm-2 = 16.66666667%
 }
 
 .fw-option-type-typography .fw-option-typography-option-style {
-	width: 98px;
+	width: 114px;
 }
 
 .fw-option-type-typography .fw-option-typography-option-size {
-	width: 67px;
+	width: 76px;
 }
 
 @media (max-width: 782px) {

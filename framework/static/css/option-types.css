@@ -79,6 +79,24 @@ textarea.fw-option-type-textarea {
 	width: 100px !important;
 }
 
+/* the choices can be longer than 100px, especially when they are translated */
+select.fw-option-width-short {
+	width: auto !important;
+	min-width: 100px;
+	max-width: 428px !important; /* same as .fw-backend-option-fixed-width */
+}
+
+/* same width for most of the dropdowns from a popup */
+.fw-modal select.fw-option-width-short {
+	min-width: 160px;
+}
+
+@media (max-width: 782px) {
+	select.fw-option-width-short {
+		max-width: 100% !important;
+	}
+}
+
 /* Radio and Checkboxes inline */
 
 .fw-option-type-checkboxes.fw-option-type-checkboxes-inline > div,
@@ -117,12 +135,18 @@ body.rtl .fw-option-type-radio.fw-option-type-radio-inline > div:not(:last-child
 .fw-modal .media-frame select {
 	line-height: 28px;
 	height: 28px;
-	padding: 2px;
+	padding: 0 24px 0 8px; /* the space on the right is for the arrow */
 	margin: 1px;
 }
 
-.fw-modal .media-frame select[multiple] {
+body.rtl .fw-modal .media-frame select {
+	padding: 0 8px 0 24px;
+}
+
+.fw-modal .media-frame select[multiple],
+body.rtl .fw-modal .media-frame select[multiple] {
 	height: auto;
+	padding: 2px;
 }
 
 .fw-modal .media-frame input[type=password],
