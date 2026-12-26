@@ -143,7 +143,7 @@ jQuery(document).ready(function ($) {
 					}
 				)(vars);
 			} catch (e) {
-				return '[Template Error] '+ e.message;
+				return '[Template Error] '+ _.escape(e.message);
 			}
 		},
 		/**

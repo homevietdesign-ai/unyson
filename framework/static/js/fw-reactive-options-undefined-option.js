@@ -198,7 +198,7 @@
 		var patterns = {
 			push:     /^$/,
 			fixed:    /^\d+$/,
-			validate: /^[a-z][a-z0-9_-]*(?:\[(?:\d*|[a-z0-9_-]+)\])*$/i,
+			validate: /^[a-z][a-z0-9_-]*(?:\[[a-z0-9_-]*\])*$/i,
 			key:      /[a-z0-9_-]+|(?=\[\])/gi,
 			named:    /^[a-z0-9_-]+$/i
 		};

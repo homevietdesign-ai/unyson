@@ -1,6 +1,6 @@
 ### Set icons groups
 
-Open `demo.html` and run the below steps in browser console.
+Open `demo.html` from the IcoMoon export (not included here) and run the below steps in browser console.
 
 1. Define javascript functions
 

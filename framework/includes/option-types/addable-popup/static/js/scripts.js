@@ -140,7 +140,7 @@
 							}
 						)(values);
 					} catch (e) {
-						template = '[Template Error] '+ e.message;
+						template = '[Template Error] '+ _.escape(e.message);
 					}
 
 					$clonedItem.find('.content').html(template);
