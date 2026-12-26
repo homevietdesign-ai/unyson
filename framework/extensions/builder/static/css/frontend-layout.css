@@ -28,8 +28,13 @@ Variables:
 /* The class is doubled to be stronger than the grid of the theme */
 .fw-layout-grid.fw-layout-grid {
 	/* do not inherit the values of the column that contains this row */
+	--fw-col-large: initial;
+	--fw-col-large-offset: initial;
+	--fw-col-laptop: initial;
+	--fw-col-laptop-offset: initial;
 	--fw-col-tablet: initial;
 	--fw-col-tablet-offset: initial;
+	--fw-col-landscape: initial;
 	--fw-col-mobile: initial;
 	--fw-col-mobile-order: initial;
 	--fw-col-offset: initial;
@@ -93,6 +98,12 @@ Variables:
 	padding-right: calc(var(--fw-gutter, 30px) / 2);
 }
 
+@media (min-width: 576px) {
+	.fw-layout-grid.fw-layout-grid > .fw-layout-col {
+		grid-column: span var(--fw-col-landscape, var(--fw-col-mobile, 60));
+	}
+}
+
 @media (min-width: 768px) {
 	.fw-layout-grid.fw-layout-grid > .fw-layout-col {
 		grid-column: span var(--fw-col-tablet, var(--fw-col, 60));
@@ -103,7 +114,21 @@ Variables:
 
 @media (min-width: 992px) {
 	.fw-layout-grid.fw-layout-grid > .fw-layout-col {
+		grid-column: span var(--fw-col-laptop, var(--fw-col, 60));
+		margin-inline-start: var(--fw-col-laptop-offset, var(--fw-col-offset, 0%));
+	}
+}
+
+@media (min-width: 1200px) {
+	.fw-layout-grid.fw-layout-grid > .fw-layout-col {
 		grid-column: span var(--fw-col, 60);
 		margin-inline-start: var(--fw-col-offset, 0%);
+	}
+}
+
+@media (min-width: 1400px) {
+	.fw-layout-grid.fw-layout-grid > .fw-layout-col {
+		grid-column: span var(--fw-col-large, var(--fw-col, 60));
+		margin-inline-start: var(--fw-col-large-offset, var(--fw-col-offset, 0%));
 	}
 }

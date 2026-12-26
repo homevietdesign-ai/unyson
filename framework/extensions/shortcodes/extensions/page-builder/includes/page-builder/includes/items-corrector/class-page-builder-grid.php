@@ -88,20 +88,37 @@ class _Page_Builder_Grid {
 	 * @return string css variables, see frontend-layout.css
 	 */
 	public static function get_column_style( $atts ) {
-		$width   = self::get_tracks( $atts['width'] );
-		$width   = $width ? $width : self::TRACKS;
-		$offset  = self::get_offset_tracks( $atts, $atts['width'] );
-		$tablet  = isset( $atts['tablet_width'] ) ? self::get_tracks( $atts['tablet_width'] ) : 0;
-		$mobile  = isset( $atts['mobile_width'] ) ? self::get_tracks( $atts['mobile_width'] ) : 0;
-		$order   = isset( $atts['mobile_order'] ) ? $atts['mobile_order'] : '';
-		$style   = '--fw-col:' . ( $width + $offset ) . ';';
+		$width     = self::get_tracks( $atts['width'] );
+		$width     = $width ? $width : self::TRACKS;
+		$offset    = self::get_offset_tracks( $atts, $atts['width'] );
+		$tablet    = isset( $atts['tablet_width'] ) ? self::get_tracks( $atts['tablet_width'] ) : 0;
+		$mobile    = isset( $atts['mobile_width'] ) ? self::get_tracks( $atts['mobile_width'] ) : 0;
+		$landscape = isset( $atts['landscape_width'] ) ? self::get_tracks( $atts['landscape_width'] ) : 0;
+		$order     = isset( $atts['mobile_order'] ) ? $atts['mobile_order'] : '';
+		$style     = '--fw-col:' . ( $width + $offset ) . ';';
 
 		if ( $offset ) {
 			$style .= '--fw-col-offset:' . round( 100 * $offset / ( $width + $offset ), 4 ) . '%;';
 		}
 
+		foreach ( array( 'large', 'laptop' ) as $screen ) {
+			$screen_width = isset( $atts[ $screen . '_width' ] ) ? self::get_tracks( $atts[ $screen . '_width' ] ) : 0;
+
+			if ( $screen_width ) {
+				$screen_offset = self::get_offset_tracks( $atts, $atts[ $screen . '_width' ] );
+
+				$style .= '--fw-col-' . $screen . ':' . ( $screen_width + $screen_offset ) . ';'
+					. '--fw-col-' . $screen . '-offset:'
+					. round( 100 * $screen_offset / ( $screen_width + $screen_offset ), 4 ) . '%;';
+			}
+		}
+
 		if ( $tablet ) {
 			$style .= '--fw-col-tablet:' . $tablet . ';--fw-col-tablet-offset:0%;';
+		}
+
+		if ( $landscape ) {
+			$style .= '--fw-col-landscape:' . $landscape . ';';
 		}
 
 		if ( $mobile ) {
@@ -187,7 +204,15 @@ class _Page_Builder_Grid {
 				continue;
 			}
 
-			foreach ( array( 'tablet_width', 'mobile_width', 'mobile_order', 'offset' ) as $option_id ) {
+			foreach ( array(
+				'large_width',
+				'laptop_width',
+				'tablet_width',
+				'landscape_width',
+				'mobile_width',
+				'mobile_order',
+				'offset',
+			) as $option_id ) {
 				if ( ! empty( $item['atts'][ $option_id ] ) ) {
 					return true;
 				}

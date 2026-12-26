@@ -9,6 +9,20 @@ foreach ( fw_ext( 'builder' ) ? fw_ext_builder_get_item_width( 'page-builder' ) 
 }
 
 $options = array(
+	'large_width' => array(
+		'label'   => __( 'Width on Large Screens', 'fw' ),
+		'desc'    => __( 'Screens from 1400px', 'fw' ),
+		'type'    => 'short-select',
+		'value'   => '',
+		'choices' => array( '' => __( 'Same as desktop', 'fw' ) ) + $widths,
+	),
+	'laptop_width' => array(
+		'label'   => __( 'Width on Laptop', 'fw' ),
+		'desc'    => __( 'Screens between 992px and 1199px', 'fw' ),
+		'type'    => 'short-select',
+		'value'   => '',
+		'choices' => array( '' => __( 'Same as desktop', 'fw' ) ) + $widths,
+	),
 	'tablet_width' => array(
 		'label'   => __( 'Width on Tablet', 'fw' ),
 		'desc'    => __( 'Screens between 768px and 991px', 'fw' ),
@@ -16,9 +30,16 @@ $options = array(
 		'value'   => '',
 		'choices' => array( '' => __( 'Same as desktop', 'fw' ) ) + $widths,
 	),
+	'landscape_width' => array(
+		'label'   => __( 'Width on Mobile Landscape', 'fw' ),
+		'desc'    => __( 'Screens between 576px and 767px', 'fw' ),
+		'type'    => 'short-select',
+		'value'   => '',
+		'choices' => array( '' => __( 'Same as mobile', 'fw' ) ) + $widths,
+	),
 	'mobile_width' => array(
 		'label'   => __( 'Width on Mobile', 'fw' ),
-		'desc'    => __( 'Screens up to 767px', 'fw' ),
+		'desc'    => __( 'Screens up to 575px', 'fw' ),
 		'type'    => 'short-select',
 		'value'   => '',
 		'choices' => array( '' => __( 'Full width', 'fw' ) ) + $widths,

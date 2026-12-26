@@ -98,10 +98,13 @@ The options are saved as `is_fullwidth` (`true` is Full-content), `gutter` and `
 
 | Option | Saved as | Result |
 | --- | --- | --- |
+| Width on Large Screens | `large_width` | The width from 1400px |
+| Width on Laptop | `laptop_width` | The width between 992px and 1199px |
 | Width on Tablet | `tablet_width` | The width between 768px and 991px |
-| Width on Mobile | `mobile_width` | The width up to 767px, full width by default |
+| Width on Mobile Landscape | `landscape_width` | The width between 576px and 767px, same as on mobile by default |
+| Width on Mobile | `mobile_width` | The width up to 575px, full width by default |
 | Order on Mobile | `mobile_order` | `first` or `last` in the row, up to 767px |
-| Empty Space Before | `offset` | Moves the column away from the start of the row |
+| Empty Space Before | `offset` | Moves the column away from the start of the row. Not used on tablet if the column has a tablet width, nor on mobile |
 
 A column can contain other columns, on one level.
 

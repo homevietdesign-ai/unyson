@@ -6305,10 +6305,6 @@ msgid "Width on Mobile"
 msgstr ""
 
 #: ../extensions/shortcodes/shortcodes/column/options.php
-msgid "Screens up to 767px"
-msgstr ""
-
-#: ../extensions/shortcodes/shortcodes/column/options.php
 msgid "Full width"
 msgstr ""
 
@@ -6354,4 +6350,36 @@ msgstr ""
 
 #: ../extensions/shortcodes/shortcodes/section/options.php
 msgid "Center"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Width on Large Screens"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Screens from 1400px"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Width on Laptop"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Screens between 992px and 1199px"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Width on Mobile Landscape"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Screens between 576px and 767px"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Same as mobile"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Screens up to 575px"
 msgstr ""

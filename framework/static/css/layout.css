@@ -4,9 +4,11 @@ Loaded only if the theme has add_theme_support( 'unyson-layout' ), see docs/layo
 
 Breakpoints, the same as in the Page Builder grid. A class with a breakpoint is applied from that width up:
 (none) all screens
-sm     768px
-md     992px
-lg     1200px
+xs     576px   phone in landscape
+sm     768px   tablet
+md     992px   laptop
+lg     1200px  desktop
+xl     1400px  large screen
 CSS variables can't be used in @media. To add a breakpoint, copy one of the blocks from the end of this file.
 */
 
@@ -385,6 +387,104 @@ Equal columns: .fw-grid.fw-grid-md-3
 
 /* Breakpoints */
 
+@media (min-width: 576px) {
+	.fw-grid-xs-1 {
+		grid-template-columns: repeat(1, minmax(0, 1fr));
+	}
+
+	.fw-grid-xs-1 > * {
+		grid-column: auto;
+	}
+
+	.fw-grid-xs-2 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.fw-grid-xs-2 > * {
+		grid-column: auto;
+	}
+
+	.fw-grid-xs-3 {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.fw-grid-xs-3 > * {
+		grid-column: auto;
+	}
+
+	.fw-grid-xs-4 {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.fw-grid-xs-4 > * {
+		grid-column: auto;
+	}
+
+	.fw-grid-xs-5 {
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+	}
+
+	.fw-grid-xs-5 > * {
+		grid-column: auto;
+	}
+
+	.fw-grid-xs-6 {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+
+	.fw-grid-xs-6 > * {
+		grid-column: auto;
+	}
+
+	.fw-grid > .fw-span-xs-1 {
+		grid-column: span 1;
+	}
+
+	.fw-grid > .fw-span-xs-2 {
+		grid-column: span 2;
+	}
+
+	.fw-grid > .fw-span-xs-3 {
+		grid-column: span 3;
+	}
+
+	.fw-grid > .fw-span-xs-4 {
+		grid-column: span 4;
+	}
+
+	.fw-grid > .fw-span-xs-5 {
+		grid-column: span 5;
+	}
+
+	.fw-grid > .fw-span-xs-6 {
+		grid-column: span 6;
+	}
+
+	.fw-grid > .fw-span-xs-7 {
+		grid-column: span 7;
+	}
+
+	.fw-grid > .fw-span-xs-8 {
+		grid-column: span 8;
+	}
+
+	.fw-grid > .fw-span-xs-9 {
+		grid-column: span 9;
+	}
+
+	.fw-grid > .fw-span-xs-10 {
+		grid-column: span 10;
+	}
+
+	.fw-grid > .fw-span-xs-11 {
+		grid-column: span 11;
+	}
+
+	.fw-grid > .fw-span-xs-12 {
+		grid-column: span 12;
+	}
+}
+
 @media (min-width: 768px) {
 	.fw-grid-sm-1 {
 		grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -679,52 +779,162 @@ Equal columns: .fw-grid.fw-grid-md-3
 	}
 }
 
-/* Visibility: each class is for one interval, xs is below 768px */
+@media (min-width: 1400px) {
+	.fw-grid-xl-1 {
+		grid-template-columns: repeat(1, minmax(0, 1fr));
+	}
+
+	.fw-grid-xl-1 > * {
+		grid-column: auto;
+	}
+
+	.fw-grid-xl-2 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.fw-grid-xl-2 > * {
+		grid-column: auto;
+	}
+
+	.fw-grid-xl-3 {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.fw-grid-xl-3 > * {
+		grid-column: auto;
+	}
+
+	.fw-grid-xl-4 {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.fw-grid-xl-4 > * {
+		grid-column: auto;
+	}
+
+	.fw-grid-xl-5 {
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+	}
+
+	.fw-grid-xl-5 > * {
+		grid-column: auto;
+	}
+
+	.fw-grid-xl-6 {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+
+	.fw-grid-xl-6 > * {
+		grid-column: auto;
+	}
+
+	.fw-grid > .fw-span-xl-1 {
+		grid-column: span 1;
+	}
+
+	.fw-grid > .fw-span-xl-2 {
+		grid-column: span 2;
+	}
+
+	.fw-grid > .fw-span-xl-3 {
+		grid-column: span 3;
+	}
+
+	.fw-grid > .fw-span-xl-4 {
+		grid-column: span 4;
+	}
+
+	.fw-grid > .fw-span-xl-5 {
+		grid-column: span 5;
+	}
+
+	.fw-grid > .fw-span-xl-6 {
+		grid-column: span 6;
+	}
+
+	.fw-grid > .fw-span-xl-7 {
+		grid-column: span 7;
+	}
+
+	.fw-grid > .fw-span-xl-8 {
+		grid-column: span 8;
+	}
+
+	.fw-grid > .fw-span-xl-9 {
+		grid-column: span 9;
+	}
+
+	.fw-grid > .fw-span-xl-10 {
+		grid-column: span 10;
+	}
+
+	.fw-grid > .fw-span-xl-11 {
+		grid-column: span 11;
+	}
+
+	.fw-grid > .fw-span-xl-12 {
+		grid-column: span 12;
+	}
+}
+
+/* Visibility: "below" is on smaller screens than the breakpoint, "from" is from the breakpoint up */
+
+@media (max-width: 575.98px) {
+	.fw-hidden-below-xs {
+		display: none !important;
+	}
+}
+
+@media (min-width: 576px) {
+	.fw-hidden-from-xs {
+		display: none !important;
+	}
+}
 
 @media (max-width: 767.98px) {
-	.fw-hidden-xs {
-		display: none !important;
-	}
-
-	.fw-visible-sm:not(.fw-visible-xs),
-	.fw-visible-md:not(.fw-visible-xs),
-	.fw-visible-lg:not(.fw-visible-xs) {
+	.fw-hidden-below-sm {
 		display: none !important;
 	}
 }
 
-@media (min-width: 768px) and (max-width: 991.98px) {
-	.fw-hidden-sm {
-		display: none !important;
-	}
-
-	.fw-visible-xs:not(.fw-visible-sm),
-	.fw-visible-md:not(.fw-visible-sm),
-	.fw-visible-lg:not(.fw-visible-sm) {
+@media (min-width: 768px) {
+	.fw-hidden-from-sm {
 		display: none !important;
 	}
 }
 
-@media (min-width: 992px) and (max-width: 1199.98px) {
-	.fw-hidden-md {
+@media (max-width: 991.98px) {
+	.fw-hidden-below-md {
 		display: none !important;
 	}
+}
 
-	.fw-visible-xs:not(.fw-visible-md),
-	.fw-visible-sm:not(.fw-visible-md),
-	.fw-visible-lg:not(.fw-visible-md) {
+@media (min-width: 992px) {
+	.fw-hidden-from-md {
+		display: none !important;
+	}
+}
+
+@media (max-width: 1199.98px) {
+	.fw-hidden-below-lg {
 		display: none !important;
 	}
 }
 
 @media (min-width: 1200px) {
-	.fw-hidden-lg {
+	.fw-hidden-from-lg {
 		display: none !important;
 	}
+}
 
-	.fw-visible-xs:not(.fw-visible-lg),
-	.fw-visible-sm:not(.fw-visible-lg),
-	.fw-visible-md:not(.fw-visible-lg) {
+@media (max-width: 1399.98px) {
+	.fw-hidden-below-xl {
+		display: none !important;
+	}
+}
+
+@media (min-width: 1400px) {
+	.fw-hidden-from-xl {
 		display: none !important;
 	}
 }

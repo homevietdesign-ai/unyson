@@ -217,6 +217,22 @@ class TestsUnysonPageBuilder extends WP_Unyson_UnitTestCase {
 		$this->assertStringContainsString( '<div class="fw-col-xs-12">', $html );
 	}
 
+	public function test_column_width_on_every_screen() {
+		$html = $this->render_items( array( $this->column( '1_2', array(
+			'large_width'     => '1_3',
+			'laptop_width'    => '3_4',
+			'tablet_width'    => '1_1',
+			'landscape_width' => '1_2',
+			'offset'          => '1_3',
+		) ) ) );
+
+		$this->assertStringContainsString(
+			'style="--fw-col:50;--fw-col-offset:40%;--fw-col-large:40;--fw-col-large-offset:50%;'
+			. '--fw-col-laptop:60;--fw-col-laptop-offset:25%;--fw-col-tablet:60;--fw-col-tablet-offset:0%;--fw-col-landscape:30;"',
+			$html
+		);
+	}
+
 	public function test_column_offset_takes_space_in_the_row() {
 		$html = $this->render_items( array(
 			$this->column( '1_2', array( 'offset' => '1_4' ) ),

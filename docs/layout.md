@@ -46,9 +46,11 @@ The Page Builder uses the container and gutter variables too.
 | In the class | Applied from |
 | --- | --- |
 | (none) | all screens |
-| `sm` | 768px |
-| `md` | 992px |
-| `lg` | 1200px |
+| `xs` | 576px, phone in landscape |
+| `sm` | 768px, tablet |
+| `md` | 992px, laptop |
+| `lg` | 1200px, desktop |
+| `xl` | 1400px, large screen |
 
 ## Container
 
@@ -64,7 +66,7 @@ Equal columns, from 1 to 6: `fw-grid-{n}`, `fw-grid-{breakpoint}-{n}`.
 
 ```php
 <div class="fw-container">
-	<div class="fw-grid fw-grid-1 fw-grid-sm-2 fw-grid-lg-3">
+	<div class="fw-grid fw-grid-1 fw-grid-xs-2 fw-grid-lg-3">
 		<?php while ( have_posts() ) : the_post(); ?>
 			<article><?php the_title(); ?></article>
 		<?php endwhile; ?>
@@ -105,5 +107,5 @@ The content is first in the html. The sidebar goes under the content on screens 
 | `fw-mt-0` ... `fw-mt-5`, `fw-mb-*` | Margin top, bottom |
 | `fw-pt-0` ... `fw-pt-5`, `fw-pb-*` | Padding top, bottom |
 | `fw-gap-0` ... `fw-gap-5` | Gap of `fw-flex` and `fw-with-sidebar` |
-| `fw-hidden-xs`, `-sm`, `-md`, `-lg` | Hidden only in that interval, `xs` is below 768px |
-| `fw-visible-xs`, `-sm`, `-md`, `-lg` | Visible only in that interval, several can be combined |
+| `fw-hidden-below-{breakpoint}` | Hidden on smaller screens. `fw-hidden-below-sm`: hidden on phones |
+| `fw-hidden-from-{breakpoint}` | Hidden from that width up. `fw-hidden-from-sm`: visible only on phones |
