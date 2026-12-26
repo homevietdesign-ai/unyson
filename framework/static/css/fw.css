@@ -3092,6 +3092,87 @@ body.wp-core-ui .fw-modal.fw-modal-closing > .media-modal > .media-modal-content
 
 /* end: sizes */
 
+/**
+ * layout
+ *
+ * WordPress places the content and the footer at fixed distances from the bottom of the popup.
+ * When the buttons are higher than expected, the footer covers the last options.
+ * Here the content always ends where the footer starts.
+ */
+
+.fw-modal > .media-modal .media-frame,
+.fw-modal > .media-modal .media-frame-tab-panel {
+	display: flex;
+	flex-direction: column;
+}
+
+.fw-modal > .media-modal .media-frame > .media-frame-title,
+.fw-modal > .media-modal .media-frame .media-frame-router,
+.fw-modal > .media-modal .media-frame > .media-frame-toolbar {
+	position: static;
+	flex: none;
+}
+
+.fw-modal > .media-modal .media-frame-tab-panel, /* the parent of the content, since WordPress 5.3 */
+.fw-modal > .media-modal .media-frame .media-frame-content {
+	position: relative;
+	top: auto;
+	right: auto;
+	bottom: auto;
+	left: auto;
+	flex: 1 1 0%;
+	min-height: 0;
+}
+
+.fw-modal > .media-modal .media-frame > .media-frame-toolbar > .media-toolbar {
+	position: static;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	height: auto;
+	padding: 14px 16px;
+}
+
+.fw-modal > .media-modal .media-frame > .media-frame-toolbar > .media-toolbar:before,
+.fw-modal > .media-modal .media-frame > .media-frame-toolbar > .media-toolbar > .media-bg-overlay,
+.fw-modal > .media-modal .media-frame > .media-frame-toolbar > .media-toolbar:after {
+	display: none;
+}
+
+.fw-modal > .media-modal .media-frame-toolbar .media-toolbar-primary,
+.fw-modal > .media-modal .media-frame-toolbar .media-toolbar-secondary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	height: auto;
+	max-width: 100%;
+	margin: 0;
+	padding: 0;
+}
+
+.fw-modal > .media-modal .media-frame-toolbar .media-toolbar-secondary {
+	order: 1;
+}
+
+.fw-modal > .media-modal .media-frame-toolbar .media-toolbar-primary {
+	order: 2;
+	margin-left: auto;
+}
+
+body.rtl .fw-modal > .media-modal .media-frame-toolbar .media-toolbar-primary {
+	margin-left: 0;
+	margin-right: auto;
+}
+
+.fw-modal > .media-modal .media-frame-toolbar .media-toolbar .media-button {
+	float: none;
+	margin: 0;
+}
+
+/* end: layout */
+
 /* tabs fixes */
 
 .fw-modal .fw-options-tabs-first-level > .fw-options-tabs-list {
