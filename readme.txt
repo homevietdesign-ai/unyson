@@ -4,7 +4,7 @@ Tags: page builder, widgets, sidebar, backup, seo
 Requires at least: 4.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.8.9
+Stable tag: 2.8.10
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -82,6 +82,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 
 == Changelog ==
+
+= 2.8.10 =
+* The popup of the Text Block is displayed in the largest size, with a wider and higher editor
+* Fixed: the images from Before / After and the thumbnails from Media Gallery ignored the chosen aspect ratio in the themes that set the height of the images
 
 = 2.8.9 =
 * New option types: `numeric` (number with thousands separators) and `media-gallery` (images, videos and YouTube or Vimeo links in one list, with descriptions)
