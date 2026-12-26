@@ -45,7 +45,8 @@
 	};
 
 	both_array_are_equal = function(a, b) {
-		return jQuery(a).not(b).length === 0 && jQuery(b).not(a).length === 0;
+		return jQuery.grep(a, function(value) { return jQuery.inArray(value, b) === -1; }).length === 0
+			&& jQuery.grep(b, function(value) { return jQuery.inArray(value, a) === -1; }).length === 0;
 	};
 
 	ImagePicker = (function() {
@@ -300,7 +301,7 @@
 
 			if (this.opts.show_label) {
 				$thumbnail.append(
-					jQuery('<p/>').html(this.label())
+					jQuery('<p/>').text(this.label())
 				);
 			}
 

@@ -591,7 +591,7 @@ fw.randomMD5 = function() {
  * @returns {string}
  */
 fw.getQueryString = function(name) {
-	name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+	name = String(name).replace(/[\\^$.*+?()[\]{}|]/g, '\\$&');
 	var regex = new RegExp("[\\?&]" + name + "=([^&#]*)"),
 		results = regex.exec(location.search);
 	return results == null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
