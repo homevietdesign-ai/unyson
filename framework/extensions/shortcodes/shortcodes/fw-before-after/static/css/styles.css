@@ -7,15 +7,18 @@
 	overflow: hidden;
 }
 
+/* !important: the themes often have ".entry-content img { height: auto; }", which ignores the chosen ratio */
 .fw-before-after-images img {
 	position: absolute;
 	top: 0;
 	left: 0;
 	display: block;
-	width: 100%;
-	max-width: none;
-	height: 100%;
-	object-fit: cover;
+	width: 100% !important;
+	max-width: none !important;
+	height: 100% !important;
+	max-height: none !important;
+	margin: 0;
+	object-fit: cover !important;
 }
 
 .fw-before-after-top {
