@@ -1,0 +1,94 @@
+.fw-banner {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	min-height: 260px;
+	margin-bottom: 20px;
+	overflow: hidden;
+	color: #fff;
+	background: #222;
+}
+
+/* The ratio is on a sibling of the content, so the banner grows with a long text and is never wider than its column */
+.fw-banner-height-image::before {
+	content: "";
+	grid-area: 1 / 1;
+	aspect-ratio: var(--fw-banner-ratio, 2/1);
+}
+
+.fw-banner-height-half { min-height: 50vh; }
+.fw-banner-height-screen { min-height: 100vh; }
+
+@supports (height: 1svh) {
+	.fw-banner-height-screen { min-height: 100svh; }
+}
+
+.fw-banner .fw-banner-image {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	object-fit: cover;
+}
+
+.fw-banner::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	background: #000;
+	opacity: var(--fw-banner-overlay, 45%);
+}
+
+.fw-banner-content {
+	position: relative;
+	grid-area: 1 / 1;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	align-items: center;
+	padding: 32px 5%;
+	text-align: center;
+}
+
+.fw-banner-align-start .fw-banner-content {
+	align-items: flex-start;
+	text-align: start;
+}
+
+.fw-banner-align-end .fw-banner-content {
+	align-items: flex-end;
+	text-align: end;
+}
+
+.fw-banner .fw-banner-title {
+	max-width: 900px;
+	margin: 0;
+	font-size: clamp(24px, 4vw, 44px);
+	line-height: 1.25;
+	color: inherit;
+}
+
+.fw-banner-text {
+	max-width: 700px;
+}
+
+.fw-banner .fw-banner-button {
+	padding: 10px 24px;
+	color: #fff;
+	text-decoration: none;
+	border: 1px solid #fff;
+	border-radius: 4px;
+}
+
+.fw-banner .fw-banner-button:hover,
+.fw-banner .fw-banner-button:focus {
+	color: #222;
+	background: #fff;
+}

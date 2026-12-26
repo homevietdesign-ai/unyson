@@ -68,4 +68,54 @@ class TestsUnysonNewOptionTypes extends WP_Unyson_UnitTestCase {
 		$this->assertSame( 'a > b {}', $this->value( 'code-editor', 'a > b {}' ) );
 		$this->assertSame( '', $this->value( 'code-editor', '', array( 'value' => 'default' ) ) );
 	}
+
+	public function test_numeric() {
+		$decimal = array( 'integer' => false );
+
+		$this->assertSame( 120000000, $this->value( 'numeric', '120,000,000' ) );
+		$this->assertSame( 1200000, $this->value( 'numeric', '1.200.000' ) );
+		$this->assertSame( 0, $this->value( 'numeric', '0' ) );
+		$this->assertSame( '', $this->value( 'numeric', '' ) );
+		$this->assertSame( '', $this->value( 'numeric', 'abc' ) );
+		$this->assertSame( 5, $this->value( 'numeric', '-5' ) );
+		$this->assertSame( -5, $this->value( 'numeric', '-5', array( 'negative' => true ) ) );
+		$this->assertSame( 1250.55, $this->value( 'numeric', '1,250.55', $decimal ) );
+		$this->assertSame( 1250.6, $this->value( 'numeric', '1,250.55', $decimal + array( 'decimals' => 1 ) ) );
+		$this->assertSame( 7, $this->value( 'numeric', null, array( 'value' => '7' ) ) );
+	}
+
+	public function test_numeric_displays_the_saved_value() {
+		$render = function ( $value, $option = array() ) {
+			return fw()->backend->render_option( 'test', array( 'type' => 'numeric' ) + $option, array( 'value' => $value ) );
+		};
+
+		$this->assertStringContainsString( 'value="120,000,000"', $render( '120000000' ) ); // from post meta
+		$this->assertStringContainsString( 'value="1,234.5"', $render( 1234.5, array( 'integer' => false ) ) );
+		$this->assertStringContainsString( 'value="0"', $render( 0 ) );
+		$this->assertStringContainsString( 'value=""', $render( '' ) );
+	}
+
+	public function test_media_gallery() {
+		$id    = self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/canola.jpg' );
+		$input = wp_json_encode( array(
+			array( 'id' => $id, 'caption' => "<b>One</b>\n\"two\"" ),
+			array( 'id' => $id ),
+			array( 'id' => 999999 ),
+			array( 'url' => 'https://youtu.be/dQw4w9WgXcQ', 'poster' => $id ),
+			array( 'url' => 'javascript:alert(1)' ),
+		) );
+		$value = $this->value( 'media-gallery', $input, array( 'allow_poster' => true ) );
+
+		$this->assertSame( array( 'image', 'link' ), wp_list_pluck( $value, 'type' ) );
+		$this->assertSame( "One\n\"two\"", $value[0]['caption'] );
+		$this->assertSame( array( 0, $id ), wp_list_pluck( $value, 'poster_id' ) );
+		$this->assertSame( $value, $this->value( 'media-gallery', $value, array( 'allow_poster' => true ) ) );
+
+		$this->assertSame( array(), $this->value( 'media-gallery', '[]', array( 'value' => $value ) ) );
+		$this->assertCount( 1, $this->value( 'media-gallery', $input, array( 'allow_links' => false ) ) );
+		$this->assertCount( 1, $this->value( 'media-gallery', $input, array( 'media_types' => array( 'video' ) ) ) );
+
+		// the value of the multi-upload option type
+		$this->assertCount( 1, $this->value( 'media-gallery', array( array( 'attachment_id' => (string) $id, 'url' => '//example.com/a.jpg' ) ) ) );
+	}
 }

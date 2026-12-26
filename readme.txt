@@ -83,6 +83,11 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= Unreleased =
+* New option types: `numeric` (number with thousands separators) and `media-gallery` (images, videos and YouTube or Vimeo links in one list, with descriptions)
+* New shortcodes: Media Gallery, Before / After, FAQ, Process Steps, Image Banner, Google Map (without an API key), HTML Code, Anchor, Responsive Space
+* Vietnamese translation of the new option types and shortcodes
+
 = 2.8.8 =
 * Page Builder: the "Full Width" option of the section is now "Content Width", with the choices "Full-width" and "Full-content"; the existing sections are displayed as before
 * Page Builder: new "Gutter" and "Columns Alignment" options of the section
