@@ -1,0 +1,11 @@
+# Pull requests with new versions of the GitHub Actions used in .github/workflows.
+# Security updates for tests/composer.lock are enabled in the repository settings, not here.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
