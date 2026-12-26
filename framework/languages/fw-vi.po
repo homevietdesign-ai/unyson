@@ -162,3 +162,480 @@ msgstr "Giống điện thoại"
 #: ../extensions/shortcodes/shortcodes/column/options.php
 msgid "Screens up to 575px"
 msgstr "Màn hình đến 575px"
+
+#: ../extensions/shortcodes/shortcodes/fw-anchor/config.php
+msgid "Anchor"
+msgstr "Điểm neo"
+
+#: ../extensions/shortcodes/shortcodes/fw-anchor/config.php
+msgid "Add a place in the page that a link or a menu can go to"
+msgstr "Đánh dấu một vị trí trong trang để link hoặc menu nhảy tới"
+
+#: ../extensions/shortcodes/shortcodes/fw-anchor/options.php
+msgid "Name"
+msgstr "Tên"
+
+#: ../extensions/shortcodes/shortcodes/fw-anchor/options.php
+msgid "Letters, numbers and dashes, unique in the page. If the name is contact, the link is #contact"
+msgstr "Gồm chữ, số và dấu gạch ngang, không trùng trong trang. Nếu đặt tên là lien-he thì link là #lien-he"
+
+#: ../extensions/shortcodes/shortcodes/fw-anchor/options.php
+msgid "Space Above"
+msgstr "Khoảng cách phía trên"
+
+#: ../extensions/shortcodes/shortcodes/fw-anchor/options.php
+msgid "In pixels. Use the height of the header if it is always visible."
+msgstr "Tính bằng px. Nếu header luôn hiện khi cuộn thì nhập chiều cao của header."
+
+#: ../extensions/shortcodes/shortcodes/fw-before-after/config.php
+msgid "Before / After"
+msgstr "Ảnh trước / sau"
+
+#: ../extensions/shortcodes/shortcodes/fw-before-after/config.php
+msgid "Compare two images with a slider"
+msgstr "So sánh hai ảnh bằng thanh kéo"
+
+#: ../extensions/shortcodes/shortcodes/fw-before-after/options.php
+msgid "Image Before"
+msgstr "Ảnh trước"
+
+#: ../extensions/shortcodes/shortcodes/fw-before-after/options.php
+msgid "Displayed on the left. Use two images with the same size and angle."
+msgstr "Hiện ở bên trái. Nên dùng hai ảnh cùng kích thước và cùng góc chụp."
+
+#: ../extensions/shortcodes/shortcodes/fw-before-after/options.php
+msgid "Label Before"
+msgstr "Nhãn ảnh trước"
+
+#: ../extensions/shortcodes/shortcodes/fw-before-after/options.php
+msgid "Before"
+msgstr "Trước"
+
+#: ../extensions/shortcodes/shortcodes/fw-before-after/options.php
+msgid "Image After"
+msgstr "Ảnh sau"
+
+#: ../extensions/shortcodes/shortcodes/fw-before-after/options.php
+msgid "Label After"
+msgstr "Nhãn ảnh sau"
+
+#: ../extensions/shortcodes/shortcodes/fw-before-after/options.php
+msgid "After"
+msgstr "Sau"
+
+#: ../extensions/shortcodes/shortcodes/fw-before-after/options.php
+msgid "Start Position"
+msgstr "Vị trí ban đầu"
+
+#: ../extensions/shortcodes/shortcodes/fw-before-after/options.php
+msgid "In percent, from the left"
+msgstr "Tính bằng %, từ bên trái"
+
+#: ../extensions/shortcodes/shortcodes/fw-before-after/options.php
+msgid "Aspect Ratio"
+msgstr "Tỉ lệ khung"
+
+#: ../extensions/shortcodes/shortcodes/fw-before-after/options.php
+msgid "Original"
+msgstr "Theo ảnh gốc"
+
+#: ../extensions/shortcodes/shortcodes/fw-before-after/options.php
+msgid "Caption"
+msgstr "Chú thích"
+
+#: ../extensions/shortcodes/shortcodes/fw-before-after/views/view.php
+msgid "Compare the images"
+msgstr "So sánh hai ảnh"
+
+#: ../extensions/shortcodes/shortcodes/fw-faq/config.php
+msgid "FAQ"
+msgstr "Câu hỏi thường gặp"
+
+#: ../extensions/shortcodes/shortcodes/fw-faq/config.php
+msgid "Add questions and answers, with structured data for search engines"
+msgstr "Danh sách hỏi đáp đóng/mở, kèm dữ liệu cấu trúc cho công cụ tìm kiếm"
+
+#: ../extensions/shortcodes/shortcodes/fw-faq/options.php
+msgid "Questions"
+msgstr "Các câu hỏi"
+
+#: ../extensions/shortcodes/shortcodes/fw-faq/options.php
+msgid "Add/Edit Question"
+msgstr "Thêm/sửa câu hỏi"
+
+#: ../extensions/shortcodes/shortcodes/fw-faq/options.php
+msgid "Question"
+msgstr "Câu hỏi"
+
+#: ../extensions/shortcodes/shortcodes/fw-faq/options.php
+msgid "Answer"
+msgstr "Trả lời"
+
+#: ../extensions/shortcodes/shortcodes/fw-faq/options.php
+msgid "Question Tag"
+msgstr "Thẻ của câu hỏi"
+
+#: ../extensions/shortcodes/shortcodes/fw-faq/options.php
+msgid "No heading"
+msgstr "Không phải tiêu đề"
+
+#: ../extensions/shortcodes/shortcodes/fw-faq/options.php
+msgid "Open the First Question"
+msgstr "Mở sẵn câu đầu tiên"
+
+#: ../extensions/shortcodes/shortcodes/fw-faq/options.php
+msgid "One Open Question"
+msgstr "Chỉ mở một câu"
+
+#: ../extensions/shortcodes/shortcodes/fw-faq/options.php
+msgid "Opening a question closes the others"
+msgstr "Mở một câu thì các câu khác tự đóng"
+
+#: ../extensions/shortcodes/shortcodes/fw-faq/options.php
+msgid "Structured Data"
+msgstr "Dữ liệu cấu trúc"
+
+#: ../extensions/shortcodes/shortcodes/fw-faq/options.php
+msgid "Add the FAQPage data for search engines. Disable it if a SEO plugin already adds it on this page."
+msgstr "Thêm dữ liệu FAQPage cho công cụ tìm kiếm. Tắt nếu plugin SEO đã thêm dữ liệu này ở trang."
+
+#: ../extensions/shortcodes/shortcodes/fw-google-map/config.php
+msgid "Google Map"
+msgstr "Bản đồ Google"
+
+#: ../extensions/shortcodes/shortcodes/fw-google-map/config.php
+msgid "Add a Google map, without an API key"
+msgstr "Thêm bản đồ Google, không cần API key"
+
+#: ../extensions/shortcodes/shortcodes/fw-google-map/options.php
+msgid "Address"
+msgstr "Địa chỉ"
+
+#: ../extensions/shortcodes/shortcodes/fw-google-map/options.php
+msgid "An address, a place name or coordinates, e.g. 21.0285, 105.8542"
+msgstr "Địa chỉ, tên địa điểm hoặc toạ độ, ví dụ 21.0285, 105.8542"
+
+#: ../extensions/shortcodes/shortcodes/fw-google-map/options.php
+msgid "Embed Code"
+msgstr "Mã nhúng"
+
+#: ../extensions/shortcodes/shortcodes/fw-google-map/options.php
+msgid "Optional, used instead of the address. In Google Maps open the place, press Share > Embed a map and copy the code or only the link from it."
+msgstr "Không bắt buộc, dùng thay cho địa chỉ. Trong Google Maps mở địa điểm, bấm Chia sẻ > Nhúng bản đồ rồi sao chép mã, hoặc chỉ link trong mã."
+
+#: ../extensions/shortcodes/shortcodes/fw-google-map/options.php
+msgid "Height"
+msgstr "Chiều cao"
+
+#: ../extensions/shortcodes/shortcodes/fw-google-map/options.php
+msgid "Button"
+msgstr "Nút"
+
+#: ../extensions/shortcodes/shortcodes/fw-google-map/options.php
+msgid "Optional, displayed under the map. For example a link to the directions."
+msgstr "Không bắt buộc, hiện dưới bản đồ. Ví dụ link chỉ đường."
+
+#: ../extensions/shortcodes/shortcodes/fw-html/config.php
+msgid "HTML Code"
+msgstr "Mã HTML"
+
+#: ../extensions/shortcodes/shortcodes/fw-html/config.php
+msgid "Add html code, for example the embed code of a form or widget"
+msgstr "Thêm mã html, ví dụ mã nhúng của form hoặc widget"
+
+#: ../extensions/shortcodes/shortcodes/fw-html/options.php
+msgid "Scripts and iframes are kept only if they are saved by a user who is allowed to use them."
+msgstr "Script và iframe chỉ được giữ lại nếu người lưu có quyền dùng chúng."
+
+#: ../extensions/shortcodes/shortcodes/fw-image-banner/config.php
+msgid "Image Banner"
+msgstr "Banner ảnh"
+
+#: ../extensions/shortcodes/shortcodes/fw-image-banner/config.php
+msgid "Add an image with text and a button over it"
+msgstr "Ảnh có chữ và nút ở trên"
+
+#: ../extensions/shortcodes/shortcodes/fw-image-banner/options.php
+msgid "Image"
+msgstr "Ảnh"
+
+#: ../extensions/shortcodes/shortcodes/fw-image-banner/options.php
+msgid "Title"
+msgstr "Tiêu đề"
+
+#: ../extensions/shortcodes/shortcodes/fw-image-banner/options.php
+msgid "Title Tag"
+msgstr "Thẻ của tiêu đề"
+
+#: ../extensions/shortcodes/shortcodes/fw-image-banner/options.php
+msgid "Text"
+msgstr "Nội dung"
+
+#: ../extensions/shortcodes/shortcodes/fw-image-banner/options.php
+msgid "The banner is higher if the text does not fit"
+msgstr "Banner tự cao thêm nếu không đủ chỗ cho chữ"
+
+#: ../extensions/shortcodes/shortcodes/fw-image-banner/options.php
+msgid "Same as the image"
+msgstr "Theo tỉ lệ ảnh"
+
+#: ../extensions/shortcodes/shortcodes/fw-image-banner/options.php
+msgid "Half of the screen"
+msgstr "Nửa màn hình"
+
+#: ../extensions/shortcodes/shortcodes/fw-image-banner/options.php
+msgid "Full screen"
+msgstr "Toàn màn hình"
+
+#: ../extensions/shortcodes/shortcodes/fw-image-banner/options.php
+msgid "Alignment"
+msgstr "Căn lề"
+
+#: ../extensions/shortcodes/shortcodes/fw-image-banner/options.php
+msgid "Left"
+msgstr "Trái"
+
+#: ../extensions/shortcodes/shortcodes/fw-image-banner/options.php
+msgid "Right"
+msgstr "Phải"
+
+#: ../extensions/shortcodes/shortcodes/fw-image-banner/options.php
+msgid "Overlay"
+msgstr "Lớp phủ tối"
+
+#: ../extensions/shortcodes/shortcodes/fw-image-banner/options.php
+msgid "How dark the image is, in percent. A darker image makes the text easier to read."
+msgstr "Độ tối phủ lên ảnh, tính bằng %. Ảnh càng tối thì chữ càng dễ đọc."
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/config.php
+msgid "Media Gallery"
+msgstr "Thư viện ảnh và video"
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/config.php
+msgid "Add images and videos, from the Media Library, YouTube or Vimeo, with lightbox"
+msgstr "Ảnh và video từ thư viện, YouTube hoặc Vimeo, bấm để xem phóng to"
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/options.php
+msgid "Images and Videos"
+msgstr "Ảnh và video"
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/options.php
+msgid "Select a poster for the videos from the Media Library, otherwise the page has to load the video to display its first frame."
+msgstr "Nên chọn ảnh đại diện cho video trong thư viện, nếu không trang phải tải video để lấy khung hình đầu."
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/options.php
+msgid "Layout"
+msgstr "Bố cục"
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/options.php
+msgid "Masonry"
+msgstr "Xếp so le"
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/options.php
+msgid "Grid"
+msgstr "Lưới đều"
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/options.php
+msgid "Slider"
+msgstr "Trượt ngang"
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/options.php
+msgid "Columns"
+msgstr "Số cột"
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/options.php
+msgid "Space Between Items"
+msgstr "Khoảng cách giữa các mục"
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/options.php
+msgid "For the grid and the slider"
+msgstr "Dùng cho Lưới đều và Trượt ngang"
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/options.php
+msgid "Descriptions"
+msgstr "Mô tả"
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/options.php
+msgid "Below"
+msgstr "Bên dưới"
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/options.php
+msgid "Over the image"
+msgstr "Trên ảnh"
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/options.php
+msgid "Only in lightbox"
+msgstr "Chỉ khi phóng to"
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/options.php
+msgid "Visible Items"
+msgstr "Số mục hiện lúc đầu"
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/options.php
+msgid "The others are displayed with the \"Load more\" button. Set 0 to display all. Not used by the slider."
+msgstr "Các mục còn lại hiện khi bấm nút \"Xem thêm\". Nhập 0 để hiện tất cả. Không dùng cho Trượt ngang."
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/views/view.php
+msgid "Close"
+msgstr "Đóng"
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/views/view.php
+msgid "Previous"
+msgstr "Trước"
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/views/view.php
+msgid "Next"
+msgstr "Tiếp"
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/views/view.php
+msgid "View image"
+msgstr "Xem ảnh"
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/views/view.php
+msgid "Play video"
+msgstr "Xem video"
+
+#: ../extensions/shortcodes/shortcodes/fw-media-gallery/views/view.php
+msgid "Load more"
+msgstr "Xem thêm"
+
+#: ../extensions/shortcodes/shortcodes/fw-process/config.php
+msgid "Process Steps"
+msgstr "Các bước quy trình"
+
+#: ../extensions/shortcodes/shortcodes/fw-process/config.php
+msgid "Add the steps of a process, connected with a line"
+msgstr "Các bước của một quy trình, nối với nhau bằng đường kẻ"
+
+#: ../extensions/shortcodes/shortcodes/fw-process/options.php
+msgid "Steps"
+msgstr "Các bước"
+
+#: ../extensions/shortcodes/shortcodes/fw-process/options.php
+msgid "The steps are numbered automatically"
+msgstr "Số thứ tự được đánh tự động"
+
+#: ../extensions/shortcodes/shortcodes/fw-process/options.php
+msgid "Add/Edit Step"
+msgstr "Thêm/sửa bước"
+
+#: ../extensions/shortcodes/shortcodes/fw-process/options.php
+msgid "Description"
+msgstr "Mô tả"
+
+#: ../extensions/shortcodes/shortcodes/fw-process/options.php
+msgid "On tablet and mobile it is always a list"
+msgstr "Trên máy tính bảng và điện thoại luôn là danh sách"
+
+#: ../extensions/shortcodes/shortcodes/fw-process/options.php
+msgid "Zigzag"
+msgstr "Uốn khúc"
+
+#: ../extensions/shortcodes/shortcodes/fw-process/options.php
+msgid "List"
+msgstr "Danh sách"
+
+#: ../extensions/shortcodes/shortcodes/fw-process/options.php
+msgid "Steps per Row"
+msgstr "Số bước mỗi hàng"
+
+#: ../extensions/shortcodes/shortcodes/fw-process/options.php
+msgid "For the zigzag layout"
+msgstr "Dùng cho bố cục Uốn khúc"
+
+#: ../extensions/shortcodes/shortcodes/fw-process/options.php
+msgid "Color"
+msgstr "Màu"
+
+#: ../extensions/shortcodes/shortcodes/fw-space/config.php
+msgid "Responsive Space"
+msgstr "Khoảng trống linh hoạt"
+
+#: ../extensions/shortcodes/shortcodes/fw-space/config.php
+msgid "Add an empty space that is smaller on mobile"
+msgstr "Thêm khoảng trống, tự thu nhỏ trên điện thoại"
+
+#: ../extensions/shortcodes/shortcodes/fw-space/options.php
+msgid "Height on Desktop"
+msgstr "Chiều cao trên máy tính"
+
+#: ../extensions/shortcodes/shortcodes/fw-space/options.php
+msgid "In pixels, on screens from 1200px"
+msgstr "Tính bằng px, màn hình từ 1200px"
+
+#: ../extensions/shortcodes/shortcodes/fw-space/options.php
+msgid "Height on Mobile"
+msgstr "Chiều cao trên điện thoại"
+
+#: ../extensions/shortcodes/shortcodes/fw-space/options.php
+msgid "In pixels, on screens up to 576px. Between them the height changes gradually."
+msgstr "Tính bằng px, màn hình đến 576px. Ở giữa hai mức này chiều cao thay đổi dần."
+
+#: ../includes/option-types/media-gallery/class-fw-option-type-media-gallery.php
+msgid "Add Images / Videos"
+msgstr "Thêm ảnh / video"
+
+#: ../includes/option-types/media-gallery/class-fw-option-type-media-gallery.php
+msgid "Edit Images / Videos"
+msgstr "Thêm / bớt ảnh, video"
+
+#: ../includes/option-types/media-gallery/class-fw-option-type-media-gallery.php
+msgid "Remove All"
+msgstr "Xoá tất cả"
+
+#: ../includes/option-types/media-gallery/class-fw-option-type-media-gallery.php
+#, php-format
+msgid "Items: %d"
+msgstr "Số mục: %d"
+
+#: ../includes/option-types/media-gallery/class-fw-option-type-media-gallery.php
+msgid "Select Images / Videos"
+msgstr "Chọn ảnh / video"
+
+#: ../includes/option-types/media-gallery/class-fw-option-type-media-gallery.php
+msgid "Use Selected Files"
+msgstr "Dùng các file đã chọn"
+
+#: ../includes/option-types/media-gallery/class-fw-option-type-media-gallery.php
+msgid "Remove from the list"
+msgstr "Xoá khỏi danh sách"
+
+#: ../includes/option-types/media-gallery/class-fw-option-type-media-gallery.php
+msgid "Paste a YouTube, Vimeo, ... link and press Enter"
+msgstr "Dán link YouTube, Vimeo... rồi bấm Enter"
+
+#: ../includes/option-types/media-gallery/class-fw-option-type-media-gallery.php
+msgid "Add Link"
+msgstr "Thêm link"
+
+#: ../includes/option-types/media-gallery/class-fw-option-type-media-gallery.php
+msgid "Invalid link. It must start with http:// or https://"
+msgstr "Link không hợp lệ, phải bắt đầu bằng http:// hoặc https://"
+
+#: ../includes/option-types/media-gallery/class-fw-option-type-media-gallery.php
+msgid "This link is already in the list"
+msgstr "Link này đã có trong danh sách"
+
+#: ../includes/option-types/media-gallery/class-fw-option-type-media-gallery.php
+msgid "Select Poster"
+msgstr "Chọn ảnh đại diện"
+
+#: ../includes/option-types/media-gallery/class-fw-option-type-media-gallery.php
+msgid "Change Poster"
+msgstr "Đổi ảnh đại diện"
+
+#: ../includes/option-types/media-gallery/class-fw-option-type-media-gallery.php
+msgid "Remove Poster"
+msgstr "Bỏ ảnh đại diện"
+
+#: ../includes/option-types/media-gallery/class-fw-option-type-media-gallery.php
+msgid "Select Video Poster"
+msgstr "Chọn ảnh đại diện cho video"
+
+#: ../includes/option-types/media-gallery/class-fw-option-type-media-gallery.php
+msgid "Use This Image"
+msgstr "Dùng ảnh này"
+
+#: ../includes/option-types/media-gallery/class-fw-option-type-media-gallery.php
+msgid "No poster: the page has to load the video to display its first frame"
+msgstr "Chưa có ảnh đại diện: trang phải tải video để lấy khung hình đầu"

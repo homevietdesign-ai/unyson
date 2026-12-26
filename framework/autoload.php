@@ -325,6 +325,12 @@ function _fw_includes_option_types_autoload( $class ) {
 		case 'FW_Option_Type_Code_Editor' :
 			require_once dirname( __FILE__ ) . '/includes/option-types/code-editor/class-fw-option-type-code-editor.php';
 			break;
+		case 'FW_Option_Type_Numeric' :
+			require_once dirname( __FILE__ ) . '/includes/option-types/numeric/class-fw-option-type-numeric.php';
+			break;
+		case 'FW_Option_Type_Media_Gallery' :
+			require_once dirname( __FILE__ ) . '/includes/option-types/media-gallery/class-fw-option-type-media-gallery.php';
+			break;
 		case 'FW_Icon_V2_Favorites_Manager' :
 			require_once dirname( __FILE__ ) . '/includes/option-types/icon-v2/includes/class-fw-icon-v2-favorites.php';
 			break;

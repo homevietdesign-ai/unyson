@@ -94,6 +94,8 @@
 			'button-group'        => 'FW_Option_Type_Button_Group',
 			'sortable-checkboxes' => 'FW_Option_Type_Sortable_Checkboxes',
 			'code-editor'         => 'FW_Option_Type_Code_Editor',
+			'numeric'             => 'FW_Option_Type_Numeric',
+			'media-gallery'       => 'FW_Option_Type_Media_Gallery',
 		) as $type => $class ) {
 			if ( ! in_array( $type, $registered, true ) && ! class_exists( $class, false ) ) {
 				FW_Option_Type::register( $class, $type );
