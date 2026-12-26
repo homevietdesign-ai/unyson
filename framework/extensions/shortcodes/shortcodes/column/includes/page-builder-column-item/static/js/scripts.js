@@ -66,6 +66,7 @@
 				/**//**/'</div>' +
 				/**/'</div>' +
 				/**/'<div class="builder-items"></div>' +
+				/**/'<div class="column-resize" title="<%- resize %>"></div>' +
 				'</div>'
 			),
 			render: function() {
@@ -91,10 +92,60 @@
 			},
 			events: {
 				'click': 'editOptions',
+				'click .column-resize': 'stopEvent',
+				'mousedown .column-resize': 'startResize',
 				'click .edit-options': 'editOptions',
 				'click .column-item-clone': 'cloneItem',
 				'click .column-item-delete': 'removeItem',
 				'click .column-item-collapse': 'collapseItem'
+			},
+			stopEvent: function (e) {
+				e.stopPropagation();
+			},
+			/**
+			 * Drag the edge of the column to change its width, it snaps to the available widths
+			 */
+			startResize: function (e) {
+				if (e.which !== 1) {
+					return;
+				}
+
+				e.preventDefault();
+				e.stopPropagation(); // do not start the sortable
+
+				var model = this.model,
+					$document = jQuery(document),
+					$body = jQuery(document.body),
+					isRtl = $body.hasClass('rtl'),
+					rect = this.el.getBoundingClientRect(),
+					rowWidth = this.$el.parent().width(),
+					widths = _.map(itemData().item_widths, function (width) {
+						var fraction = width.id.split(/[_-]/);
+
+						return {id: width.id, size: fraction[0] / fraction[1]};
+					});
+
+				$body.addClass('fw-page-builder-column-resizing');
+
+				$document
+					.on('mousemove.fwColumnResize', function (e) {
+						var size = (isRtl ? rect.right - e.clientX : e.clientX - rect.left) / rowWidth,
+							closest = _.min(widths, function (width) {
+								return Math.abs(width.size - size);
+							});
+
+						if (closest.id && closest.id !== model.get('width')) {
+							model.set('width', closest.id);
+						}
+					})
+					.on('mouseup.fwColumnResize', function () {
+						$document.off('.fwColumnResize');
+
+						// the click event is triggered after mouseup, on the element under the cursor
+						setTimeout(function () {
+							$body.removeClass('fw-page-builder-column-resizing');
+						}, 0);
+					});
 			},
 			lazyInitModal: function () {
 				this.lazyInitModal = function (){};
@@ -157,6 +208,10 @@
 			},
 			editOptions: function (e) {
 				e.stopPropagation();
+
+				if (jQuery(document.body).hasClass('fw-page-builder-column-resizing')) {
+					return;
+				}
 
 				this.lazyInitModal();
 
@@ -237,14 +292,25 @@
 						duplicate : itemData().l10n.duplicate,
 						remove : itemData().l10n.remove,
 						collapse: itemData().l10n.collapse,
+						resize: itemData().l10n.resize
 					}
 				});
 
 				this.defaultInitialize();
 			},
-			allowIncomingType: function(type) {
+			/**
+			 * Columns can be nested on one level: section > column > column
+			 */
+			allowIncomingColumn: function(column) {
+				var parent = this.collection ? this.collection._item : null;
+
+				return !(parent && parent.get('type') === 'column')
+					&& !(column && column.get('_items').findWhere({type: 'column'}));
+			},
+			allowIncomingType: function(type, item) {
 				var data = {
-					allow: _.indexOf(this.restrictedTypes, type) === -1,
+					allow: _.indexOf(this.restrictedTypes, type) === -1
+						&& (type !== 'column' || this.allowIncomingColumn(item)),
 					type: type,
 					model: this
 				};

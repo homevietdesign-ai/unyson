@@ -3,17 +3,21 @@
 	z-index: 1;
 }
 
-/* "No gutter" option: only the grid of the section, not the grids inside its elements */
-.fw-main-row-no-gutter > .fw-container,
-.fw-main-row-no-gutter > .fw-container-fluid,
-.fw-main-row-no-gutter > .fw-container > .fw-row > [class*="fw-col-"],
-.fw-main-row-no-gutter > .fw-container-fluid > .fw-row > [class*="fw-col-"] {
+.fw-main-row.fw-gutter-none > .fw-container,
+.fw-main-row.fw-gutter-none > .fw-container-fluid {
 	padding-left: 0;
 	padding-right: 0;
 }
 
-.fw-main-row-no-gutter > .fw-container > .fw-row,
-.fw-main-row-no-gutter > .fw-container-fluid > .fw-row {
+/* The rows that don't use frontend-layout.css, because the theme has its own row or column view */
+.fw-gutter-none > .fw-container > .fw-row,
+.fw-gutter-none > .fw-container-fluid > .fw-row {
 	margin-left: 0;
 	margin-right: 0;
+}
+
+.fw-gutter-none > .fw-container > .fw-row > [class*="fw-col-"],
+.fw-gutter-none > .fw-container-fluid > .fw-row > [class*="fw-col-"] {
+	padding-left: 0;
+	padding-right: 0;
 }

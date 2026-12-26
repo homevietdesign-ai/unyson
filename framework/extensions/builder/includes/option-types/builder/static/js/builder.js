@@ -476,7 +476,7 @@ jQuery( document ).ready( function ( $ ) {
 											}
 
 											if (
-												item.allowIncomingType( movedItemType )
+												item.allowIncomingType( movedItemType, movedItem )
 												&&
 												movedItem.allowDestinationType( item.get( 'type' ) )
 											) {
@@ -589,7 +589,7 @@ jQuery( document ).ready( function ( $ ) {
 											(
 												! currentItemType
 												||
-												currentItem.allowIncomingType( incomingItemType )
+												currentItem.allowIncomingType( incomingItemType, incomingItem )
 											)
 										) {
 											// move item from one collection to another
@@ -775,9 +775,10 @@ jQuery( document ).ready( function ( $ ) {
 						 * Item decide if allows an incoming item type to be placed inside it's _items
 						 *
 						 * @param {String} type
+						 * @param {builder.classes.Item} [item] The moved item, undefined when a new item is added
 						 * @returns {boolean}
 						 */
-						allowIncomingType: function ( type ) {
+						allowIncomingType: function ( type, item ) {
 							return false;
 						},
 						/**

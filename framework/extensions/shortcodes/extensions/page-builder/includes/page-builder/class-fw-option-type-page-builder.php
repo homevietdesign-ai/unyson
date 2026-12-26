@@ -144,6 +144,18 @@ class FW_Option_Type_Page_Builder extends FW_Option_Type_Builder
 				 * because the json needs to be ['template.php', ...] instead of {2: 'template.php', ...}
 				 */
 				$builder_templates = array_values($builder_templates);
+
+				/**
+				 * Only if the theme has a list. An empty list means that the builder is allowed on all templates,
+				 * a list with only this template would hide the builder on all the others.
+				 */
+				if (
+					$builder_templates
+					&&
+					! in_array(_FW_Ext_Page_Builder_Landing_Page::TEMPLATE, $builder_templates, true)
+				) {
+					$builder_templates[] = _FW_Ext_Page_Builder_Landing_Page::TEMPLATE;
+				}
 			}
 
 			wp_localize_script(
@@ -301,7 +313,13 @@ class FW_Option_Type_Page_Builder extends FW_Option_Type_Builder
 		return !$disable_correction;
 	}
 
-	private function get_shortcode_notation($items)
+	/**
+	 * @param array $items
+	 * @param bool $is_inside_column WordPress can't parse a shortcode inside another one with the same tag,
+	 *                               so the nested rows and columns have the "_inner" suffix
+	 * @return string
+	 */
+	private function get_shortcode_notation($items, $is_inside_column = false)
 	{
 		/**
 		 * @var Page_Builder_Item[] $registered_items
@@ -317,7 +335,13 @@ class FW_Option_Type_Page_Builder extends FW_Option_Type_Builder
 				$shortcode_data = $registered_items[$item_type]->get_shortcode_data($item_attributes);
 				$tag     = $shortcode_data['tag'];
 				$atts    = isset($shortcode_data['atts']) ? $shortcode_data['atts'] : array();
-				$content = $item_items ? $this->get_shortcode_notation($item_items) : null;
+				$content = $item_items
+					? $this->get_shortcode_notation($item_items, $is_inside_column || $item_type === 'column')
+					: null;
+
+				if ($is_inside_column && in_array($item_type, array('row', 'column'), true)) {
+					$tag .= '_inner';
+				}
 
 				$shortcode_notation .= $generator->generate_notation($tag, $atts, $content);
 			}

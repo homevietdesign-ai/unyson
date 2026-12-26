@@ -45,10 +45,11 @@ class TestsUnysonShortcodes extends WP_Unyson_UnitTestCase {
 		$this->assertStringContainsString( 'class="fw-container-fluid"', $this->render_section( array( 'is_fullwidth' => true ) ) );
 
 		// sections saved before the "Gutter" option was added
-		$this->assertStringNotContainsString( 'no-gutter', $this->render_section( array( 'is_fullwidth' => true ) ) );
+		$this->assertStringNotContainsString( 'fw-gutter', $this->render_section( array( 'is_fullwidth' => true ) ) );
 
-		$this->assertStringNotContainsString( 'no-gutter', $this->render_section( array( 'no_gutter' => false ) ) );
-		$this->assertStringContainsString( 'fw-main-row-no-gutter', $this->render_section( array( 'no_gutter' => true ) ) );
+		$this->assertStringNotContainsString( 'fw-gutter', $this->render_section( array( 'gutter' => '' ) ) );
+		$this->assertStringContainsString( 'fw-gutter-none', $this->render_section( array( 'gutter' => 'none' ) ) );
+		$this->assertStringContainsString( 'fw-gutter-large', $this->render_section( array( 'gutter' => 'large' ) ) );
 	}
 
 	public function test_section_options_keep_the_saved_values() {
@@ -56,13 +57,15 @@ class TestsUnysonShortcodes extends WP_Unyson_UnitTestCase {
 		$values  = fw_get_options_values_from_input( $options, array() );
 
 		$this->assertFalse( $values['is_fullwidth'] );
-		$this->assertFalse( $values['no_gutter'] );
+		$this->assertSame( '', $values['gutter'] );
+		$this->assertSame( '', $values['columns_align'] );
 
 		$options['is_fullwidth']['value'] = true;
+		$options['gutter']['value']       = 'small';
 		$values = fw_get_options_values_from_input( $options, array() );
 
 		$this->assertTrue( $values['is_fullwidth'] );
-		$this->assertFalse( $values['no_gutter'] );
+		$this->assertSame( 'small', $values['gutter'] );
 	}
 
 	public function test_the_default_shortcodes_are_loaded() {

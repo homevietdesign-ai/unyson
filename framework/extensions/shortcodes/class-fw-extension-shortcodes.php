@@ -215,6 +215,13 @@ class FW_Extension_Shortcodes extends FW_Extension
 		foreach ($this->shortcodes as $tag => $instance) {
 			add_shortcode($tag, array($instance, 'render'));
 		}
+
+		// The rows and columns inside other columns, WordPress can't parse nested shortcodes with the same tag
+		foreach (array('row', 'column') as $tag) {
+			if (isset($this->shortcodes[$tag]) && !isset($this->shortcodes[$tag .'_inner'])) {
+				add_shortcode($tag .'_inner', array($this->shortcodes[$tag], 'render'));
+			}
+		}
 	}
 
 	/**
@@ -273,6 +280,10 @@ class FW_Extension_Shortcodes extends FW_Extension
 		}
 
 		$tag = $shortcode[2];
+
+		if ( in_array( $tag, array( 'row_inner', 'column_inner' ), true ) && is_null( $this->get_shortcode( $tag ) ) ) {
+			$tag = substr( $tag, 0, - strlen( '_inner' ) );
+		}
 
 		if ( ! is_null( $this->get_shortcode( $tag ) ) ) {
 			if (!isset($enqueued_shortcodes[$tag])) {

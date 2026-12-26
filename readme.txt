@@ -85,7 +85,11 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 = 2.8.8 =
 * Page Builder: the "Full Width" option of the section is now "Content Width", with the choices "Full-width" and "Full-content"; the existing sections are displayed as before
-* Page Builder: new "Gutter" option of the section, to display the content from edge to edge
+* Page Builder: new "Gutter" and "Columns Alignment" options of the section
+* Page Builder: new options of the column: width on tablet and mobile, order on mobile, empty space before
+* Page Builder: a column can contain other columns, drag the edge of a column to change its width
+* Page Builder: new column widths: 2/5, 3/5, 5/12 and 7/12
+* New "Landing page" template, without the header, footer and sidebar of the theme
 * The theme can change the maximum content width of the website with the `--fw-container-width` CSS variable
 
 = 2.8.7 =

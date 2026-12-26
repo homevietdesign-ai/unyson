@@ -35,10 +35,30 @@ $cfg['grid.columns'] = array(
 		'backend_class'  => 'fw-col-sm-4',
 		'frontend_class' => 'fw-col-xs-12 fw-col-sm-4',
 	),
+	'2_5' => array(
+		'title'          => '2/5',
+		'backend_class'  => 'fw-col-sm-25',
+		'frontend_class' => 'fw-col-xs-12 fw-col-sm-25',
+	),
+	'5_12' => array(
+		'title'          => '5/12',
+		'backend_class'  => 'fw-col-sm-5',
+		'frontend_class' => 'fw-col-xs-12 fw-col-sm-5',
+	),
 	'1_2' => array(
 		'title'          => '1/2',
 		'backend_class'  => 'fw-col-sm-6',
 		'frontend_class' => 'fw-col-xs-12 fw-col-sm-6',
+	),
+	'7_12' => array(
+		'title'          => '7/12',
+		'backend_class'  => 'fw-col-sm-7',
+		'frontend_class' => 'fw-col-xs-12 fw-col-sm-7',
+	),
+	'3_5' => array(
+		'title'          => '3/5',
+		'backend_class'  => 'fw-col-sm-35',
+		'frontend_class' => 'fw-col-xs-12 fw-col-sm-35',
 	),
 	'2_3' => array(
 		'title'          => '2/3',

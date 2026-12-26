@@ -23,8 +23,8 @@ if ( ! empty( $atts['video'] ) ) {
 	$section_extra_classes .= ' background-video';
 }
 
-if ( ! empty( $atts['no_gutter'] ) ) {
-	$section_extra_classes .= ' fw-main-row-no-gutter';
+if ( ! empty( $atts['gutter'] ) && in_array( $atts['gutter'], array( 'none', 'small', 'large' ), true ) ) {
+	$section_extra_classes .= ' fw-gutter-' . $atts['gutter'];
 }
 
 $section_style   = ( $bg_color || $bg_image ) ? 'style="' . esc_attr($bg_color . $bg_image) . '"' : '';

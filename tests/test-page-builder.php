@@ -161,4 +161,130 @@ class TestsUnysonPageBuilder extends WP_Unyson_UnitTestCase {
 
 		$this->assertStringNotContainsString( 'fw-page-builder-content', get_echo( 'the_content' ) );
 	}
+
+	private function column( $width, $atts = array(), $items = array() ) {
+		return array(
+			'type'   => 'column',
+			'width'  => $width,
+			'atts'   => $atts,
+			'_items' => $items,
+		);
+	}
+
+	private function text( $text ) {
+		return array(
+			'type'      => 'simple',
+			'shortcode' => 'text_block',
+			'atts'      => array( 'text' => $text ),
+			'_items'    => array(),
+		);
+	}
+
+	private function render_items( $items, $section_atts = array() ) {
+		return do_shortcode( fw()->backend->option_type( 'page-builder' )->json_to_shortcodes( array(
+			array(
+				'type'   => 'section',
+				'atts'   => $section_atts,
+				'_items' => $items,
+			),
+		) ) );
+	}
+
+	public function test_columns_without_grid_options_keep_their_html() {
+		$html = $this->render_items( array( $this->column( '1_3' ), $this->column( '2_3' ), $this->column( '1_2' ) ) );
+
+		$this->assertSame( 2, substr_count( $html, '<div class="fw-row">' ) );
+		$this->assertStringContainsString( '<div class="fw-col-xs-12 fw-col-sm-4">', $html );
+		$this->assertStringNotContainsString( 'fw-layout', $html );
+		$this->assertStringNotContainsString( 'style=', $html );
+	}
+
+	public function test_column_grid_options() {
+		$html = $this->render_items( array(
+			$this->column( '1_4', array( 'tablet_width' => '1_2', 'mobile_width' => '1_2', 'mobile_order' => 'last' ) ),
+			$this->column( '5_12' ),
+			$this->column( '1_1' ),
+		) );
+
+		$this->assertStringContainsString(
+			'style="--fw-col:15;--fw-col-tablet:30;--fw-col-tablet-offset:0%;--fw-col-mobile:30;--fw-col-mobile-order:1;"',
+			$html
+		);
+		$this->assertStringContainsString( 'style="--fw-col:25;"', $html );
+
+		// the second row doesn't use the options
+		$this->assertSame( 1, substr_count( $html, 'fw-layout-grid' ) );
+		$this->assertStringContainsString( '<div class="fw-col-xs-12">', $html );
+	}
+
+	public function test_column_offset_takes_space_in_the_row() {
+		$html = $this->render_items( array(
+			$this->column( '1_2', array( 'offset' => '1_4' ) ),
+			$this->column( '1_4' ),
+			$this->column( '1_4' ),
+		) );
+
+		$this->assertStringContainsString( '--fw-col:45;--fw-col-offset:33.3333%;', $html );
+		$this->assertSame( 1, substr_count( $html, 'fw-layout-grid' ) );
+		$this->assertSame( 1, substr_count( $html, '<div class="fw-row">' ) );
+
+		// never wider than the row
+		$this->assertSame( 15, _Page_Builder_Grid::get_offset_tracks( array( 'offset' => '1_2' ), '3_4' ) );
+	}
+
+	public function test_section_gutter_and_alignment() {
+		$items = array( $this->column( '1_2' ), $this->column( '1_2' ), $this->column( '1_1' ) );
+
+		$this->assertSame( 2, substr_count( $this->render_items( $items, array( 'gutter' => 'none' ) ), 'fw-row fw-layout-grid' ) );
+		$this->assertSame( 2, substr_count(
+			$this->render_items( $items, array( 'columns_align' => 'stretch' ) ),
+			'fw-row fw-layout-grid fw-layout-align-stretch'
+		) );
+	}
+
+	public function test_nested_columns() {
+		$html = $this->render_items( array(
+			$this->column( '1_2', array(), array(
+				$this->text( 'Before' ),
+				$this->column( '1_2', array(), array( $this->text( 'Inner A' ) ) ),
+				$this->column( '1_2', array(), array( $this->text( 'Inner B' ) ) ),
+				$this->column( '1_1', array(), array( $this->text( 'Inner C' ) ) ),
+			) ),
+			$this->column( '1_2', array(), array( $this->text( 'Second' ) ) ),
+		) );
+
+		foreach ( array( 'Before', 'Inner A', 'Inner B', 'Inner C', 'Second' ) as $text ) {
+			$this->assertSame( 1, substr_count( $html, $text ) );
+		}
+
+		$this->assertStringNotContainsString( '[', $html );
+		$this->assertStringNotContainsString( '_inner', $html );
+		$this->assertSame( 2, substr_count( $html, 'fw-layout-grid' ) );
+		$this->assertSame( substr_count( $html, '<div' ), substr_count( $html, '</div>' ) );
+	}
+
+	public function test_landing_page_template() {
+		$page_id = self::factory()->post->create( array( 'post_type' => 'page', 'post_content' => 'Landing content' ) );
+		$other   = self::factory()->post->create( array( 'post_type' => 'page' ) );
+
+		$this->assertArrayHasKey( 'fw-landing-page.php', wp_get_theme()->get_page_templates() );
+
+		update_post_meta( $page_id, '_wp_page_template', 'fw-landing-page.php' );
+
+		$this->go_to( get_permalink( $other ) );
+		$this->assertSame( 'theme.php', apply_filters( 'template_include', 'theme.php' ) );
+
+		$this->go_to( get_permalink( $page_id ) );
+		$template = apply_filters( 'template_include', 'theme.php' );
+		$this->assertSame( 'landing-page.php', basename( $template ) );
+
+		ob_start();
+		include $template;
+		$html = ob_get_clean();
+
+		$this->assertStringContainsString( 'Landing content', $html );
+		$this->assertStringContainsString( 'fw-landing-page', $html );
+		$this->assertStringContainsString( '</html>', $html );
+		$this->assertStringNotContainsString( '<header', $html );
+	}
 }

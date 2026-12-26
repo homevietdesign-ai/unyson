@@ -33,16 +33,104 @@ msgstr "Full-content"
 
 #: ../extensions/shortcodes/shortcodes/section/options.php
 msgid "Gutter"
-msgstr "Lề"
+msgstr "Khoảng cách cột"
 
 #: ../extensions/shortcodes/shortcodes/section/options.php
-msgid "No gutter: removes the space on the sides of the content and between the columns."
-msgstr "Không lề: bỏ khoảng cách ở hai bên nội dung và giữa các cột."
+msgid "The space between the columns. None also removes the space on the sides of the content."
+msgstr "Khoảng cách giữa các cột. Chọn Không sẽ bỏ cả lề ở hai bên nội dung."
 
 #: ../extensions/shortcodes/shortcodes/section/options.php
-msgid "With gutter"
-msgstr "Có lề"
+msgid "Small"
+msgstr "Nhỏ"
 
 #: ../extensions/shortcodes/shortcodes/section/options.php
-msgid "No gutter"
-msgstr "Không lề"
+msgid "Large"
+msgstr "Lớn"
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Columns Alignment"
+msgstr "Căn cột theo chiều dọc"
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "The vertical position of the columns from the same row"
+msgstr "Vị trí theo chiều dọc của các cột trong cùng một hàng"
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Bottom"
+msgstr "Dưới"
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Equal height"
+msgstr "Cao bằng nhau"
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Width on Tablet"
+msgstr "Độ rộng trên máy tính bảng"
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Screens between 768px and 991px"
+msgstr "Màn hình từ 768px đến 991px"
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Same as desktop"
+msgstr "Giống máy tính"
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Width on Mobile"
+msgstr "Độ rộng trên điện thoại"
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Screens up to 767px"
+msgstr "Màn hình đến 767px"
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Full width"
+msgstr "Rộng hết hàng"
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Order on Mobile"
+msgstr "Thứ tự trên điện thoại"
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "The position in the row on screens up to 767px"
+msgstr "Vị trí trong hàng trên màn hình đến 767px"
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "First"
+msgstr "Đầu tiên"
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Last"
+msgstr "Cuối cùng"
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Empty Space Before"
+msgstr "Khoảng trống phía trước"
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Moves the column away from the start of the row"
+msgstr "Đẩy cột ra xa đầu hàng"
+
+#: ../extensions/shortcodes/shortcodes/column/class-fw-shortcode-column.php
+msgid "Drag to change the width"
+msgstr "Kéo để đổi độ rộng"
+
+#: ../extensions/shortcodes/extensions/page-builder/includes/class--fw-ext-page-builder-landing-page.php
+msgid "Landing page"
+msgstr "Landing page"
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Default"
+msgstr "Mặc định"
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "None"
+msgstr "Không"
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Top"
+msgstr "Trên"
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Center"
+msgstr "Giữa"

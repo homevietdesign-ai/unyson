@@ -1,0 +1,109 @@
+/*
+The rows that use the grid options of the Page Builder: gutter, alignment, widths on tablet and mobile, order, offset.
+The other rows use only frontend-grid.css.
+
+A row has 60 tracks, so 1/2, 1/3, 1/4, 1/5, 1/6 and 1/12 are whole numbers.
+
+Variables:
+--fw-gutter-small, --fw-gutter-large    The theme can set them to change the "Gutter" choices of the section
+--fw-gutter, --fw-row-gap               The current space between columns and between rows
+--fw-col...                             Set in the style attribute of the column
+*/
+
+.fw-gutter-none {
+	--fw-gutter: 0px;
+}
+
+.fw-gutter-small {
+	--fw-gutter: var(--fw-gutter-small, 16px);
+	--fw-row-gap: var(--fw-gutter);
+}
+
+.fw-gutter-large {
+	--fw-gutter: var(--fw-gutter-large, 48px);
+	--fw-row-gap: var(--fw-gutter);
+	overflow-x: clip; /* the negative margins of the row are bigger than the padding of the container */
+}
+
+/* The class is doubled to be stronger than the grid of the theme */
+.fw-layout-grid.fw-layout-grid {
+	/* do not inherit the values of the column that contains this row */
+	--fw-col-tablet: initial;
+	--fw-col-tablet-offset: initial;
+	--fw-col-mobile: initial;
+	--fw-col-mobile-order: initial;
+	--fw-col-offset: initial;
+
+	display: grid;
+	grid-template-columns: repeat(60, minmax(0, 1fr));
+	align-items: start;
+	row-gap: var(--fw-row-gap, 0px);
+	margin-left: calc(var(--fw-gutter, 30px) / -2);
+	margin-right: calc(var(--fw-gutter, 30px) / -2);
+}
+
+.fw-layout-grid.fw-layout-grid:before,
+.fw-layout-grid.fw-layout-grid:after {
+	content: none;
+}
+
+.fw-layout-grid + .fw-layout-grid {
+	margin-top: var(--fw-row-gap, 0px);
+}
+
+.fw-layout-grid.fw-layout-align-center {
+	align-items: center;
+}
+
+.fw-layout-grid.fw-layout-align-bottom {
+	align-items: end;
+}
+
+.fw-layout-grid.fw-layout-align-stretch {
+	align-items: stretch;
+}
+
+/* The box inside the column is as tall as the column */
+.fw-layout-align-stretch > .fw-layout-col {
+	display: flex;
+	flex-direction: column;
+}
+
+.fw-layout-align-stretch > .fw-layout-col > * {
+	flex: 0 0 auto;
+	min-width: 0;
+}
+
+.fw-layout-align-stretch > .fw-layout-col > div:only-child {
+	flex-grow: 1;
+}
+
+.fw-layout-grid.fw-layout-grid > * {
+	grid-column: 1 / -1;
+	min-width: 0;
+}
+
+.fw-layout-grid.fw-layout-grid > .fw-layout-col {
+	grid-column: span var(--fw-col-mobile, 60);
+	order: var(--fw-col-mobile-order, 0);
+	float: none;
+	width: auto;
+	max-width: none;
+	padding-left: calc(var(--fw-gutter, 30px) / 2);
+	padding-right: calc(var(--fw-gutter, 30px) / 2);
+}
+
+@media (min-width: 768px) {
+	.fw-layout-grid.fw-layout-grid > .fw-layout-col {
+		grid-column: span var(--fw-col-tablet, var(--fw-col, 60));
+		order: 0;
+		margin-inline-start: var(--fw-col-tablet-offset, var(--fw-col-offset, 0%));
+	}
+}
+
+@media (min-width: 992px) {
+	.fw-layout-grid.fw-layout-grid > .fw-layout-col {
+		grid-column: span var(--fw-col, 60);
+		margin-inline-start: var(--fw-col-offset, 0%);
+	}
+}

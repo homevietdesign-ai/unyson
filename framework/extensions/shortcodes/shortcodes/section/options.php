@@ -17,17 +17,28 @@ $options = array(
 			'label' => __('Full-content', 'fw'),
 		),
 	),
-	'no_gutter' => array(
-		'label'        => __('Gutter', 'fw'),
-		'desc'         => __('No gutter: removes the space on the sides of the content and between the columns.', 'fw'),
-		'type'         => 'switch',
-		'left-choice'  => array(
-			'value' => false,
-			'label' => __('With gutter', 'fw'),
+	'gutter' => array(
+		'label'   => __('Gutter', 'fw'),
+		'desc'    => __('The space between the columns. None also removes the space on the sides of the content.', 'fw'),
+		'type'    => 'short-select',
+		'value'   => '',
+		'choices' => array(
+			''      => __('Default', 'fw'),
+			'none'  => __('None', 'fw'),
+			'small' => __('Small', 'fw'),
+			'large' => __('Large', 'fw'),
 		),
-		'right-choice' => array(
-			'value' => true,
-			'label' => __('No gutter', 'fw'),
+	),
+	'columns_align' => array(
+		'label'   => __('Columns Alignment', 'fw'),
+		'desc'    => __('The vertical position of the columns from the same row', 'fw'),
+		'type'    => 'short-select',
+		'value'   => '',
+		'choices' => array(
+			''        => __('Top', 'fw'),
+			'center'  => __('Center', 'fw'),
+			'bottom'  => __('Bottom', 'fw'),
+			'stretch' => __('Equal height', 'fw'),
 		),
 	),
 	'background_color' => array(
