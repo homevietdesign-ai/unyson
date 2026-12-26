@@ -7,4 +7,11 @@ if (!is_admin()) {
 		array(),
 		fw_ext('builder')->manifest->get_version()
 	);
+
+	wp_register_style(
+		'fw-ext-builder-frontend-layout',
+		fw_ext('builder')->get_uri('/static/css/frontend-layout.css'),
+		array('fw-ext-builder-frontend-grid'),
+		fw_ext('builder')->manifest->get_version()
+	);
 }

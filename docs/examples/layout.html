@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Unyson layout</title>
+	<link rel="stylesheet" href="../../framework/static/css/layout.css">
+	<!-- What the theme designs itself: colors, fonts, buttons, menu -->
+	<style>
+		body { margin: 0; font: 16px/1.6 system-ui, sans-serif; color: #222; }
+		a { color: inherit; text-decoration: none; }
+		img { max-width: 100%; }
+		h1, h2, h3, p { margin: 0 0 8px; }
+		.header { border-bottom: 1px solid #ddd; }
+		.hero, .footer { background: #f3f4f6; }
+		.card, .widget { border: 1px solid #ddd; border-radius: 8px; padding: 16px; }
+		.thumb { aspect-ratio: 16 / 9; background: #dbe4ee; border-radius: 4px; margin-bottom: 12px; }
+	</style>
+</head>
+<body>
+<header class="header">
+	<div class="fw-container fw-flex fw-items-center fw-justify-between fw-pt-2 fw-pb-2">
+		<strong>Logo</strong>
+		<nav class="fw-flex fw-gap-3 fw-hidden-below-sm"><a href="#">Trang chủ</a><a href="#">Dịch vụ</a><a href="#">Tin tức</a><a href="#">Liên hệ</a></nav>
+		<a class="fw-hidden-from-sm" href="#">Menu</a>
+	</div>
+</header>
+
+<section class="hero fw-pt-5 fw-pb-5">
+	<div class="fw-container fw-container-narrow">
+		<h1>Container hẹp</h1>
+		<p>Dùng cho bài viết hoặc phần giới thiệu.</p>
+	</div>
+</section>
+
+<div class="fw-container fw-with-sidebar fw-pt-4 fw-pb-4">
+	<main>
+		<h2>Tin tức</h2>
+		<div class="fw-grid fw-grid-1 fw-grid-xs-2 fw-grid-lg-3">
+			<article class="card"><div class="thumb"></div><h3>Bài viết 1</h3><p>Mô tả ngắn của bài viết.</p></article>
+			<article class="card"><div class="thumb"></div><h3>Bài viết 2</h3><p>Mô tả ngắn của bài viết.</p></article>
+			<article class="card"><div class="thumb"></div><h3>Bài viết 3</h3><p>Mô tả ngắn của bài viết.</p></article>
+			<article class="card"><div class="thumb"></div><h3>Bài viết 4</h3><p>Mô tả ngắn của bài viết.</p></article>
+			<article class="card"><div class="thumb"></div><h3>Bài viết 5</h3><p>Mô tả ngắn của bài viết.</p></article>
+			<article class="card"><div class="thumb"></div><h3>Bài viết 6</h3><p>Mô tả ngắn của bài viết.</p></article>
+		</div>
+	</main>
+	<aside>
+		<div class="widget fw-mb-3"><h3>Tìm kiếm</h3><p>Nội dung widget</p></div>
+		<div class="widget"><h3>Chuyên mục</h3><p>Nội dung widget</p></div>
+	</aside>
+</div>
+
+<footer class="footer fw-pt-4 fw-pb-4">
+	<div class="fw-container">
+		<div class="fw-grid">
+			<div class="fw-span-md-6"><h3>Giới thiệu</h3><p>Cột 6/12 từ màn hình 992px.</p></div>
+			<div class="fw-span-6 fw-span-md-3"><h3>Liên kết</h3><p>Cột 3/12</p></div>
+			<div class="fw-span-6 fw-span-md-3"><h3>Liên hệ</h3><p>Cột 3/12</p></div>
+		</div>
+	</div>
+</footer>
+</body>
+</html>

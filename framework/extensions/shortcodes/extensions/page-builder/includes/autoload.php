@@ -20,6 +20,9 @@ function _fw_ext_page_builder_autoload( $class ) {
 		case '_Page_Builder_Items_Corrector' :
 			require_once dirname( __FILE__ ) . '/page-builder/includes/items-corrector/class-page-builder-items-corrector.php';
 			break;
+		case '_Page_Builder_Grid' :
+			require_once dirname( __FILE__ ) . '/page-builder/includes/items-corrector/class-page-builder-grid.php';
+			break;
 		case '_Page_Builder_Notation_Generator' :
 			require_once dirname( __FILE__ ) . '/page-builder/includes/class-page-builder-notation-generator.php';
 			break;

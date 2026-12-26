@@ -390,6 +390,8 @@ min-width: 1200px
 .fw-col-md-12,
 .fw-col-lg-12,
 .fw-col-xs-15,
+.fw-col-sm-25,
+.fw-col-sm-35,
 .fw-col-sm-15,
 .fw-col-md-15,
 .fw-col-lg-15 {
@@ -792,6 +794,8 @@ body.rtl .fw-col-xs-offset-0 {
 	.fw-col-sm-10,
 	.fw-col-sm-11,
 	.fw-col-sm-12,
+	.fw-col-sm-25,
+	.fw-col-sm-35,
 	.fw-col-sm-15 {
 		float: left;
 	}
@@ -807,12 +811,20 @@ body.rtl .fw-col-xs-offset-0 {
 	body.rtl .fw-col-sm-10,
 	body.rtl .fw-col-sm-11,
 	body.rtl .fw-col-sm-12,
+	body.rtl .fw-col-sm-25,
+	body.rtl .fw-col-sm-35,
 	body.rtl .fw-col-sm-15 {
 		float: right;
 	}
 
 	.fw-col-sm-15 {
 		width: 20%;
+	}
+	.fw-col-sm-25 {
+		width: 40%;
+	}
+	.fw-col-sm-35 {
+		width: 60%;
 	}
 	.fw-col-sm-12 {
 		width: 100%;
@@ -1942,6 +1954,8 @@ body.rtl .fw-col-xs-offset-0 {
 	display: none !important;
 }
 
+.fw-force-xs .fw-col-sm-25,
+.fw-force-xs .fw-col-sm-35,
 .fw-force-xs .fw-col-sm-15,
 .fw-force-xs .fw-col-sm-12,
 .fw-force-xs .fw-col-sm-11,

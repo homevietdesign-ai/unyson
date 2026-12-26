@@ -2,7 +2,11 @@
 
 class FW_Shortcode_Column extends FW_Shortcode
 {
-	private $restricted_types = array( 'column' );
+	/**
+	 * Types that can't be added inside a column.
+	 * A column can contain other columns, but only on one level, see allowIncomingType() in scripts.js
+	 */
+	private $restricted_types = array();
 
 	/**
 	 * @internal
@@ -72,6 +76,7 @@ class FW_Shortcode_Column extends FW_Shortcode
 			'remove' => __( 'Remove', 'fw' ),
 			'collapse' => __( 'Collapse', 'fw' ),
 			'title' => __( 'Column', 'fw' ),
+			'resize' => __( 'Drag to change the width', 'fw' ),
 		);
 
 		$data['tag'] = 'column';

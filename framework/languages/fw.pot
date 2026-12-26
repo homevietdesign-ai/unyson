@@ -6239,3 +6239,147 @@ msgstr ""
 #: ../extensions/shortcodes/extensions/page-builder/includes/page-builder/class-fw-option-type-page-builder.php
 msgid "Helps you to recognize the element in the builder. Visitors do not see it."
 msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Content Width"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Full-width: the content has the maximum width of the website. Full-content: the content is as wide as the section."
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Full-width"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Full-content"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Gutter"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "The space between the columns. None also removes the space on the sides of the content."
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Small"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Large"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Columns Alignment"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "The vertical position of the columns from the same row"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Bottom"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Equal height"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Width on Tablet"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Screens between 768px and 991px"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Same as desktop"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Width on Mobile"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Full width"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Order on Mobile"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "The position in the row on screens up to 767px"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "First"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Last"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Empty Space Before"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Moves the column away from the start of the row"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/class-fw-shortcode-column.php
+msgid "Drag to change the width"
+msgstr ""
+
+#: ../extensions/shortcodes/extensions/page-builder/includes/class--fw-ext-page-builder-landing-page.php
+msgid "Landing page"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "None"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Top"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Center"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Width on Large Screens"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Screens from 1400px"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Width on Laptop"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Screens between 992px and 1199px"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Width on Mobile Landscape"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Screens between 576px and 767px"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Same as mobile"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/column/options.php
+msgid "Screens up to 575px"
+msgstr ""

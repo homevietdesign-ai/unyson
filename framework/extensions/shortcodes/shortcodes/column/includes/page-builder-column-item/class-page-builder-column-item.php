@@ -133,6 +133,9 @@ class Page_Builder_Column_Item extends Page_Builder_Item {
 		if ( isset( $atts['atts'] ) ) {
 			$return_atts = array_merge( $return_atts, $atts['atts'] );
 		}
+		if ( ! empty( $atts['grid'] ) ) { // see _Page_Builder_Grid
+			$return_atts['grid'] = true;
+		}
 
 		return array(
 			'tag'  => $this->get_type(),

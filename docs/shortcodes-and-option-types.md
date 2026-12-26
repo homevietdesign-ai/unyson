@@ -67,6 +67,61 @@ add_filter( 'fw_ext_shortcodes_disable_shortcodes', function ( $tags ) {
 } );
 ```
 
+## Section width and gutter
+
+| Option | Choice | Result |
+| --- | --- | --- |
+| Content Width | Full-width (default) | The content has the maximum width of the website |
+| | Full-content | The content is as wide as the section |
+| Gutter | Default | 15px on the sides of the content and of every column |
+| | None | No space on the sides of the content and between the columns |
+| | Small, Large | 16px or 48px between the columns, and between the rows |
+| Columns Alignment | Top (default), Center, Bottom, Equal height | The vertical position of the columns from the same row |
+
+The maximum content width is 1170px, including the gutter. Change it for the whole website in the css of the theme:
+
+```css
+:root {
+	--fw-container-width: 1320px;
+}
+```
+
+On smaller screens the content is never wider than its parent.
+
+The section is as wide as the element that contains the page content. To have it as wide as the screen, use a page template that doesn't limit the width of `the_content()` and has no sidebar.
+
+Change the gutters with `--fw-gutter-small` and `--fw-gutter-large`.
+
+The options are saved as `is_fullwidth` (`true` is Full-content), `gutter` and `columns_align`. If the theme overwrites `options.php` or `views/view.php` of the section, add them there too. The class of a section with a gutter choice is `fw-gutter-none`, `fw-gutter-small` or `fw-gutter-large`.
+
+## Columns
+
+| Option | Saved as | Result |
+| --- | --- | --- |
+| Width on Large Screens | `large_width` | The width from 1400px |
+| Width on Laptop | `laptop_width` | The width between 992px and 1199px |
+| Width on Tablet | `tablet_width` | The width between 768px and 991px |
+| Width on Mobile Landscape | `landscape_width` | The width between 576px and 767px, same as on mobile by default |
+| Width on Mobile | `mobile_width` | The width up to 575px, full width by default |
+| Order on Mobile | `mobile_order` | `first` or `last` in the row, up to 767px |
+| Empty Space Before | `offset` | Moves the column away from the start of the row. Not used on tablet if the column has a tablet width, nor on mobile |
+
+A column can contain other columns, on one level.
+
+The rows that use these options, a gutter or an alignment are displayed with CSS Grid, see `frontend-layout.css` of the Builder extension. They have the class `fw-layout-grid` in addition to `fw-row`. The html of the other rows is the same as before, so the existing pages are displayed as before.
+
+If the theme overwrites `views/view.php` of the row or column, CSS Grid is not used and these options have no effect. If the view of the theme works with them, enable it:
+
+```php
+add_filter( 'fw:ext:page-builder:grid-is-supported', '__return_true' );
+```
+
+## Landing page template
+
+Pages have a "Landing page" template in every theme. It displays only the content of the page, without the header, footer and sidebar of the theme. The styles of the theme and the code added by plugins in `wp_head` and `wp_footer` are kept.
+
+To change it, create `fw-landing-page.php` in the theme with the `Template Name: Landing page` header.
+
 ## Admin Name
 
 The popup of every Page Builder element (sections, columns and all the shortcodes, including the ones from the theme) starts with an "Admin Name" option. The name is displayed in the builder before the element title, and is copied when the element is duplicated or saved as a template.

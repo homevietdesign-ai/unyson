@@ -45,7 +45,7 @@ UNYSON_MODE=theme tests/vendor/bin/phpunit -c tests/phpunit.xml
 | `test-options-storage.php` | Options of posts, terms and theme settings; who may save scripts |
 | `test-embedding.php` | Paths, URLs and translations as a plugin and embedded in a theme |
 | `test-plugin-update.php` | The update from GitHub; the extensions kept by an update |
-| `test-page-builder.php` | A page saved with the builder is displayed; the response of its "Save" button |
+| `test-page-builder.php` | A page saved with the builder is displayed; the response of its "Save" button; the grid options; nested columns; the "Landing page" template |
 
 New option types and shortcodes are picked up automatically. If one can't work without some parameter
 (like `choices`), add it to `get_required_params()` in `test-all-option-types.php`.

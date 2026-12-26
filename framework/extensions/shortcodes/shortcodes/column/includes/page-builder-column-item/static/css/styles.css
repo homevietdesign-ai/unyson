@@ -6,6 +6,7 @@
 
 /* Column Builder Item */
 .pb-item-type-column {
+	position: relative;
 	background-color: #f8f8f8;
 	border: 1px dashed #d8d8d8;
 	color: #01729c;
@@ -82,3 +83,27 @@ body.rtl .pb-item-type-column > .panel .controls {
 }
 
 /* end: collapsed */
+
+/* Drag the edge to change the width */
+.pb-item-type-column > .column-resize {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	right: 0;
+	width: 8px;
+	cursor: col-resize;
+	z-index: 1;
+}
+body.rtl .pb-item-type-column > .column-resize {
+	right: auto;
+	left: 0;
+}
+.pb-item-type-column > .column-resize:hover,
+.fw-page-builder-column-resizing .pb-item-type-column > .column-resize:hover {
+	background-color: rgba(1, 154, 202, 0.35);
+}
+.fw-page-builder-column-resizing,
+.fw-page-builder-column-resizing * {
+	cursor: col-resize !important;
+	user-select: none;
+}

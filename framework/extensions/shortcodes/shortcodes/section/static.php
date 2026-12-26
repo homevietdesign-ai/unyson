@@ -86,6 +86,8 @@ if ( version_compare( $shortcodes_extension->manifest->get_version(), '1.3.9', '
 
 wp_enqueue_style(
 	'fw-shortcode-section',
-	$shortcodes_extension->get_uri( '/shortcodes/section/static/css/styles.css' )
+	$shortcodes_extension->get_uri( '/shortcodes/section/static/css/styles.css' ),
+	array( 'fw-ext-builder-frontend-grid' ),
+	$shortcodes_extension->manifest->get_version()
 );
 

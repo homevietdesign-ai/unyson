@@ -153,7 +153,12 @@ abstract class Page_Builder_Item extends FW_Option_Type_Builder_Item
 		) {
 			foreach (fw_extract_only_options($shortcode_options) as $id => $option) {
 				$item['atts'][ $id ] = fw()->backend->option_type($option['type'])->storage_save(
-					$id, $option, $item['atts'][ $id ], $params
+					$id,
+					$option,
+					isset($item['atts'][ $id ]) // the option may be added after the item was saved
+						? $item['atts'][ $id ]
+						: fw()->backend->option_type($option['type'])->get_value_from_input($option, null),
+					$params
 				);
 			}
 		}

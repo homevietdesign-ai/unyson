@@ -54,14 +54,63 @@ class _Page_Builder_Items_Corrector
 
 	public function correct($items)
 	{
-		$this->items = $items;
+		$this->items = $this->correct_nested_columns($items);
 		$this->correct_sections();
 		$this->correct_root_items();
+
+		$grid = new _Page_Builder_Grid();
+		$this->items = $grid->apply($this->items);
 
 		return apply_filters('fw_ext_page-builder_items_correction_complete', $this->items,
 			$this,
 			$items // @since 1.3.9
 		);
+	}
+
+	/**
+	 * Wrap into rows the columns that are inside other columns
+	 * @since 1.6.24
+	 */
+	private function correct_nested_columns($items, $is_inside_column = false)
+	{
+		$fixed_items = array();
+		$columns     = array();
+
+		foreach ($items as $item) {
+			if (!empty($item['_items']) && in_array($item['type'], array('section', 'column'), true)) {
+				$item['_items'] = $this->correct_nested_columns($item['_items'], $item['type'] === 'column');
+			}
+
+			if ($is_inside_column && $item['type'] === 'column') {
+				if (!$columns) {
+					$this->row_container->empty_container();
+				}
+
+				$width = _Page_Builder_Grid::get_occupied_width($item);
+
+				if (!$this->row_container->add_column($width)) {
+					$fixed_items[] = $this->wrap_into_row($columns);
+					$columns       = array();
+					$this->row_container->empty_container();
+					$this->row_container->add_column($width);
+				}
+
+				$columns[] = $item;
+			} else {
+				if ($columns) {
+					$fixed_items[] = $this->wrap_into_row($columns);
+					$columns       = array();
+				}
+
+				$fixed_items[] = $item;
+			}
+		}
+
+		if ($columns) {
+			$fixed_items[] = $this->wrap_into_row($columns);
+		}
+
+		return $fixed_items;
 	}
 
 	private function correct_sections()
@@ -105,7 +154,7 @@ class _Page_Builder_Items_Corrector
 
 						do {
 							if ( $this->row_container->add_column(
-								apply_filters('fw:ext:page-builder:item-corrector:column-width', $section[ $i ]['width'], $section[ $i ])
+								apply_filters('fw:ext:page-builder:item-corrector:column-width', _Page_Builder_Grid::get_occupied_width($section[ $i ]), $section[ $i ])
 							) ) {
 								$columns[] = $section[ $i ];
 							} else {
@@ -113,7 +162,7 @@ class _Page_Builder_Items_Corrector
 
 								$columns = array( $section[ $i ] );
 								$this->row_container->empty_container();
-								$this->row_container->add_column( $section[ $i ]['width'] );
+								$this->row_container->add_column( _Page_Builder_Grid::get_occupied_width($section[ $i ]) );
 							}
 						} while ( isset( $section[ $i + 1 ] ) && $section[ $i + 1 ]['type'] === 'column' && ++$i );
 
@@ -185,17 +234,17 @@ class _Page_Builder_Items_Corrector
 					case 'column':
 						$columns   = array($items[$i]);
 						$this->row_container->empty_container();
-						$this->row_container->add_column($items[$i]['width']);
+						$this->row_container->add_column(_Page_Builder_Grid::get_occupied_width($items[$i]));
 						while (isset($items[$i+1]) && $items[$i+1]['type'] === 'column') {
 							$i++;
-							if ($this->row_container->add_column($items[$i]['width'])) {
+							if ($this->row_container->add_column(_Page_Builder_Grid::get_occupied_width($items[$i]))) {
 								$columns[] = $items[$i];
 							} else {
 								$auto_generated_section[] = $this->wrap_into_row($columns);
 
 								$columns = array($items[$i]);
 								$this->row_container->empty_container();
-								$this->row_container->add_column($items[$i]['width']);
+								$this->row_container->add_column(_Page_Builder_Grid::get_occupied_width($items[$i]));
 							}
 						}
 						$auto_generated_section[] = $this->wrap_into_row($columns);

@@ -1,7 +1,7 @@
 <?php if (!defined('FW')) die('Forbidden');
 
 $manifest = array(
-	'version'       => '1.3.34',
+	'version'       => '1.3.35',
 	'display'       => false,
 	'standalone'    => true,
 	'requirements'  => array(

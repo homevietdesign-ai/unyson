@@ -107,4 +107,19 @@ class TestsUnysonEmbedding extends WP_Unyson_UnitTestCase {
 		$this->assertSame( array( 'builder', 'page-builder', 'shortcodes' ), $active );
 		$this->assertWPError( fw()->extensions->manager->activate_extensions( array( 'blog' => array() ) ) );
 	}
+
+	public function test_theme_layout_is_loaded_only_if_the_theme_supports_it() {
+		wp_dequeue_style( 'fw-layout' );
+		_fw_action_enqueue_theme_layout();
+		$this->assertFalse( wp_style_is( 'fw-layout' ) );
+
+		add_theme_support( 'unyson-layout' );
+		_fw_action_enqueue_theme_layout();
+		remove_theme_support( 'unyson-layout' );
+
+		$this->assertTrue( wp_style_is( 'fw-layout' ) );
+		$this->assertFileExists( fw_get_framework_directory( '/static/css/layout.css' ) );
+
+		wp_dequeue_style( 'fw-layout' );
+	}
 }
