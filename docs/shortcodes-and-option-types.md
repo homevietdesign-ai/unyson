@@ -67,6 +67,29 @@ add_filter( 'fw_ext_shortcodes_disable_shortcodes', function ( $tags ) {
 } );
 ```
 
+## Section width and gutter
+
+| Option | Choice | Result |
+| --- | --- | --- |
+| Content Width | Full-width (default) | The content has the maximum width of the website |
+| | Full-content | The content is as wide as the section |
+| Gutter | With gutter (default) | 15px on the sides of the content and of every column |
+| | No gutter | No space on the sides of the content and between the columns |
+
+The maximum content width is 1170px, including the gutter. Change it for the whole website in the css of the theme:
+
+```css
+:root {
+	--fw-container-width: 1320px;
+}
+```
+
+On smaller screens the content is never wider than its parent.
+
+The section is as wide as the element that contains the page content. To have it as wide as the screen, use a page template that doesn't limit the width of `the_content()` and has no sidebar.
+
+The options are saved as `is_fullwidth` (`true` is Full-content) and `no_gutter`. If the theme overwrites `options.php` or `views/view.php` of the section, add them there too. The class of a section without gutter is `fw-main-row-no-gutter`.
+
 ## Admin Name
 
 The popup of every Page Builder element (sections, columns and all the shortcodes, including the ones from the theme) starts with an "Admin Name" option. The name is displayed in the builder before the element title, and is copied when the element is duplicated or saved as a template.

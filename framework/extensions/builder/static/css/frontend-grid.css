@@ -103,6 +103,7 @@ img {
 	box-sizing: border-box;
 }
 
+/* Set --fw-container-width in the theme to change the maximum content width of the website */
 .fw-container {
 	position: relative;
 	margin-right: auto;
@@ -114,17 +115,17 @@ img {
 
 @media (min-width: 768px) {
 	.fw-container {
-		width: 750px;
+		width: var(--fw-container-width, 750px);
 	}
 }
 @media (min-width: 992px) {
 	.fw-container {
-		width: 970px;
+		width: var(--fw-container-width, 970px);
 	}
 }
 @media (min-width: 1200px) {
 	.fw-container {
-		width: 1170px;
+		width: var(--fw-container-width, 1170px);
 	}
 }
 .fw-container-fluid {

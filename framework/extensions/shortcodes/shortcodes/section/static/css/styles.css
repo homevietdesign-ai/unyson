@@ -2,3 +2,18 @@
 .fw-main-row.background-video .fw-container-fluid {
 	z-index: 1;
 }
+
+/* "No gutter" option: only the grid of the section, not the grids inside its elements */
+.fw-main-row-no-gutter > .fw-container,
+.fw-main-row-no-gutter > .fw-container-fluid,
+.fw-main-row-no-gutter > .fw-container > .fw-row > [class*="fw-col-"],
+.fw-main-row-no-gutter > .fw-container-fluid > .fw-row > [class*="fw-col-"] {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.fw-main-row-no-gutter > .fw-container > .fw-row,
+.fw-main-row-no-gutter > .fw-container-fluid > .fw-row {
+	margin-left: 0;
+	margin-right: 0;
+}

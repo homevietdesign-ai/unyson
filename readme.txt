@@ -4,7 +4,7 @@ Tags: page builder, widgets, sidebar, backup, seo
 Requires at least: 4.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.8.7
+Stable tag: 2.8.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -82,6 +82,11 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 
 == Changelog ==
+
+= 2.8.8 =
+* Page Builder: the "Full Width" option of the section is now "Content Width", with the choices "Full-width" and "Full-content"; the existing sections are displayed as before
+* Page Builder: new "Gutter" option of the section, to display the content from edge to edge
+* The theme can change the maximum content width of the website with the `--fw-container-width` CSS variable
 
 = 2.8.7 =
 * Security hardening in the backend scripts, after the CodeQL analysis

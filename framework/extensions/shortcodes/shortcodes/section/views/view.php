@@ -23,6 +23,10 @@ if ( ! empty( $atts['video'] ) ) {
 	$section_extra_classes .= ' background-video';
 }
 
+if ( ! empty( $atts['no_gutter'] ) ) {
+	$section_extra_classes .= ' fw-main-row-no-gutter';
+}
+
 $section_style   = ( $bg_color || $bg_image ) ? 'style="' . esc_attr($bg_color . $bg_image) . '"' : '';
 $container_class = ( isset( $atts['is_fullwidth'] ) && $atts['is_fullwidth'] ) ? 'fw-container-fluid' : 'fw-container';
 ?>

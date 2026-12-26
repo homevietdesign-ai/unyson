@@ -14,3 +14,35 @@ msgstr "Tên quản lý"
 #: ../extensions/shortcodes/extensions/page-builder/includes/page-builder/class-fw-option-type-page-builder.php
 msgid "Helps you to recognize the element in the builder. Visitors do not see it."
 msgstr "Giúp bạn nhận ra phần tử này trong trình dựng trang. Khách truy cập không nhìn thấy tên này."
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Content Width"
+msgstr "Độ rộng nội dung"
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Full-width: the content has the maximum width of the website. Full-content: the content is as wide as the section."
+msgstr "Full-width: nội dung theo độ rộng tối đa chung của website. Full-content: nội dung rộng bằng section."
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Full-width"
+msgstr "Full-width"
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Full-content"
+msgstr "Full-content"
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Gutter"
+msgstr "Lề"
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "No gutter: removes the space on the sides of the content and between the columns."
+msgstr "Không lề: bỏ khoảng cách ở hai bên nội dung và giữa các cột."
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "With gutter"
+msgstr "Có lề"
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "No gutter"
+msgstr "Không lề"

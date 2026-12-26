@@ -6239,3 +6239,35 @@ msgstr ""
 #: ../extensions/shortcodes/extensions/page-builder/includes/page-builder/class-fw-option-type-page-builder.php
 msgid "Helps you to recognize the element in the builder. Visitors do not see it."
 msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Content Width"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Full-width: the content has the maximum width of the website. Full-content: the content is as wide as the section."
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Full-width"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Full-content"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "Gutter"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "No gutter: removes the space on the sides of the content and between the columns."
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "With gutter"
+msgstr ""
+
+#: ../extensions/shortcodes/shortcodes/section/options.php
+msgid "No gutter"
+msgstr ""
