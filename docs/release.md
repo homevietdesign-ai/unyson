@@ -19,3 +19,7 @@ The `Release` workflow checks that the versions match, then adds `unyson.zip` an
 * **Older versions** (up to 2.8.3) don't check GitHub. Upload `unyson.zip` once in **Plugins > Add New > Upload Plugin** and choose to replace the current version.
 * **Extensions that are not part of the plugin** but were installed in `framework/extensions/` are kept by the automatic update, not by the manual upload. Keep yours in the theme, in `framework-customizations/extensions/`.
 * **Embedded in a theme**, Unyson is updated only together with the theme, see [Embed Unyson in a theme](embed-in-theme.md).
+
+## Update the Google fonts
+
+The fonts of the typography options are in `framework/helpers/google-fonts.json`, see `.github/update-google-fonts.php` to update them. A theme can load its own list with the `fw_googleapis_webfonts_url` filter.

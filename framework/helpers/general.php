@@ -1294,6 +1294,18 @@ function fw_get_google_fonts() {
  * @return string JSON encoded array with Google fonts
  */
 function fw_get_google_fonts_v2() {
+	/**
+	 * By default the fonts come with the framework, without any request.
+	 * To have always the latest ones, return here an url that has the same response as the Google Fonts Developer API:
+	 * https://www.googleapis.com/webfonts/v1/webfonts?key={your-key}
+	 */
+	$url     = apply_filters( 'fw_googleapis_webfonts_url', '' );
+	$bundled = dirname( __FILE__ ) . '/google-fonts.json';
+
+	if ( empty( $url ) ) {
+		return file_get_contents( $bundled );
+	}
+
 	$saved_data = get_option( 'fw_google_fonts', false );
 	$ttl        = 7 * DAY_IN_SECONDS;
 
@@ -1302,8 +1314,7 @@ function fw_get_google_fonts_v2() {
 		||
 		( $saved_data['last_update'] + $ttl < time() )
 	) {
-		$response = wp_remote_get( apply_filters( 'fw_googleapis_webfonts_url',
-			'https://google-webfonts-cache.unyson.io/v1/webfonts' ) );
+		$response = wp_remote_get( $url );
 		$body     = wp_remote_retrieve_body( $response );
 
 		if (
@@ -1321,7 +1332,7 @@ function fw_get_google_fonts_v2() {
 			return $body;
 		} else {
 			if ( empty( $saved_data['fonts'] ) ) {
-				$saved_data = array( 'fonts' => json_encode( array( 'items' => array() ) ) );
+				$saved_data = array( 'fonts' => file_get_contents( $bundled ) );
 			}
 
 			update_option( 'fw_google_fonts',

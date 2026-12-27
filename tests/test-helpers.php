@@ -343,4 +343,49 @@ class Tests_Unyson_Main extends WP_Unyson_UnitTestCase {
 			unset($result);
 		}
 	}
+
+	public function test_google_fonts_need_no_request() {
+		$requests = 0;
+		add_filter( 'pre_http_request', function ( $response ) use ( &$requests ) {
+			$requests++;
+
+			return $response;
+		}, 5 );
+
+		// saved by older versions
+		update_option( 'fw_google_fonts', array( 'last_update' => 0, 'fonts' => '{"items":[]}' ) );
+
+		$fonts = json_decode( fw_get_google_fonts_v2(), true );
+		$fonts = array_column( $fonts['items'], null, 'family' );
+
+		$this->assertGreaterThan( 1000, count( $fonts ) );
+		$this->assertContains( 'vietnamese', $fonts['Be Vietnam Pro']['subsets'] );
+		$this->assertContains( 'regular', $fonts['Roboto']['variants'] );
+		$this->assertArrayHasKey( 'Open Sans Condensed', $fonts ); // not listed anymore by Google
+		$this->assertArrayHasKey( 'Roboto', fw_get_google_fonts() );
+		$this->assertSame( 0, $requests );
+	}
+
+	public function test_google_fonts_from_custom_url() {
+		add_filter( 'fw_googleapis_webfonts_url', function () {
+			return 'https://example.org/fonts';
+		} );
+		delete_option( 'fw_google_fonts' );
+
+		// the request fails
+		$this->assertStringContainsString( '"Roboto"', fw_get_google_fonts_v2() );
+
+		delete_option( 'fw_google_fonts' );
+		add_filter( 'pre_http_request', function ( $response, $args, $url ) {
+			return 'https://example.org/fonts' === $url
+				? array( 'response' => array( 'code' => 200 ), 'body' => '{"items":["custom"]}' )
+				: $response;
+		}, 20, 3 );
+
+		$this->assertSame( '{"items":["custom"]}', fw_get_google_fonts_v2() );
+	}
+
+	public function test_no_requests_to_the_old_unyson_servers() {
+		$this->assertSame( 'https://api.github.com', apply_filters( 'fw_github_api_url', 'https://api.github.com' ) );
+	}
 }
