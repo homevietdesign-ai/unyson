@@ -33,12 +33,16 @@ class FW_Option_Type_Numeric extends FW_Option_Type {
 	 */
 	protected function _render( $id, $option, $data ) {
 		$option['attr']['type']          = 'text';
-		$option['attr']['inputmode']     = $option['integer'] ? 'numeric' : 'decimal';
+		// not `decimal`: phones set to Vietnamese can show a comma instead of the point
+		$option['attr']['inputmode']     = $option['integer'] && ! $option['negative'] ? 'numeric' : 'text';
 		$option['attr']['autocomplete']  = 'off';
 		$option['attr']['value']         = self::format( self::parse( $data['value'], $option ) );
 		$option['attr']['data-integer']  = $option['integer'] ? '1' : '0';
 		$option['attr']['data-negative'] = $option['negative'] ? '1' : '0';
 		$option['attr']['data-decimals'] = max( 0, (int) $option['decimals'] );
+		$option['attr']['data-error']    = $option['integer']
+			? __( 'Enter only whole numbers. The commas are added automatically. Example: 1,246', 'fw' )
+			: __( 'Use a point for decimals. The commas are only for thousands and are added automatically. Example: 1,246.98', 'fw' );
 
 		return '<input ' . fw_attr_to_html( $option['attr'] ) . ' />';
 	}
@@ -63,7 +67,8 @@ class FW_Option_Type_Numeric extends FW_Option_Type {
 	}
 
 	/**
-	 * The separators are read as in normalize() from scripts.js, the cases are in tests/data/numeric.json
+	 * `1,5`, `1.250,5` and `1.200.000` can't be entered, see scripts.js, but they can be in values saved by themes or older versions.
+	 * The cases are in tests/data/numeric.json
 	 *
 	 * @param mixed $value 1200, '1200.5', '1,200.5' or '1.200,5'
 	 * @param array $option

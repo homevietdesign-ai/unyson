@@ -46,7 +46,7 @@ node --test tests/js/*.test.js
 | `test-wp-editor.php` | The `wp-editor` option type |
 | `test-all-option-types.php` | Every registered option type renders without PHP warnings |
 | `test-new-option-types.php` | Values of `link`, `unit`, `spacing`, `border`, `button-group`, `sortable-checkboxes`, `code-editor`, `numeric`, `media-gallery` |
-| `js/numeric.test.js` | Typing and pasting in `numeric`; uses the same `data/numeric.json` as the PHP test |
+| `js/numeric.test.js` | Typing and pasting in `numeric`, what it refuses; uses the same `data/numeric.json` as the PHP test |
 | `test-new-shortcodes.php` | The html of the `fw_*` shortcodes |
 | `test-shortcodes.php` | Every shortcode renders without PHP warnings |
 | `test-options-storage.php` | Options of posts, terms and theme settings; who may save scripts |

@@ -85,7 +85,7 @@ class TestsUnysonNewOptionTypes extends WP_Unyson_UnitTestCase {
 	}
 
 	/**
-	 * The same cases are used by tests/js/numeric.test.js
+	 * Values already saved, in any format. tests/js/numeric.test.js uses the same cases
 	 */
 	public function test_numeric_separators_and_rounding() {
 		foreach ( json_decode( file_get_contents( __DIR__ . '/data/numeric.json' ), true ) as $case ) {
@@ -132,6 +132,8 @@ class TestsUnysonNewOptionTypes extends WP_Unyson_UnitTestCase {
 		};
 
 		$this->assertStringContainsString( 'value="120,000,000"', $render( '120000000' ) ); // from post meta
+		$this->assertStringContainsString( 'value="120,000,000"', $render( '120,000,000' ) );
+		$this->assertStringContainsString( 'value="1,250.5"', $render( '1.250,5', array( 'integer' => false ) ) );
 		$this->assertStringContainsString( 'value="1,234.5"', $render( 1234.5, array( 'integer' => false ) ) );
 		$this->assertStringContainsString( 'value="0"', $render( 0 ) );
 		$this->assertStringContainsString( 'value=""', $render( '' ) );

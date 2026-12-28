@@ -2,17 +2,20 @@
 	var selector = 'input.fw-option-type-numeric';
 
 	/**
-	 * Make the point the decimal separator in a complete (not partially typed) number: '1.250,5' -> '1250.5', '1,5' -> '1.5'
-	 * '1,250' and '1.250' are not clear, so they are not changed. The same rules are in the php class.
+	 * Digits with at most one decimal point, without separators: 1246.98. Also what is typed until then: '', '-', '1246.', '.9'
 	 */
-	function normalize(text) {
-		text = text.replace(/[^\d.,-]/g, '');
+	function isValid(text, $input) {
+		var isInteger = $input.attr('data-integer') === '1',
+			isNegative = $input.attr('data-negative') === '1';
 
-		if (/^-?\d{1,3}(\.\d{3})+,\d*$/.test(text) || (/^-?\d*,\d*$/.test(text) && !/^-?[1-9]\d{0,2},\d{3}$/.test(text))) {
-			return text.replace(/\./g, '').replace(',', '.');
-		}
+		return (isInteger ? /^-?\d*$/ : /^-?\d*\.?\d*$/).test(text) && (isNegative || text.charAt(0) !== '-');
+	}
 
-		return text;
+	/**
+	 * The comma is only the thousands separator. 1,5 and 1.250,5 are not corrected, because without the comma they are other numbers.
+	 */
+	function hasWrongCommas(text) {
+		return text.indexOf(',') !== -1 && !/^-?[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(text);
 	}
 
 	/**
@@ -45,111 +48,112 @@
 	/**
 	 * '1234567.5' -> '1,234,567.5'
 	 */
-	function format(text, $input) {
-		var sign = $input.attr('data-negative') === '1' && /^\s*-/.test(text) ? '-' : '',
-			isInteger = $input.attr('data-integer') === '1',
-			integer, dot;
+	function format(text) {
+		var parts = text.replace(/,/g, '').match(/^(-?)(\d*)(\.\d*)?$/),
+			integer;
 
-		text = text.replace(/[^\d.]/g, '');
-
-		// Pasted with dots as thousands separators: 1.200.000. If there is only one dot, it is clear only for integers
-		if ((isInteger ? /^\d{1,3}(\.\d{3})+$/ : /^\d{1,3}(\.\d{3}){2,}$/).test(text)) {
-			text = text.replace(/\./g, '');
+		if (!parts) {
+			return text;
 		}
 
-		dot = text.indexOf('.');
-		integer = (dot === -1 ? text : text.slice(0, dot))
-			.replace(/^0+(?=\d)/, '')
-			.replace(/\B(?=(?:\d{3})+$)/g, ',');
+		integer = parts[2].replace(/^0+(?=\d)/, '').replace(/\B(?=(?:\d{3})+$)/g, ',');
 
-		if (dot === -1 || isInteger) {
-			return sign + integer;
-		}
-
-		return sign + (integer || '0') + '.' + text.slice(dot + 1).replace(/\./g, '');
+		return parts[1] + (parts[3] ? (integer || '0') + parts[3] : integer);
 	}
 
 	/**
 	 * The user finished typing. Until then the decimals are not limited, to not lose the ones needed to round the number.
 	 */
 	function finish(input) {
-		var $input = $(input),
-			maxDecimals = parseInt($input.attr('data-decimals'), 10) || 0;
+		var maxDecimals = parseInt($(input).attr('data-decimals'), 10) || 0,
+			text = format(maxDecimals ? round(input.value, maxDecimals) : input.value);
 
-		update(input);
-
-		if (maxDecimals) {
-			input.value = format(round(input.value, maxDecimals), $input);
+		if (text !== input.value) {
+			input.value = text;
 		}
 	}
 
-	function paste(input, text) {
-		var isInteger = $(input).attr('data-integer') === '1';
-
-		text = normalize(text);
-
-		// 1.250 is 1,250 in a field for integers, see format()
-		if (isInteger && !/^-?\d{1,3}(\.\d{3})+$/.test(text)) {
-			text = round(text, 0);
-		}
-
-		// Unlike .value, this is an user action: the browser can undo it, and triggers "input" and "change"
-		if (!document.execCommand('insertText', false, text)) {
-			input.setRangeText(text, input.selectionStart, input.selectionEnd, 'end');
-			$(input).trigger('input');
-		}
+	/**
+	 * Remember the text before it is changed by the user
+	 */
+	function remember(input) {
+		$(input).data('fw-numeric', {
+			value: input.value,
+			start: input.selectionStart,
+			end: input.selectionEnd
+		});
 	}
 
-	function update(input, typed) {
+	/**
+	 * Add the thousands separators, or undo what was typed, pasted or dropped if the result is not a number
+	 *
+	 * @param {HTMLInputElement} input
+	 * @param {string} [inputType] https://www.w3.org/TR/input-events-1/#interface-InputEvent-Attributes
+	 */
+	function check(input, inputType) {
 		var $input = $(input),
 			text = input.value,
-			caret = input.selectionStart,
-			formatted, after, position;
+			previous = $input.data('fw-numeric') || {value: '', start: 0, end: 0},
+			// The commas that remain after deleting or undoing are not typed by the user: ',250' from '1,250'
+			isInserted = !/^(delete|history)/.test(inputType || ''),
+			inserted = isInserted ? text.slice(previous.start, text.length - (previous.value.length - previous.end)) : '',
+			isRefused = hasWrongCommas(inserted.trim()) || !isValid(text.replace(/,/g, '').trim(), $input)
+				// The browser doesn't know about the added separators, so it can redo in a wrong place: '1,23412341234'
+				|| (/^history/.test(inputType || '') && format(text) !== text),
+			formatted = isRefused ? previous.value : format(text.trim()),
+			after, position;
 
-		// The thousands separators are added automatically, so a typed comma is the decimal point
-		if (typed === ',' && $input.attr('data-integer') !== '1' && text.indexOf('.') === -1) {
-			text = text.slice(0, caret - 1) + '.' + text.slice(caret);
-		}
+		if (formatted !== text) {
+			// Keep the caret before the same digit
+			after = text.slice(input.selectionStart).replace(/[,\s]/g, '').length;
+			input.value = formatted;
 
-		formatted = format(text, $input);
-
-		if (formatted === input.value) {
-			return;
-		}
-
-		// Keep the caret before the same digit
-		after = text.slice(caret).replace(/,/g, '').length;
-		input.value = formatted;
-
-		if (document.activeElement === input) {
 			for (position = formatted.length; position > 0 && (after > 0 || formatted.charAt(position - 1) === ','); position--) {
 				if (formatted.charAt(position - 1) !== ',') {
 					after--;
 				}
 			}
 
-			input.setSelectionRange(position, position);
+			if (isRefused) {
+				input.setSelectionRange(previous.start, previous.end);
+			} else {
+				input.setSelectionRange(position, position);
+			}
 		}
+
+		if (isRefused) {
+			input.setCustomValidity($input.attr('data-error'));
+			input.reportValidity();
+		} else if (!isInserted || inserted.length > 1) {
+			// Deleted or pasted correctly. After a typed comma the message stays while typing, to be noticed
+			input.setCustomValidity('');
+		}
+
+		// Some browsers trigger "input" again after "compositionend", without "beforeinput"
+		remember(input);
 	}
 
 	fwEvents.on('fw:options:init', function (data) {
 		data.$elements.find(selector + ':not(.initialized)').addClass('initialized')
+			.on('beforeinput compositionstart', function (e) {
+				if (!(e.originalEvent && e.originalEvent.isComposing)) {
+					remember(this);
+				}
+			})
 			.on('input', function (e) {
 				// don't touch the text while an IME (e.g. a Vietnamese keyboard) is composing it
 				if (!(e.originalEvent && e.originalEvent.isComposing)) {
-					update(this, e.originalEvent && e.originalEvent.data);
-				}
-			})
-			.on('paste', function (e) {
-				var clipboard = e.originalEvent && e.originalEvent.clipboardData;
-
-				if (clipboard && !this.readOnly && !this.disabled) {
-					e.preventDefault();
-					paste(this, clipboard.getData('text'));
+					check(this, e.originalEvent && e.originalEvent.inputType);
 				}
 			})
 			.on('compositionend', function () {
-				update(this);
+				check(this);
+			})
+			.on('keydown blur', function (e) {
+				// The message must not stop the form from being submitted
+				if (e.type === 'blur' || e.key === 'Enter') {
+					this.setCustomValidity('');
+				}
 			})
 			.on('change blur', function () {
 				finish(this);
