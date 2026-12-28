@@ -97,7 +97,9 @@
 			// The commas that remain after deleting or undoing are not typed by the user: ',250' from '1,250'
 			isInserted = !/^(delete|history)/.test(inputType || ''),
 			inserted = isInserted ? text.slice(previous.start, text.length - (previous.value.length - previous.end)) : '',
-			isRefused = hasWrongCommas(inserted.trim()) || !isValid(text.replace(/,/g, '').trim(), $input),
+			isRefused = hasWrongCommas(inserted.trim()) || !isValid(text.replace(/,/g, '').trim(), $input)
+				// The browser doesn't know about the added separators, so it can redo in a wrong place: '1,23412341234'
+				|| (/^history/.test(inputType || '') && format(text) !== text),
 			formatted = isRefused ? previous.value : format(text.trim()),
 			after, position;
 

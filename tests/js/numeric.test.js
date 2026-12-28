@@ -221,6 +221,15 @@ test( 'undo can bring back the separators', () => {
 	assert.equal( field.input.reported, 0 );
 } );
 
+test( 'refuse the wrong text that the browser can make at redo', () => {
+	const field = createInput( {} );
+
+	field.type( '1234' );
+	field.undo( '1,23412341234' );
+	assert.equal( field.input.value, '1,234' );
+	assert.equal( field.input.reported, 1 );
+} );
+
 test( 'a second "input" event after the text was composed', () => {
 	const field = createInput( {} );
 
