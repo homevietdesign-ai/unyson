@@ -52,6 +52,54 @@ class TestsUnysonPageBuilder extends WP_Unyson_UnitTestCase {
 		$this->assertStringNotContainsString( '[text_block', $html );
 	}
 
+	private function count_updates( $page_id, $callback ) {
+		$count   = 0;
+		$counter = function ( $id ) use ( &$count, $page_id ) {
+			$count += $id === $page_id ? 1 : 0;
+		};
+
+		add_action( 'post_updated', $counter );
+		$callback();
+		remove_action( 'post_updated', $counter );
+
+		return $count;
+	}
+
+	public function test_post_is_updated_only_if_the_content_was_changed() {
+		$page_id = self::factory()->post->create( array( 'post_type' => 'page' ) );
+		$save    = function ( $text ) use ( $page_id ) {
+			return $this->count_updates( $page_id, function () use ( $page_id, $text ) {
+				fw_set_db_post_option( $page_id, 'page-builder', array(
+					'json'           => $this->get_builder_json( $text ),
+					'builder_active' => true,
+				) );
+			} );
+		};
+
+		foreach ( array( '<p>One</p>', '<p>Xin chào "C:\\dir" \'x\' &amp; 😀</p>' ) as $text ) {
+			$this->assertSame( 1, $save( $text ) );
+			$content = get_post( $page_id )->post_content;
+
+			$this->assertSame( 0, $save( $text ) );
+			clean_post_cache( $page_id );
+			$this->assertSame( $content, get_post( $page_id )->post_content );
+		}
+
+		$this->assertStringContainsString( 'Xin chào', $content );
+
+		// the same html, but other options
+		$json = str_replace( '"atts":[]', '"atts":{"unknown":"1"}', $this->get_builder_json( $text ) );
+		$this->assertSame( 1, $this->count_updates( $page_id, function () use ( $page_id, $json ) {
+			fw_set_db_post_option( $page_id, 'page-builder', array( 'json' => $json, 'builder_active' => true ) );
+		} ) );
+	}
+
+	public function test_missing_post_is_not_updated() {
+		$this->assertSame( 0, $this->count_updates( 999999, function () {
+			fw_ext( 'page-builder' )->_action_fw_post_options_update( 999999, null, array() );
+		} ) );
+	}
+
 	public function test_admin_name_is_saved_but_not_sent_to_the_frontend() {
 		$page_id = self::factory()->post->create( array( 'post_type' => 'page' ) );
 		$items   = json_decode( $this->get_builder_json( 'Text' ), true );
@@ -128,12 +176,66 @@ class TestsUnysonPageBuilder extends WP_Unyson_UnitTestCase {
 	public function test_ajax_save() {
 		$page_id = self::factory()->post->create( array( 'post_type' => 'page', 'post_status' => 'draft' ) );
 
-		$response = $this->ajax_save( $page_id, array( 'post_title' => 'Trang "mới"' ) );
+		$response = $this->ajax_save( $page_id, array( 'post_title' => 'Trang "mới"' ) + $this->builder_input( 'Text' ) );
 
 		$this->assertTrue( $response['success'] );
 		$this->assertSame( 'draft', $response['data']['status'] );
 		$this->assertStringContainsString( "post=$page_id&action=edit", $response['data']['edit_url'] );
 		$this->assertSame( 'Trang "mới"', get_post( $page_id )->post_title );
+		$this->assertStringContainsString( 'Text', fw_get_db_post_option( $page_id, 'page-builder/json' ) );
+		$this->assertTrue( fw_get_db_post_option( $page_id, 'page-builder/builder_active' ) );
+	}
+
+	private function builder_input( $text ) {
+		return array(
+			'page-builder-active' => 'true',
+			'fw_options'          => array( 'page-builder' => $this->get_builder_json( $text ) ),
+		);
+	}
+
+	/**
+	 * @dataProvider data_not_stored_meta
+	 */
+	public function test_ajax_save_tells_when_the_builder_is_not_stored( $meta_key ) {
+		global $wpdb;
+
+		$page_id = self::factory()->post->create( array( 'post_type' => 'page' ) );
+		$break   = function ( $query ) use ( $meta_key, $wpdb ) {
+			return preg_match( "/^\s*(INSERT|UPDATE) .*$wpdb->postmeta.*$meta_key/s", $query ) ? 'SELECT wrong query' : $query;
+		};
+
+		add_filter( 'query', $break );
+		$suppress = $wpdb->suppress_errors();
+		$response = $this->ajax_save( $page_id, array( 'post_title' => 'New' ) + $this->builder_input( 'Text' ) );
+		$wpdb->suppress_errors( $suppress );
+		remove_filter( 'query', $break );
+
+		$this->assertFalse( $response['success'] );
+		$this->assertNotEmpty( $response['data']['message'] );
+	}
+
+	public function data_not_stored_meta() {
+		return array( array( 'fw:opt:ext:pb:page-builder:json' ), array( 'fw_options' ) );
+	}
+
+	public function test_ajax_save_tells_when_the_builder_was_not_received() {
+		$page_id = self::factory()->post->create( array( 'post_type' => 'page' ) );
+
+		$this->assertFalse( fw_akg( 'success', $this->ajax_save( $page_id, array( 'post_title' => 'New' ) ) ) );
+
+		foreach ( array( array( 'page-builder' => '[{"type":"col' ), array( 'other' => '1' ) ) as $options ) {
+			$page_id  = self::factory()->post->create( array( 'post_type' => 'page' ) );
+			$response = $this->ajax_save( $page_id, array( 'post_title' => 'New', 'fw_options' => $options ) );
+
+			$this->assertFalse( $response['success'] );
+		}
+	}
+
+	public function test_ajax_save_of_an_empty_builder() {
+		$page_id  = self::factory()->post->create( array( 'post_type' => 'page' ) );
+		$response = $this->ajax_save( $page_id, array( 'post_title' => 'New', 'fw_options' => array( 'page-builder' => '[]' ) ) );
+
+		$this->assertTrue( $response['success'] );
 	}
 
 	public function test_ajax_save_tells_when_wordpress_refuses_an_empty_post() {
