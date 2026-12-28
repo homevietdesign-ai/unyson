@@ -94,6 +94,7 @@ final class _FW_Github_Update {
 			'url'          => self::REPO_URL,
 			'package'      => $info['package'],
 			'tested'       => $info['tested'],
+			'requires'     => $info['requires'], // checked only by the bulk update
 			'requires_php' => $info['requires_php'],
 		);
 	}
