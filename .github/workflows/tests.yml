@@ -9,6 +9,15 @@ permissions:
   contents: read
 
 jobs:
+  javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node --test tests/js/*.test.js
+
   phpunit:
     name: PHP ${{ matrix.php }}, WordPress ${{ matrix.wp }}${{ matrix.multisite && ', multisite' || '' }}${{ matrix.mode && ', embedded in a theme' || '' }}
     runs-on: ubuntu-latest
