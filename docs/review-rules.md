@@ -42,7 +42,8 @@ Chỉ lỗi đã chứng minh được mới chặn phát hành. Nghi vấn thì
 
 ### 5. Bản phát hành
 
-- Số phiên bản khớp ở `unyson.php`, `framework/manifest.php`, `readme.txt`. CSS và JavaScript được cache theo số này nên đổi mà không tăng phiên bản thì web vẫn dùng bản cũ.
+- Số phiên bản khớp ở `unyson.php`, `framework/manifest.php`, `readme.txt`.
+- CSS và JavaScript được cache theo số phiên bản khi nạp tệp. Có nơi dùng số của plugin, có nơi dùng số riêng trong `manifest.php` của extension (ví dụ page-builder). Đổi tệp mà số đó không tăng thì trình duyệt vẫn dùng bản cũ.
 - Changelog nói đúng những gì code làm.
 - Tệp mới mà plugin cần khi chạy phải nằm trong gói zip (danh sách ở `.github/build-release.php`).
 - Sửa lỗi hoặc thêm chức năng ở mục 1 và 2 mà không có test thì ghi là **Nhẹ**.

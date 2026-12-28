@@ -22,6 +22,8 @@ The `release-reviewer` agent of [Claude Code](https://code.claude.com/docs/en/su
 
    > Use the release-reviewer agent. Base: v2.8.4 (the previous release). Head: HEAD.
 
+   Claude Code finds the agent only if it was started in the plugin directory. Otherwise ask for a new general-purpose agent that follows `.claude/agents/release-reviewer.md`, with the same base and head.
+
    Give it only the base and the head. Explaining the changes, or saying what was already checked, makes the review less independent.
 3. Check with `git status` and `git log -1` that the agent left the files and the branch as they were.
 4. If the report has a proven **Nặng** (severe) problem, don't release. Fix it, add a test, then run the agent again with the last reviewed commit as the base, to review the fix.
