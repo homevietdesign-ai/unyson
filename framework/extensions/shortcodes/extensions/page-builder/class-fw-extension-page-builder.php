@@ -13,6 +13,11 @@ class FW_Extension_Page_Builder extends FW_Extension {
 	 */
 	private $saved_posts = array();
 
+	/**
+	 * @var array[] { post_id: builder value } What had to be stored in the current request
+	 */
+	private $submitted_values = array();
+
 	private $builder_option_key = 'page-builder';
 	private $supports_feature_name = 'fw-page-builder';
 
@@ -86,6 +91,7 @@ class FW_Extension_Page_Builder extends FW_Extension {
 		add_action( 'fw_admin_enqueue_scripts:post', array( $this, '_action_enqueue_shortcodes_admin_scripts' ) );
 
 		add_action( 'save_post', array( $this, '_action_ajax_save_remember_saved_post' ) );
+		add_action( 'fw:ext:page-builder:value-save', array( $this, '_action_remember_submitted_value' ), 10, 2 );
 		add_filter( 'redirect_post_location', array( $this, '_filter_ajax_save_response' ), PHP_INT_MAX, 2 );
 
 		/** @since 1.6.15 */
@@ -106,6 +112,46 @@ class FW_Extension_Page_Builder extends FW_Extension {
 	}
 
 	/**
+	 * @param int $post_id
+	 * @param array $value
+	 *
+	 * @internal
+	 */
+	public function _action_remember_submitted_value( $post_id, $value ) {
+		$this->submitted_values[ $post_id ] = $value;
+	}
+
+	/**
+	 * Compare the builder value from database with the submitted one,
+	 * because WordPress ignores the database errors when it saves the post meta
+	 *
+	 * @param int $post_id
+	 *
+	 * @return bool
+	 */
+	private function is_submitted_value_stored( $post_id ) {
+		if ( ! isset( $this->submitted_values[ $post_id ] ) ) {
+			return false;
+		}
+
+		$value   = $this->submitted_values[ $post_id ];
+		$storage = new FW_Option_Storage_Type_Post_Meta_Page_Builder();
+		$input   = FW_Request::POST( fw()->backend->get_options_name_attr_prefix() . '/' . $this->get_option_key() );
+
+		if ( '[]' === $value['json'] && ! in_array( $input, array( '[]', '' ), true ) ) {
+			return false; // the input is missing (max_input_vars) or can't be decoded
+		}
+
+		wp_cache_delete( $post_id, 'post_meta' );
+
+		return (string) $value['json'] === get_post_meta( $post_id, $storage->get_storage_key( $this->get_option_key() ), true )
+			&& ! empty( $value['builder_active'] ) === (bool) fw_akg(
+				$this->get_option_key() . '/builder_active',
+				get_post_meta( $post_id, 'fw_options', true )
+			);
+	}
+
+	/**
 	 * The post was saved by wp-admin/post.php, like on the "Update" button press, after it checked the nonce
 	 * and the user capabilities. Send a json instead of the redirect to the edit page.
 	 *
@@ -116,7 +162,16 @@ class FW_Extension_Page_Builder extends FW_Extension {
 	 * @internal
 	 */
 	public function _filter_ajax_save_response( $location, $post_id ) {
-		if ( ! isset( $_POST[ self::AJAX_SAVE_KEY ] ) ) {
+		$is_ajax_save = isset( $_POST[ self::AJAX_SAVE_KEY ] );
+
+		if (
+			! $is_ajax_save
+			&& (
+				! isset( $_REQUEST['meta-box-loader'] ) // the block editor saves the meta boxes, it needs only the errors
+				|| ! isset( $this->submitted_values[ $post_id ] )
+				|| $this->is_submitted_value_stored( $post_id )
+			)
+		) {
 			return $location;
 		}
 
@@ -124,9 +179,16 @@ class FW_Extension_Page_Builder extends FW_Extension {
 			ob_clean(); // php notices would break the json
 		}
 
-		if ( ! isset( $this->saved_posts[ $post_id ] ) ) {
+		if ( $is_ajax_save && ! isset( $this->saved_posts[ $post_id ] ) ) {
 			// WordPress doesn't save a post without title, content and excerpt
 			wp_send_json_error( array( 'message' => __( 'Not saved. Add a title, then try again.', 'fw' ) ) );
+		}
+
+		if ( ! $this->is_submitted_value_stored( $post_id ) ) {
+			wp_send_json_error(
+				array( 'message' => __( 'The builder content was not saved. Keep this page open and try again.', 'fw' ) ),
+				500
+			);
 		}
 
 		wp_send_json_success( array(
@@ -277,10 +339,13 @@ class FW_Extension_Page_Builder extends FW_Extension {
 			$post_content = '<!-- '. md5($builder_data['json']) .' -->';
 		}
 
+		$post = get_post( $post_id );
+
 		if (
-			!($post = get_post($post_id))
-			&&
-			$post->post_content === $post_content
+			! $post
+			||
+			// wp_update_post() removes the slashes; browsers submit the content of the "Update" form with \r\n
+			str_replace( "\r\n", "\n", $post->post_content ) === str_replace( "\r\n", "\n", wp_unslash( $post_content ) )
 		) {
 			return; // Do nothing if content has no changes
 		}

@@ -194,6 +194,8 @@ class FW_Option_Type_Page_Builder extends FW_Option_Type_Builder
 						'saving' => __( 'Saving…', 'fw' ),
 						'saved'  => __( 'Saved' ),
 						'error'  => __( 'Not saved. Check your connection and that you are still logged in, then try again.', 'fw' ),
+						'metaBoxesError' => __( 'The builder content was not saved. Keep this page open and try again.', 'fw' ),
+						'unsaved' => __( 'The changes you made will be lost if you navigate away from this page.' ), // translated by WordPress
 						'empty'  => __( 'Not saved. Add a title, then try again.', 'fw' ),
 					),
 					'optionId'   => $option['attr']['id'],

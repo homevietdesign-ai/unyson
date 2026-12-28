@@ -10,6 +10,7 @@
 		save,
 		isSaving = false,
 		changedWhileSaving = false,
+		savedValue, // of the builder, the last one known to be in database
 		$button = $( '<button type="button" class="button button-primary fw-page-builder-ajax-save"></button>' ).text( data.l10n.save ),
 		$status = $( '<span class="fw-page-builder-ajax-save-status" role="status"></span>' );
 
@@ -83,9 +84,10 @@
 			} );
 		},
 		save: function () {
-			var compareString;
+			var compareString, value;
 
 			prepareForm( classic.$form );
+			value = builder.$input.val();
 
 			if ( wp.autosave ) {
 				wp.autosave.server.tempBlockSave();
@@ -106,6 +108,7 @@
 					return Promise.reject( response.data && response.data.message );
 				}
 
+				savedValue = value;
 				classic.onSaved( response.data, compareString );
 			} );
 		},
@@ -166,11 +169,16 @@
 		init: function () {
 			// The block editor doesn't tell if the meta boxes were not saved
 			wp.apiFetch.use( function ( options, next ) {
-				var result = next( options );
+				var value = builder.$input.val(),
+					result = next( options );
 
 				if ( options.url && options.url === window._wpMetaBoxUrl ) {
-					result.then( null, function () {
+					result.then( function () {
+						savedValue = value;
+						wp.data.dispatch( 'core/notices' ).removeNotice( data.requestKey );
+					}, function () {
 						blockEditor.metaBoxesFailed = true;
+						wp.data.dispatch( 'core/notices' ).createErrorNotice( data.l10n.metaBoxesError, {id: data.requestKey} );
 					} );
 				}
 
@@ -193,8 +201,12 @@
 			return Promise.resolve( wp.data.dispatch( 'core/editor' ).savePost() )
 				.then( blockEditor.waitMetaBoxes )
 				.then( function () {
-					if ( editor.didPostSaveRequestFail() || blockEditor.metaBoxesFailed ) {
+					if ( editor.didPostSaveRequestFail() ) {
 						return Promise.reject();
+					}
+
+					if ( blockEditor.metaBoxesFailed ) {
+						return Promise.reject( data.l10n.metaBoxesError );
 					}
 				} );
 		},
@@ -268,6 +280,17 @@
 
 			if ( $status.attr( 'data-status' ) === 'saved' ) {
 				setStatus( '', '' );
+			}
+		} );
+
+		savedValue = builder.$input.val();
+
+		// WordPress warns only about its own fields. With this namespace, it removes the warning on the form submit.
+		$( window ).on( 'beforeunload.edit-post', function ( event ) {
+			if ( builder.$input.val() !== savedValue ) {
+				event.preventDefault();
+
+				return data.l10n.unsaved;
 			}
 		} );
 

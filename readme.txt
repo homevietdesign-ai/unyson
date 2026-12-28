@@ -4,7 +4,7 @@ Tags: page builder, widgets, sidebar, backup, seo
 Requires at least: 4.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.8.10
+Stable tag: 2.8.11
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,7 +42,7 @@ Translators can contribute new languages to Unyson through [Transifex](https://w
 = Minimum Requirements =
 
 * WordPress 4.4 or greater
-* PHP version 5.2.4 or greater
+* PHP version 7.4 or greater
 * MySQL version 5.6 or greater
 
 = Installation =
@@ -82,6 +82,13 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 
 == Changelog ==
+
+= 2.8.11 =
+* `numeric` option type: read `1,5` and `1.250,5` as decimals, round after typing, keep very small values
+* Page Builder: the "Save" button and the block editor tell when the builder content was not saved
+* Page Builder: warn before leaving the page with unsaved changes
+* Page Builder: don't update the post again if its content was not changed
+* The bulk update checks the required WordPress version
 
 = 2.8.10 =
 * The popup of the Text Block is displayed in the largest size, with a wider and higher editor

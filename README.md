@@ -1,8 +1,10 @@
-# [Unyson](https://wordpress.org/plugins/unyson/) Framework [ ![Download](https://rawgit.com/ThemeFuse/Unyson/master/.github/img/download-stable-version.svg) ](https://github.com/ThemeFuse/Unyson/releases/latest)
+# Unyson Framework [ ![Download](.github/img/download-stable-version.svg) ](https://github.com/homevietdesign-ai/unyson/releases/latest)
 
 [Unyson](http://unyson.io/) is a framework for [WordPress](http://wordpress.org/) that facilitates the development of a theme.
 
 This framework was created from the ground up by the team behind [ThemeFuse](http://themefuse.com/) from the desire to empower developers to build outstanding WordPress themes fast and easy.
+
+This repository is a fork maintained by [homevietdesign-ai](https://github.com/homevietdesign-ai/unyson). It has its own releases, documentation and issues. The original plugin is on [wordpress.org](https://wordpress.org/plugins/unyson/) and in the [ThemeFuse repository](https://github.com/ThemeFuse/Unyson).
 
 ## Table of contents
 
@@ -28,9 +30,15 @@ Unyson can also be embedded in a theme, without installing the plugin: see [Embe
 
 ## Documentation
 
-Unyson's documentation is available on http://manual.unyson.io/.
+What is specific to this fork:
 
-You can help us improve the documentation by contributing to this [Github repository](https://github.com/ThemeFuse/Unyson-Documentation).
+* [Shortcodes and option types](docs/shortcodes-and-option-types.md)
+* [Theme layout](docs/layout.md)
+* [Embed Unyson in a theme](docs/embed-in-theme.md)
+* [Release a new version](docs/release.md)
+* [Run the tests](tests/readme.md)
+
+For everything else, see the manual of the original plugin: http://manual.unyson.io/. It may describe extensions that are not in this fork.
 
 ## Extensions
 
@@ -50,8 +58,8 @@ A theme can still register its own extensions in `framework-customizations/theme
 
 You can contribute with:
 
-* **Source code**, via Pull Requests. Please read our [contributor guidelines](https://github.com/ThemeFuse/Unyson/blob/master/CONTRIBUTING.md).
-* **Translations**, through [Transifex](https://www.transifex.com/projects/p/unyson/).
+* **Source code**, via Pull Requests. Please read our [contributor guidelines](CONTRIBUTING.md).
+* **Translations**, in [framework/languages](framework/languages).
 
 ## Bug reports
 
@@ -62,18 +70,18 @@ In order to offer you an effective support and fix for an issue, please follow t
 
 #### Explore Known Issues
 
-Has your issue already been reported? Check the [Issues page](https://github.com/ThemeFuse/Unyson/issues).
+Has your issue already been reported? Check the [Issues page](https://github.com/homevietdesign-ai/unyson/issues).
 
 If your issue has already been reported, great! It will be reviewed in an upcoming release.
 
 #### Submitting a Bug Report
 
-You can report the issue via [Issues page](https://github.com/ThemeFuse/Unyson/issues).
+You can report the issue via [Issues page](https://github.com/homevietdesign-ai/unyson/issues).
 A good bug report includes full details to easily understand the issue you are having and the exact steps to reproduce if it is a bug.
 
 ## Copyright and license
 
-Code and documentation copyright 2014 ThemeFuse LTD. Code released under [the GPL license](https://github.com/ThemeFuse/Unyson/blob/master/framework/LICENSE). Docs released under [Creative Commons](https://github.com/ThemeFuse/Unyson-Documentation/blob/master/LICENSE).
+Code and documentation copyright 2014 ThemeFuse LTD. Code released under [the GPL license](framework/LICENSE). Docs released under [Creative Commons](https://github.com/ThemeFuse/Unyson-Documentation/blob/master/LICENSE).
 
-[![PhpStorm IDE](https://rawgit.com/ThemeFuse/Unyson/master/.github/img/phpstorm.png)](https://www.jetbrains.com/phpstorm/)
+[![PhpStorm IDE](.github/img/phpstorm.png)](https://www.jetbrains.com/phpstorm/)
 [![Tests](https://github.com/homevietdesign-ai/unyson/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/homevietdesign-ai/unyson/actions/workflows/tests.yml)

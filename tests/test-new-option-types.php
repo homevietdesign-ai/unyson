@@ -84,6 +84,48 @@ class TestsUnysonNewOptionTypes extends WP_Unyson_UnitTestCase {
 		$this->assertSame( 7, $this->value( 'numeric', null, array( 'value' => '7' ) ) );
 	}
 
+	/**
+	 * The same cases are used by tests/js/numeric.test.js
+	 */
+	public function test_numeric_separators_and_rounding() {
+		foreach ( json_decode( file_get_contents( __DIR__ . '/data/numeric.json' ), true ) as $case ) {
+			list( $input, $option, $expected ) = $case;
+
+			$value = $this->value( 'numeric', $input, $option );
+
+			$this->assertTrue(
+				'' === $expected ? '' === $value : ( '' !== $value && (float) $expected === (float) $value ),
+				wp_json_encode( $case ) . ' is ' . var_export( $value, true )
+			);
+		}
+	}
+
+	/**
+	 * @dataProvider data_numeric_round_trip
+	 */
+	public function test_numeric_is_not_changed_by_open_and_save( $value, $displayed ) {
+		$option = array( 'type' => 'numeric', 'integer' => false, 'negative' => true );
+
+		foreach ( array( $value, (string) $value ) as $saved ) { // from options, from post meta
+			$html = fw()->backend->render_option( 'test', $option, array( 'value' => $saved ) );
+
+			$this->assertStringContainsString( 'value="' . $displayed . '"', $html );
+			$this->assertSame( $value, $this->value( 'numeric', $displayed, $option ) );
+		}
+	}
+
+	public function data_numeric_round_trip() {
+		return array(
+			array( 0.00001, '0.00001' ),
+			array( -0.00001, '-0.00001' ),
+			array( 1.234e-7, '0.0000001234' ),
+			array( 0.0, '0' ),
+			array( 1250.05, '1,250.05' ),
+			array( 120000000.0, '120,000,000' ),
+			array( 1.0e25, '10,000,000,000,000,000,905,969,664' ),
+		);
+	}
+
 	public function test_numeric_displays_the_saved_value() {
 		$render = function ( $value, $option = array() ) {
 			return fw()->backend->render_option( 'test', array( 'type' => 'numeric' ) + $option, array( 'value' => $value ) );

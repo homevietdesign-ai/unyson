@@ -842,15 +842,15 @@ final class _FW_Component_Backend {
 			 * so we save them in its post meta
 			 */
 
-			static $post_options_save_happened = false;
-			if ($post_options_save_happened) {
+			static $saved_post_ids = array();
+			if (isset($saved_post_ids[$post_id])) {
 				/**
 				 * Prevent multiple options save for same post
 				 * It can happen from a recursion or wp_update_post() for same post id
 				 */
 				return;
 			} else {
-				$post_options_save_happened = true;
+				$saved_post_ids[$post_id] = true;
 			}
 
 			if ( ! current_user_can( 'edit_post', $post_id ) ) {

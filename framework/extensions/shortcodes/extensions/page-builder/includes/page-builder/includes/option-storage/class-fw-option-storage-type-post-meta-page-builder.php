@@ -25,6 +25,13 @@ class FW_Option_Storage_Type_Post_Meta_Page_Builder extends FW_Option_Storage_Ty
 				$value['json']
 			);
 
+			/**
+			 * @param int $post_id
+			 * @param array $value What must be in database after the save
+			 * @since 2.8.11
+			 */
+			do_action( 'fw:ext:page-builder:value-save', $post_id, $value );
+
 			$val = fw()->backend->option_type($option['type'])->get_value_from_input(
 				array('type' => $option['type']), null
 			);

@@ -42,12 +42,13 @@ class TestsUnysonPluginUpdate extends WP_Unyson_UnitTestCase {
 	}
 
 	public function test_update_is_offered() {
-		$this->mock_release( array( 'version' => '99.1', 'tested' => '7.2', 'requires_php' => '7.4' ) );
+		$this->mock_release( array( 'version' => '99.1', 'tested' => '7.2', 'requires' => '6.0', 'requires_php' => '7.4' ) );
 
 		$update = $this->get_update();
 
 		$this->assertSame( '99.1', $update['version'] );
 		$this->assertSame( '7.4', $update['requires_php'] );
+		$this->assertSame( '6.0', $update['requires'] );
 		$this->assertSame( _FW_Github_Update::REPO_URL . '/releases/download/v99.1/unyson.zip', $update['package'] );
 		$this->assertSame( array( _FW_Github_Update::REPO_URL . '/releases/latest/download/update.json' ), $this->requested );
 	}
