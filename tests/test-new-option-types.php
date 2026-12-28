@@ -85,7 +85,7 @@ class TestsUnysonNewOptionTypes extends WP_Unyson_UnitTestCase {
 	}
 
 	/**
-	 * Values saved with separators. The ones without are also used by tests/js/numeric.test.js
+	 * Values already saved, in any format. tests/js/numeric.test.js uses the same cases
 	 */
 	public function test_numeric_separators_and_rounding() {
 		foreach ( json_decode( file_get_contents( __DIR__ . '/data/numeric.json' ), true ) as $case ) {
@@ -120,9 +120,9 @@ class TestsUnysonNewOptionTypes extends WP_Unyson_UnitTestCase {
 			array( -0.00001, '-0.00001' ),
 			array( 1.234e-7, '0.0000001234' ),
 			array( 0.0, '0' ),
-			array( 1250.05, '1250.05' ),
-			array( 120000000.0, '120000000' ),
-			array( 1.0e25, '10000000000000000905969664' ),
+			array( 1250.05, '1,250.05' ),
+			array( 120000000.0, '120,000,000' ),
+			array( 1.0e25, '10,000,000,000,000,000,905,969,664' ),
 		);
 	}
 
@@ -131,10 +131,10 @@ class TestsUnysonNewOptionTypes extends WP_Unyson_UnitTestCase {
 			return fw()->backend->render_option( 'test', array( 'type' => 'numeric' ) + $option, array( 'value' => $value ) );
 		};
 
-		$this->assertStringContainsString( 'value="120000000"', $render( '120000000' ) ); // from post meta
-		$this->assertStringContainsString( 'value="120000000"', $render( '120,000,000' ) );
-		$this->assertStringContainsString( 'value="1250.5"', $render( '1.250,5', array( 'integer' => false ) ) );
-		$this->assertStringContainsString( 'value="1234.5"', $render( 1234.5, array( 'integer' => false ) ) );
+		$this->assertStringContainsString( 'value="120,000,000"', $render( '120000000' ) ); // from post meta
+		$this->assertStringContainsString( 'value="120,000,000"', $render( '120,000,000' ) );
+		$this->assertStringContainsString( 'value="1,250.5"', $render( '1.250,5', array( 'integer' => false ) ) );
+		$this->assertStringContainsString( 'value="1,234.5"', $render( 1234.5, array( 'integer' => false ) ) );
 		$this->assertStringContainsString( 'value="0"', $render( 0 ) );
 		$this->assertStringContainsString( 'value=""', $render( '' ) );
 	}

@@ -2,8 +2,7 @@
 	var selector = 'input.fw-option-type-numeric';
 
 	/**
-	 * Digits with at most one decimal point: 1246.98. Also what is typed until then: '', '-', '1246.', '.9'
-	 * Separators are not accepted, because 1,250 and 1.250,5 can be read in more ways.
+	 * Digits with at most one decimal point, without separators: 1246.98. Also what is typed until then: '', '-', '1246.', '.9'
 	 */
 	function isValid(text, $input) {
 		var isInteger = $input.attr('data-integer') === '1',
@@ -13,13 +12,20 @@
 	}
 
 	/**
+	 * The comma is only the thousands separator. 1,5 and 1.250,5 are not corrected, because without the comma they are other numbers.
+	 */
+	function hasWrongCommas(text) {
+		return text.indexOf(',') !== -1 && !/^-?[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(text);
+	}
+
+	/**
 	 * Half away from zero, like round() from php. It works with text because 1.005 * 100 is 100.49999999999999
 	 *
-	 * @param {string} text '1250.55'
+	 * @param {string} text '1,250.55'
 	 * @param {number} maxDecimals
 	 */
 	function round(text, maxDecimals) {
-		var parts = text.match(/^(-?)(\d*)\.(\d+)$/),
+		var parts = text.replace(/,/g, '').match(/^(-?)(\d*)\.(\d+)$/),
 			digits, dot;
 
 		if (!parts || parts[3].length <= maxDecimals) {
@@ -40,17 +46,27 @@
 	}
 
 	/**
+	 * '1234567.5' -> '1,234,567.5'
+	 */
+	function format(text) {
+		var parts = text.replace(/,/g, '').match(/^(-?)(\d*)(\.\d*)?$/),
+			integer;
+
+		if (!parts) {
+			return text;
+		}
+
+		integer = parts[2].replace(/^0+(?=\d)/, '').replace(/\B(?=(?:\d{3})+$)/g, ',');
+
+		return parts[1] + (parts[3] ? (integer || '0') + parts[3] : integer);
+	}
+
+	/**
 	 * The user finished typing. Until then the decimals are not limited, to not lose the ones needed to round the number.
 	 */
 	function finish(input) {
 		var maxDecimals = parseInt($(input).attr('data-decimals'), 10) || 0,
-			text = maxDecimals ? round(input.value, maxDecimals) : input.value;
-
-		// '007.' -> '7', '.5' -> '0.5', '-' -> ''
-		text = text.replace(/\.$/, '').replace(/^(-?)0+(?=\d)/, '$1').replace(/^-$/, '')
-			.replace(/^(-?)\./, function (match, sign) {
-				return sign + '0.';
-			});
+			text = format(maxDecimals ? round(input.value, maxDecimals) : input.value);
 
 		if (text !== input.value) {
 			input.value = text;
@@ -69,29 +85,42 @@
 	}
 
 	/**
-	 * Undo what was typed, pasted or dropped if the text is not a number. It is not corrected,
-	 * because without the commas 1,5 would silently become 15.
+	 * Add the thousands separators, or undo what was typed, pasted or dropped if the result is not a number
 	 */
 	function check(input) {
 		var $input = $(input),
-			previous = $input.data('fw-numeric'),
-			text = input.value.trim(); // copied from a table or from an email
+			text = input.value,
+			previous = $input.data('fw-numeric') || {value: '', start: 0, end: 0},
+			inserted = text.slice(previous.start, text.length - (previous.value.length - previous.end)),
+			isRefused = hasWrongCommas(inserted.trim()) || !isValid(text.replace(/,/g, '').trim(), $input),
+			formatted = isRefused ? previous.value : format(text.trim()),
+			after, position;
 
-		if (isValid(text, $input)) {
-			if (text !== input.value) {
-				input.value = text;
+		if (formatted !== text) {
+			// Keep the caret before the same digit
+			after = text.slice(input.selectionStart).replace(/[,\s]/g, '').length;
+			input.value = formatted;
+
+			for (position = formatted.length; position > 0 && (after > 0 || formatted.charAt(position - 1) === ','); position--) {
+				if (formatted.charAt(position - 1) !== ',') {
+					after--;
+				}
 			}
-			return;
+
+			if (isRefused) {
+				input.setSelectionRange(previous.start, previous.end);
+			} else {
+				input.setSelectionRange(position, position);
+			}
 		}
 
-		input.value = previous ? previous.value : '';
-
-		if (previous) {
-			input.setSelectionRange(previous.start, previous.end);
+		if (isRefused) {
+			input.setCustomValidity($input.attr('data-error'));
+			input.reportValidity();
+		} else if (inserted.length !== 1) {
+			// Pasted correctly or deleted. After a typed comma the message stays while typing, to be noticed
+			input.setCustomValidity('');
 		}
-
-		input.setCustomValidity($input.attr('data-error'));
-		input.reportValidity();
 	}
 
 	fwEvents.on('fw:options:init', function (data) {
@@ -110,9 +139,11 @@
 			.on('compositionend', function () {
 				check(this);
 			})
-			.on('keydown blur', function () {
-				// hide the message, it must not stop the form from being submitted
-				this.setCustomValidity('');
+			.on('keydown blur', function (e) {
+				// The message must not stop the form from being submitted
+				if (e.type === 'blur' || e.key === 'Enter') {
+					this.setCustomValidity('');
+				}
 			})
 			.on('change blur', function () {
 				finish(this);
@@ -123,7 +154,7 @@
 		getValue: function (optionDescriptor) {
 			var $input = $(optionDescriptor.el).find(selector),
 				maxDecimals = parseInt($input.attr('data-decimals'), 10) || 0,
-				value = $input.val();
+				value = $input.val().replace(/,/g, '');
 
 			value = parseFloat(maxDecimals ? round(value, maxDecimals) : value);
 

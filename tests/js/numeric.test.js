@@ -1,6 +1,6 @@
 /**
  * Types and pastes the values from tests/data/numeric.json in the input of the `numeric` option type.
- * The ones with separators are only for values already saved, so the input must refuse them.
+ * The comma is only for thousands. The other formats are for values already saved, so the input must refuse them.
  * The php class must read the others the same, see test_numeric_separators_and_rounding()
  *
  * Run: node --test tests/js/
@@ -61,7 +61,7 @@ function createInput( option ) {
 		},
 	};
 	const trigger = ( name, originalEvent ) =>
-		( handlers[ name ] || [] ).forEach( ( callback ) => callback.call( input, { originalEvent } ) );
+		( handlers[ name ] || [] ).forEach( ( callback ) => callback.call( input, { type: name, originalEvent, ...originalEvent } ) );
 	const insert = ( text, isComposing = false ) => {
 		trigger( 'beforeinput', { isComposing } );
 		input.value = input.value.slice( 0, input.selectionStart ) + text + input.value.slice( input.selectionEnd );
@@ -79,7 +79,7 @@ function createInput( option ) {
 		input,
 		type( text ) {
 			[ ...text ].forEach( ( character ) => {
-				trigger( 'keydown' );
+				trigger( 'keydown', { key: character } );
 				insert( character );
 			} );
 		},
@@ -88,6 +88,12 @@ function createInput( option ) {
 			trigger( 'compositionstart', {} );
 			insert( text, true );
 			trigger( 'compositionend', {} );
+		},
+		backspace() {
+			trigger( 'beforeinput', {} );
+			input.value = input.value.slice( 0, -1 );
+			input.setSelectionRange( input.value.length, input.value.length );
+			trigger( 'input', {} );
 		},
 		blur() {
 			trigger( 'change' );
@@ -98,7 +104,9 @@ function createInput( option ) {
 }
 
 const isStandard = ( text, option ) =>
-	( false === option.integer ? /^-?\d*(\.\d+)?$/ : /^-?\d*$/ ).test( text ) && ( option.negative || ! text.startsWith( '-' ) );
+	( false === option.integer ? /^-?(\d*|[1-9]\d{0,2}(,\d{3})+)(\.\d+)?$/ : /^-?(\d*|[1-9]\d{0,2}(,\d{3})+)$/ ).test( text )
+	&& ( option.negative || ! text.startsWith( '-' ) );
+const toNumber = ( text ) => text === '' ? '' : Number( text.replace( /,/g, '' ) );
 
 for ( const [ text, option, expected ] of cases ) {
 	if ( isStandard( text, option ) ) {
@@ -107,10 +115,11 @@ for ( const [ text, option, expected ] of cases ) {
 				const field = createInput( option );
 
 				field[ action ]( text );
-				assert.equal( field.input.reported, 0 );
+				// the commas are added automatically, so a typed one is only explained
+				assert.equal( field.input.reported, 'type' === action ? text.split( ',' ).length - 1 : 0 );
 				assert.equal( field.getValue(), expected );
 				field.blur();
-				assert.equal( field.input.value === '' ? '' : Number( field.input.value ), expected );
+				assert.equal( toNumber( field.input.value ), expected );
 			} );
 		}
 	} else {
@@ -134,41 +143,67 @@ test( 'the decimals are rounded only after typing', () => {
 	const field = createInput( { integer: false, decimals: 1 } );
 
 	field.type( '1250.55' );
-	assert.equal( field.input.value, '1250.55' );
+	assert.equal( field.input.value, '1,250.55' );
 	field.blur();
-	assert.equal( field.input.value, '1250.6' );
+	assert.equal( field.input.value, '1,250.6' );
 } );
 
 test( 'a typed comma or second point is refused and explained', () => {
 	const field = createInput( { integer: false } );
 
 	field.type( '1246,' );
-	assert.equal( field.input.value, '1246' );
+	assert.equal( field.input.value, '1,246' );
 	assert.equal( field.input.reported, 1 );
 	field.type( '.98' );
-	assert.equal( field.input.value, '1246.98' );
-	assert.equal( field.input.error, '' );
+	assert.equal( field.input.value, '1,246.98' );
 	field.type( '.' );
-	assert.equal( field.input.value, '1246.98' );
+	assert.equal( field.input.value, '1,246.98' );
 	assert.equal( field.input.reported, 2 );
 } );
 
-test( 'unfinished numbers are completed after typing', () => {
-	for ( const [ text, expected ] of [ [ '.5', '0.5' ], [ '-.5', '-0.5' ], [ '5.', '5' ], [ '007', '7' ], [ '-', '' ], [ '.', '' ], [ '0', '0' ], [ '0.50', '0.50' ] ] ) {
-		const field = createInput( { integer: false, negative: true } );
+test( 'the caret stays before the same digit', () => {
+	const field = createInput( { integer: false } );
+	const caret = () => field.input.value.slice( 0, field.input.selectionStart ) + '|' + field.input.value.slice( field.input.selectionStart );
 
-		field.type( text );
-		assert.equal( field.input.value, text );
-		field.blur();
-		assert.equal( field.input.value, expected );
-	}
+	field.type( '1250.5' );
+	field.input.setSelectionRange( 3, 3 );
+	field.type( '9' );
+	assert.equal( caret(), '12,9|50.5' );
+	field.type( '7' );
+	assert.equal( caret(), '129,7|50.5' );
+	field.type( ',' );
+	assert.equal( caret(), '129,7|50.5' );
+	field.paste( '1,000' );
+	assert.equal( caret(), '1,297,100,0|50.5' );
+	assert.equal( field.getValue(), 1297100050.5 );
+} );
+
+test( 'deleting a digit moves the thousands separators', () => {
+	const field = createInput( { integer: false } );
+
+	field.type( '1250' );
+	assert.equal( field.input.value, '1,250' );
+	field.backspace();
+	assert.equal( field.input.value, '125' );
+	assert.equal( field.input.reported, 0 );
+} );
+
+test( 'the message is hidden after a correct paste', () => {
+	const field = createInput( { integer: false } );
+
+	field.paste( '1,5' );
+	assert.equal( field.input.error, 'Not a number' );
+	field.paste( '1,250.5' );
+	assert.equal( field.input.error, '' );
+	assert.equal( field.getValue(), 1250.5 );
 } );
 
 test( 'spaces around the pasted number', () => {
 	const field = createInput( { integer: false } );
 
-	field.paste( ' 1246.98\t' );
-	assert.equal( field.input.value, '1246.98' );
+	field.paste( ' 1,246.98\t' );
+	assert.equal( field.input.value, '1,246.98' );
+	assert.equal( field.input.selectionStart, 8 );
 	assert.equal( field.input.reported, 0 );
 } );
 

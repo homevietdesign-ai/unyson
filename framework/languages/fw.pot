@@ -6810,9 +6810,9 @@ msgid "No poster: the page has to load the video to display its first frame"
 msgstr ""
 
 #: ../includes/option-types/numeric/class-fw-option-type-numeric.php
-msgid "Enter only digits, without separators. Example: 1246"
+msgid "Enter only whole numbers. The commas are added automatically. Example: 1,246"
 msgstr ""
 
 #: ../includes/option-types/numeric/class-fw-option-type-numeric.php
-msgid "Enter only digits and a decimal point, without commas. Example: 1246.98"
+msgid "Use a point for decimals. The commas are only for thousands and are added automatically. Example: 1,246.98"
 msgstr ""
