@@ -36,6 +36,7 @@ What is specific to this fork:
 * [Theme layout](docs/layout.md)
 * [Embed Unyson in a theme](docs/embed-in-theme.md)
 * [Release a new version](docs/release.md)
+* [Review rules](docs/review-rules.md) (in Vietnamese)
 * [Run the tests](tests/readme.md)
 
 For everything else, see the manual of the original plugin: http://manual.unyson.io/. It may describe extensions that are not in this fork.
