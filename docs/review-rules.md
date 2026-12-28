@@ -52,5 +52,5 @@ Chỉ lỗi đã chứng minh được mới chặn phát hành. Nghi vấn thì
 
 Thêm vào đây khi quyết định giữ nguyên một điều agent đã báo.
 
-- Tùy chọn `numeric`: dấu `,` luôn là phần nghìn (tự thêm khi gõ), dấu `.` luôn là thập phân. Gõ hoặc dán sai quy định như `1,5` hay `1.250,5` thì không nhận, không tự sửa. Giá trị cũ đã lưu kiểu khác vẫn đọc được: `1,250` là 1250, còn `1.250` ở trường số lẻ là 1.25. Cách viết này mơ hồ nên giữ như cũ.
+- Tùy chọn `numeric`: dấu `,` luôn là phần nghìn (tự thêm khi gõ), dấu `.` luôn là thập phân. Dán sai quy định như `1,5` hay `1.250,5` thì không nhận, không tự sửa. Khi gõ thì chỉ bỏ qua dấu phẩy và hiện lời nhắc, nên gõ `1,5` thành `15`. Giá trị cũ đã lưu kiểu khác vẫn đọc được: `1,250` là 1250, còn `1.250` ở trường số lẻ là 1.25. Cách viết này mơ hồ nên giữ như cũ.
 - `media-gallery` gọi oEmbed lần lượt cho từng link không phải YouTube khi chưa có cache. Để cải tiến sau.

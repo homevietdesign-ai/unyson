@@ -93,8 +93,22 @@ function createInput( option ) {
 			trigger( 'beforeinput', {} );
 			input.value = input.value.slice( 0, -1 );
 			input.setSelectionRange( input.value.length, input.value.length );
-			trigger( 'input', {} );
+			trigger( 'input', { inputType: 'deleteContentBackward' } );
 		},
+		deleteFirst() {
+			input.setSelectionRange( 0, 0 );
+			trigger( 'beforeinput', {} );
+			input.value = input.value.slice( 1 );
+			input.setSelectionRange( 0, 0 );
+			trigger( 'input', { inputType: 'deleteContentForward' } );
+		},
+		undo( value ) {
+			trigger( 'beforeinput', {} );
+			input.value = value;
+			input.setSelectionRange( value.length, value.length );
+			trigger( 'input', { inputType: 'historyUndo' } );
+		},
+		triggerInput: () => trigger( 'input', {} ),
 		blur() {
 			trigger( 'change' );
 			trigger( 'blur' );
@@ -186,6 +200,40 @@ test( 'deleting a digit moves the thousands separators', () => {
 	field.backspace();
 	assert.equal( field.input.value, '125' );
 	assert.equal( field.input.reported, 0 );
+} );
+
+test( 'the separator that remains after deleting the first digit is not a typed comma', () => {
+	const field = createInput( { integer: false } );
+
+	field.type( '1234567.5' );
+	field.deleteFirst();
+	assert.equal( field.input.value, '234,567.5' );
+	assert.equal( field.input.selectionStart, 0 );
+	assert.equal( field.input.reported, 0 );
+} );
+
+test( 'undo can bring back the separators', () => {
+	const field = createInput( {} );
+
+	field.type( '12' );
+	field.undo( '12,345' );
+	assert.equal( field.input.value, '12,345' );
+	assert.equal( field.input.reported, 0 );
+} );
+
+test( 'a second "input" event after the text was composed', () => {
+	const field = createInput( {} );
+
+	field.type( '123' );
+	field.input.setSelectionRange( 1, 1 );
+	field.compose( '4' );
+	field.triggerInput();
+	assert.equal( field.input.value, '1,423' );
+	assert.equal( field.input.reported, 0 );
+	field.compose( 'ă' );
+	field.triggerInput();
+	assert.equal( field.input.value, '1,423' );
+	assert.equal( field.input.error, 'Not a number' );
 } );
 
 test( 'the message is hidden after a correct paste', () => {

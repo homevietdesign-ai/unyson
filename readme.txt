@@ -84,8 +84,9 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 == Changelog ==
 
 = 2.8.12 =
-* `numeric` option type: the comma is only the thousands separator and the point is for decimals. Other formats, like `1,5` or `1.250,5`, are refused with a message when typed or pasted; the ones already saved are still read
+* `numeric` option type: the comma is only the thousands separator and the point is for decimals. Pasting other formats, like `1,5` or `1.250,5`, is refused with a message, and a typed comma is ignored with the same message. The values already saved are still read
 * `numeric` option type: a field for integers refuses decimals instead of rounding them
+* `numeric` option type: phones display the normal keyboard for decimals, because the numeric one may have no point
 * Page Builder: browsers load the new save script of 2.8.11 instead of the cached one
 
 = 2.8.11 =

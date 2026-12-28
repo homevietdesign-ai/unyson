@@ -86,12 +86,17 @@
 
 	/**
 	 * Add the thousands separators, or undo what was typed, pasted or dropped if the result is not a number
+	 *
+	 * @param {HTMLInputElement} input
+	 * @param {string} [inputType] https://www.w3.org/TR/input-events-1/#interface-InputEvent-Attributes
 	 */
-	function check(input) {
+	function check(input, inputType) {
 		var $input = $(input),
 			text = input.value,
 			previous = $input.data('fw-numeric') || {value: '', start: 0, end: 0},
-			inserted = text.slice(previous.start, text.length - (previous.value.length - previous.end)),
+			// The commas that remain after deleting or undoing are not typed by the user: ',250' from '1,250'
+			isInserted = !/^(delete|history)/.test(inputType || ''),
+			inserted = isInserted ? text.slice(previous.start, text.length - (previous.value.length - previous.end)) : '',
 			isRefused = hasWrongCommas(inserted.trim()) || !isValid(text.replace(/,/g, '').trim(), $input),
 			formatted = isRefused ? previous.value : format(text.trim()),
 			after, position;
@@ -117,10 +122,13 @@
 		if (isRefused) {
 			input.setCustomValidity($input.attr('data-error'));
 			input.reportValidity();
-		} else if (inserted.length !== 1) {
-			// Pasted correctly or deleted. After a typed comma the message stays while typing, to be noticed
+		} else if (!isInserted || inserted.length > 1) {
+			// Deleted or pasted correctly. After a typed comma the message stays while typing, to be noticed
 			input.setCustomValidity('');
 		}
+
+		// Some browsers trigger "input" again after "compositionend", without "beforeinput"
+		remember(input);
 	}
 
 	fwEvents.on('fw:options:init', function (data) {
@@ -133,7 +141,7 @@
 			.on('input', function (e) {
 				// don't touch the text while an IME (e.g. a Vietnamese keyboard) is composing it
 				if (!(e.originalEvent && e.originalEvent.isComposing)) {
-					check(this);
+					check(this, e.originalEvent && e.originalEvent.inputType);
 				}
 			})
 			.on('compositionend', function () {
