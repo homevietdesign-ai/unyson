@@ -13,7 +13,7 @@ Use them like any other option type in post, taxonomy, theme settings and shortc
 | `button-group` | choice key | `choices`: `'key' => 'Label'` or `'key' => array('label' => '', 'icon' => 'dashicons ...')` |
 | `sortable-checkboxes` | all choices in the chosen order: `array('title' => true, 'date' => false)` | `choices` (use strings as keys) |
 | `code-editor` | string | `mode` (`css`, `js`, `html`, `json`), `rows` |
-| `numeric` | number, `''` if not set. Displayed with thousands separators: 1,200,000. `1,5` and `1.250,5` are read as 1.5 and 1250.5, but `1,250` is 1250 | `integer` (default `true`), `decimals` (the maximum if `integer` is `false`, `0` is no limit), `negative` |
+| `numeric` | number, `''` if not set. Only digits and a decimal point can be typed or pasted: 1246.98. Values already saved with separators, like `1,200,000` or `1.250,5`, are still read | `integer` (default `true`), `decimals` (the maximum if `integer` is `false`, `0` is no limit), `negative` |
 | `media-gallery` | list of images, videos and links, see below | `media_types` (`image`, `video`, `audio`), `allow_links`, `allow_poster` |
 
 ```php

@@ -52,5 +52,5 @@ Chỉ lỗi đã chứng minh được mới chặn phát hành. Nghi vấn thì
 
 Thêm vào đây khi quyết định giữ nguyên một điều agent đã báo.
 
-- Tùy chọn `numeric`: `1,250` được hiểu là 1250, còn `1.250` ở trường số lẻ là 1.25. Cách viết này mơ hồ nên giữ như cũ.
+- Tùy chọn `numeric` chỉ cho gõ và dán số dạng `1246.98`, không nhận dấu phẩy và không tự sửa. Giá trị cũ đã lưu có dấu phân cách vẫn đọc được: `1,250` là 1250, còn `1.250` ở trường số lẻ là 1.25. Cách viết này mơ hồ nên giữ như cũ.
 - `media-gallery` gọi oEmbed lần lượt cho từng link không phải YouTube khi chưa có cache. Để cải tiến sau.

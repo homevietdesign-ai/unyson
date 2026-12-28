@@ -639,3 +639,11 @@ msgstr "Dùng ảnh này"
 #: ../includes/option-types/media-gallery/class-fw-option-type-media-gallery.php
 msgid "No poster: the page has to load the video to display its first frame"
 msgstr "Chưa có ảnh đại diện: trang phải tải video để lấy khung hình đầu"
+
+#: ../includes/option-types/numeric/class-fw-option-type-numeric.php
+msgid "Enter only digits, without separators. Example: 1246"
+msgstr "Chỉ nhập chữ số, không dùng dấu phân cách. Ví dụ: 1246"
+
+#: ../includes/option-types/numeric/class-fw-option-type-numeric.php
+msgid "Enter only digits and a decimal point, without commas. Example: 1246.98"
+msgstr "Chỉ nhập chữ số và dấu chấm thập phân, không dùng dấu phẩy. Ví dụ: 1246.98"

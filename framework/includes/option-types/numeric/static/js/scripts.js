@@ -2,27 +2,24 @@
 	var selector = 'input.fw-option-type-numeric';
 
 	/**
-	 * Make the point the decimal separator in a complete (not partially typed) number: '1.250,5' -> '1250.5', '1,5' -> '1.5'
-	 * '1,250' and '1.250' are not clear, so they are not changed. The same rules are in the php class.
+	 * Digits with at most one decimal point: 1246.98. Also what is typed until then: '', '-', '1246.', '.9'
+	 * Separators are not accepted, because 1,250 and 1.250,5 can be read in more ways.
 	 */
-	function normalize(text) {
-		text = text.replace(/[^\d.,-]/g, '');
+	function isValid(text, $input) {
+		var isInteger = $input.attr('data-integer') === '1',
+			isNegative = $input.attr('data-negative') === '1';
 
-		if (/^-?\d{1,3}(\.\d{3})+,\d*$/.test(text) || (/^-?\d*,\d*$/.test(text) && !/^-?[1-9]\d{0,2},\d{3}$/.test(text))) {
-			return text.replace(/\./g, '').replace(',', '.');
-		}
-
-		return text;
+		return (isInteger ? /^-?\d*$/ : /^-?\d*\.?\d*$/).test(text) && (isNegative || text.charAt(0) !== '-');
 	}
 
 	/**
 	 * Half away from zero, like round() from php. It works with text because 1.005 * 100 is 100.49999999999999
 	 *
-	 * @param {string} text '1,250.55'
+	 * @param {string} text '1250.55'
 	 * @param {number} maxDecimals
 	 */
 	function round(text, maxDecimals) {
-		var parts = text.replace(/,/g, '').match(/^(-?)(\d*)\.(\d+)$/),
+		var parts = text.match(/^(-?)(\d*)\.(\d+)$/),
 			digits, dot;
 
 		if (!parts || parts[3].length <= maxDecimals) {
@@ -43,113 +40,79 @@
 	}
 
 	/**
-	 * '1234567.5' -> '1,234,567.5'
-	 */
-	function format(text, $input) {
-		var sign = $input.attr('data-negative') === '1' && /^\s*-/.test(text) ? '-' : '',
-			isInteger = $input.attr('data-integer') === '1',
-			integer, dot;
-
-		text = text.replace(/[^\d.]/g, '');
-
-		// Pasted with dots as thousands separators: 1.200.000. If there is only one dot, it is clear only for integers
-		if ((isInteger ? /^\d{1,3}(\.\d{3})+$/ : /^\d{1,3}(\.\d{3}){2,}$/).test(text)) {
-			text = text.replace(/\./g, '');
-		}
-
-		dot = text.indexOf('.');
-		integer = (dot === -1 ? text : text.slice(0, dot))
-			.replace(/^0+(?=\d)/, '')
-			.replace(/\B(?=(?:\d{3})+$)/g, ',');
-
-		if (dot === -1 || isInteger) {
-			return sign + integer;
-		}
-
-		return sign + (integer || '0') + '.' + text.slice(dot + 1).replace(/\./g, '');
-	}
-
-	/**
 	 * The user finished typing. Until then the decimals are not limited, to not lose the ones needed to round the number.
 	 */
 	function finish(input) {
-		var $input = $(input),
-			maxDecimals = parseInt($input.attr('data-decimals'), 10) || 0;
+		var maxDecimals = parseInt($(input).attr('data-decimals'), 10) || 0,
+			text = maxDecimals ? round(input.value, maxDecimals) : input.value;
 
-		update(input);
+		// '007.' -> '7', '.5' -> '0.5', '-' -> ''
+		text = text.replace(/\.$/, '').replace(/^(-?)0+(?=\d)/, '$1').replace(/^-$/, '')
+			.replace(/^(-?)\./, function (match, sign) {
+				return sign + '0.';
+			});
 
-		if (maxDecimals) {
-			input.value = format(round(input.value, maxDecimals), $input);
+		if (text !== input.value) {
+			input.value = text;
 		}
 	}
 
-	function paste(input, text) {
-		var isInteger = $(input).attr('data-integer') === '1';
-
-		text = normalize(text);
-
-		// 1.250 is 1,250 in a field for integers, see format()
-		if (isInteger && !/^-?\d{1,3}(\.\d{3})+$/.test(text)) {
-			text = round(text, 0);
-		}
-
-		// Unlike .value, this is an user action: the browser can undo it, and triggers "input" and "change"
-		if (!document.execCommand('insertText', false, text)) {
-			input.setRangeText(text, input.selectionStart, input.selectionEnd, 'end');
-			$(input).trigger('input');
-		}
+	/**
+	 * Remember the text before it is changed by the user
+	 */
+	function remember(input) {
+		$(input).data('fw-numeric', {
+			value: input.value,
+			start: input.selectionStart,
+			end: input.selectionEnd
+		});
 	}
 
-	function update(input, typed) {
+	/**
+	 * Undo what was typed, pasted or dropped if the text is not a number. It is not corrected,
+	 * because without the commas 1,5 would silently become 15.
+	 */
+	function check(input) {
 		var $input = $(input),
-			text = input.value,
-			caret = input.selectionStart,
-			formatted, after, position;
+			previous = $input.data('fw-numeric'),
+			text = input.value.trim(); // copied from a table or from an email
 
-		// The thousands separators are added automatically, so a typed comma is the decimal point
-		if (typed === ',' && $input.attr('data-integer') !== '1' && text.indexOf('.') === -1) {
-			text = text.slice(0, caret - 1) + '.' + text.slice(caret);
-		}
-
-		formatted = format(text, $input);
-
-		if (formatted === input.value) {
+		if (isValid(text, $input)) {
+			if (text !== input.value) {
+				input.value = text;
+			}
 			return;
 		}
 
-		// Keep the caret before the same digit
-		after = text.slice(caret).replace(/,/g, '').length;
-		input.value = formatted;
+		input.value = previous ? previous.value : '';
 
-		if (document.activeElement === input) {
-			for (position = formatted.length; position > 0 && (after > 0 || formatted.charAt(position - 1) === ','); position--) {
-				if (formatted.charAt(position - 1) !== ',') {
-					after--;
-				}
-			}
-
-			input.setSelectionRange(position, position);
+		if (previous) {
+			input.setSelectionRange(previous.start, previous.end);
 		}
+
+		input.setCustomValidity($input.attr('data-error'));
+		input.reportValidity();
 	}
 
 	fwEvents.on('fw:options:init', function (data) {
 		data.$elements.find(selector + ':not(.initialized)').addClass('initialized')
+			.on('beforeinput compositionstart', function (e) {
+				if (!(e.originalEvent && e.originalEvent.isComposing)) {
+					remember(this);
+				}
+			})
 			.on('input', function (e) {
 				// don't touch the text while an IME (e.g. a Vietnamese keyboard) is composing it
 				if (!(e.originalEvent && e.originalEvent.isComposing)) {
-					update(this, e.originalEvent && e.originalEvent.data);
-				}
-			})
-			.on('paste', function (e) {
-				var clipboard = e.originalEvent && e.originalEvent.clipboardData;
-
-				if (clipboard && !this.readOnly && !this.disabled) {
-					e.preventDefault();
-					paste(this, clipboard.getData('text'));
+					check(this);
 				}
 			})
 			.on('compositionend', function () {
-				update(this);
+				check(this);
+			})
+			.on('keydown blur', function () {
+				// hide the message, it must not stop the form from being submitted
+				this.setCustomValidity('');
 			})
 			.on('change blur', function () {
 				finish(this);
@@ -160,7 +123,7 @@
 		getValue: function (optionDescriptor) {
 			var $input = $(optionDescriptor.el).find(selector),
 				maxDecimals = parseInt($input.attr('data-decimals'), 10) || 0,
-				value = $input.val().replace(/,/g, '');
+				value = $input.val();
 
 			value = parseFloat(maxDecimals ? round(value, maxDecimals) : value);
 
