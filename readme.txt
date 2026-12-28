@@ -42,7 +42,7 @@ Translators can contribute new languages to Unyson through [Transifex](https://w
 = Minimum Requirements =
 
 * WordPress 4.4 or greater
-* PHP version 5.2.4 or greater
+* PHP version 7.4 or greater
 * MySQL version 5.6 or greater
 
 = Installation =
