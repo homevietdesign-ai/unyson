@@ -393,7 +393,12 @@ final class _FW_Component_Backend {
 						'reset'    => __( 'Reset', 'fw' ),
 						'apply'    => __( 'Apply', 'fw' ),
 						'cancel'   => __( 'Cancel', 'fw' ),
-						'ok'       => __( 'Ok', 'fw' )
+						'ok'       => __( 'Ok', 'fw' ),
+						'ajax_blocked_wordfence' => __( 'Wordfence blocked this request, so nothing was saved. Add the action to the Wordfence allowlist, then try again.', 'fw' ),
+						'ajax_blocked'     => __( 'The server refused this request (error 403), so nothing was saved. A security plugin or the firewall of the hosting may have blocked it.', 'fw' ),
+						'ajax_no_response' => __( 'The server did not respond. Check the connection, then try again.', 'fw' ),
+						/* translators: %d: HTTP status code, e.g. 500 */
+						'ajax_error'       => __( 'Server error (%d). Please try again.', 'fw' ),
 					),
 					/**
 					 * fixes https://github.com/ThemeFuse/Unyson/issues/2381

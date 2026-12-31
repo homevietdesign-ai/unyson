@@ -647,3 +647,21 @@ msgstr "Chỉ nhập số nguyên. Dấu phẩy phần nghìn được thêm t�
 #: ../includes/option-types/numeric/class-fw-option-type-numeric.php
 msgid "Use a point for decimals. The commas are only for thousands and are added automatically. Example: 1,246.98"
 msgstr "Dùng dấu chấm cho phần thập phân. Dấu phẩy chỉ dùng cho phần nghìn và được thêm tự động. Ví dụ: 1,246.98"
+
+#: ../core/components/backend.php
+msgid "Wordfence blocked this request, so nothing was saved. Add the action to the Wordfence allowlist, then try again."
+msgstr "Wordfence đã chặn yêu cầu này nên chưa lưu được gì. Hãy thêm thao tác này vào danh sách cho phép (allowlist) của Wordfence rồi thử lại."
+
+#: ../core/components/backend.php
+msgid "The server refused this request (error 403), so nothing was saved. A security plugin or the firewall of the hosting may have blocked it."
+msgstr "Máy chủ từ chối yêu cầu này (lỗi 403) nên chưa lưu được gì. Có thể plugin bảo mật hoặc tường lửa của hosting đã chặn."
+
+#: ../core/components/backend.php
+msgid "The server did not respond. Check the connection, then try again."
+msgstr "Máy chủ không phản hồi. Hãy kiểm tra kết nối mạng rồi thử lại."
+
+#. translators: %d: HTTP status code, e.g. 500
+#: ../core/components/backend.php
+#, php-format
+msgid "Server error (%d). Please try again."
+msgstr "Lỗi máy chủ (%d). Hãy thử lại."
