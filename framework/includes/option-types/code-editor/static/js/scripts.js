@@ -31,6 +31,25 @@
 	}
 
 	/**
+	 * The popup is scaled by the css animation while it opens. An editor created at that time
+	 * measures scaled sizes and draws the line numbers over the code, so wait for the real size.
+	 */
+	function whenNotScaled(textarea, callback) {
+		var start = Date.now();
+
+		(function check() {
+			var scaled = Math.abs(textarea.getBoundingClientRect().width - textarea.offsetWidth) > 1;
+
+			// do not wait forever if the page itself is scaled
+			if (scaled && Date.now() - start < 1000) {
+				window.requestAnimationFrame(check);
+			} else {
+				callback();
+			}
+		})();
+	}
+
+	/**
 	 * The editor has wrong sizes if it is created while the option is hidden (inactive tab, closed box),
 	 * so create it when the textarea becomes visible
 	 */
@@ -42,7 +61,13 @@
 		var observer = new IntersectionObserver(function (entries) {
 			if (_.some(entries, function (entry) { return entry.isIntersecting; })) {
 				observer.disconnect();
-				init(textarea);
+				whenNotScaled(textarea, function () {
+					if (textarea.offsetWidth) {
+						init(textarea);
+					} else { // hidden meanwhile
+						initWhenVisible(textarea);
+					}
+				});
 			}
 		});
 
