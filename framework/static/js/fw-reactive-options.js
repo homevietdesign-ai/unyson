@@ -219,7 +219,8 @@ fw.options = (function($, currentFwOptions) {
 				promise.resolve(response.data.html, response, status, xhr);
 			},
 			error: function(xhr, status, error) {
-				promise.reject(status + ': ' + String(error));
+				// used as html, see fw.OptionsModal.updateHtml()
+				promise.reject(_.escape(fw.getAjaxErrorMessage(xhr, status, error)));
 			},
 		});
 

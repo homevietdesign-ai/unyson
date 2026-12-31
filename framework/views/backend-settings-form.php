@@ -222,13 +222,7 @@
 
 			},
 			onAjaxError: function(elements, data) {
-				{
-					var message = String(data.errorThrown);
-
-					if (data.jqXHR.responseText && data.jqXHR.responseText.indexOf('Fatal error') > -1) {
-						message = $(data.jqXHR.responseText).text().split(' in ').shift();
-					}
-				}
+				var message = _.escape(fw.getAjaxErrorMessage(data.jqXHR, data.textStatus, data.errorThrown));
 
 				fw.soleModal.hide(loadingModalId);
 				fw.soleModal.show(

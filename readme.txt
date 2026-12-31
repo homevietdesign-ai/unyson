@@ -4,7 +4,7 @@ Tags: page builder, widgets, sidebar, backup, seo
 Requires at least: 4.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.8.12
+Stable tag: 2.8.13
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -82,6 +82,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 
 == Changelog ==
+
+= 2.8.13 =
+* Theme Settings: tell why the settings were not saved, e.g. blocked by Wordfence, instead of displaying an empty popup. The options popup and the extensions page do the same
+* `code-editor` option type: the line numbers are no longer drawn over the code in popups
 
 = 2.8.12 =
 * `numeric` option type: the comma is only the thousands separator and the point is for decimals. Pasting other formats, like `1,5` or `1.250,5`, is refused with a message, and a typed comma is ignored with the same message. The values already saved are still read

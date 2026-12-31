@@ -1050,6 +1050,47 @@ fw.getValuesFromServer = function (data) {
 	});
 };
 
+/**
+ * Tell the user why an ajax request failed. The parameters are those of the jQuery.ajax() `error` callback
+ *
+ * `errorThrown` alone is not enough: it's the reason phrase from the response, which doesn't exist in HTTP/2 and HTTP/3,
+ * so it's empty for the most sites with https.
+ *
+ * @returns {String} Plain text, never empty. Escape it before using it as html
+ * @since 2.8.13
+ */
+fw.getAjaxErrorMessage = function (jqXHR, textStatus, errorThrown) {
+	var l10n = _fw_localized.l10n,
+		status = jqXHR.status,
+		response = String(jqXHR.responseText || '');
+
+	// Wordfence adds this in its page for the blocked requests
+	if (response.indexOf('WFWAF NONCE') > -1) {
+		return l10n.ajax_blocked_wordfence;
+	}
+
+	if (response.indexOf('Fatal error') > -1) {
+		// DOMParser doesn't execute the scripts and doesn't load the images
+		var text = new DOMParser().parseFromString(response, 'text/html').body.textContent,
+			position = text.indexOf('Fatal error');
+
+		// it can be only in a comment or in the page title
+		if (position > -1) {
+			return text.slice(position).split(' in ').shift().trim();
+		}
+	}
+
+	if (status === 403) {
+		return l10n.ajax_blocked;
+	}
+
+	if (!status) {
+		return l10n.ajax_no_response;
+	}
+
+	return String(errorThrown || '') || l10n.ajax_error.replace('%d', status);
+};
+
 (function(){
 	var fwLoadingId = 'fw-options-modal';
 
@@ -1143,7 +1184,7 @@ fw.getValuesFromServer = function (data) {
 						 * user completed the form with data and wants to submit data
 						 * do not delete all his work
 						 */
-						alert(status +': '+ error.message);
+						alert(fw.getAjaxErrorMessage(xhr, status, error));
 					});
 			},
 			resetForm: function() {
@@ -1188,7 +1229,7 @@ fw.getValuesFromServer = function (data) {
 						 * user completed the form with data and wants to submit data
 						 * do not delete all his work
 						 */
-						alert(status +': '+ String(error));
+						alert(fw.getAjaxErrorMessage(xhr, status, error));
 					}
 				});
 			}
