@@ -26,7 +26,9 @@ const context = {
 	/** Enough for the html below */
 	DOMParser: class {
 		parseFromString( html ) {
-			return { body: { textContent: html.replace( /<[^>]*>/g, '' ) } };
+			const text = html.split( '<' ).map( ( part ) => part.slice( part.indexOf( '>' ) + 1 ) ).join( '' );
+
+			return { body: { textContent: text } };
 		}
 	},
 };
