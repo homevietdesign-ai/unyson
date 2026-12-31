@@ -370,7 +370,7 @@ final class _FW_Component_Backend {
 					'fw', 'fw-events', 'fw-reactive-options-undefined-option',
 					'fw-reactive-options-simple-options'
 				),
-				false
+				fw()->manifest->get_version()
 			);
 
 			wp_register_script(

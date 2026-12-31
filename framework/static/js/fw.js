@@ -1071,9 +1071,13 @@ fw.getAjaxErrorMessage = function (jqXHR, textStatus, errorThrown) {
 
 	if (response.indexOf('Fatal error') > -1) {
 		// DOMParser doesn't execute the scripts and doesn't load the images
-		var text = new DOMParser().parseFromString(response, 'text/html').body.textContent;
+		var text = new DOMParser().parseFromString(response, 'text/html').body.textContent,
+			position = text.indexOf('Fatal error');
 
-		return text.slice(text.indexOf('Fatal error')).split(' in ').shift().trim();
+		// it can be only in a comment or in the page title
+		if (position > -1) {
+			return text.slice(position).split(' in ').shift().trim();
+		}
 	}
 
 	if (status === 403) {

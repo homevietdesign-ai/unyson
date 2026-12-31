@@ -61,6 +61,10 @@ test( 'PHP fatal error', () => {
 	);
 } );
 
+test( '"Fatal error" outside of the visible text', () => {
+	assert.strictEqual( message( 500, '<body>Oops<!-- Fatal error -->\n</body>', '' ), 'error 500' );
+} );
+
 test( 'other errors', () => {
 	assert.strictEqual( message( 500, '', '' ), 'error 500' );
 	assert.strictEqual( message( 502, '', undefined ), 'error 502' );
